@@ -134,19 +134,7 @@ export default function ContactSection() {
               rel="noopener noreferrer"
               className="contact-detail"
             >
-              <div className="contact-icon">
-                <Icon
-                  icon="mdi:pinterest"
-                  width={19}
-                  height={19}
-                />
-              </div>
-
-              <div className="contact-detail-text">
-                <span>PINTEREST</span>
-
-                <strong>@houseoforive</strong>
-              </div>
+              
             </a>
           </div>
 
