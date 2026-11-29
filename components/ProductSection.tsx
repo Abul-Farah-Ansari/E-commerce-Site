@@ -67,21 +67,17 @@ type ProductSectionProps = {
   title: string;
   subtitle?: string;
   type?: "all" | "new" | "featured" | "trending" | "sale";
-  limit?: number;
 };
 
 export default function ProductSection({
   title,
   subtitle,
   type = "all",
-  limit = 5,
 }: ProductSectionProps) {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [saleSectionImageUrl, setSaleSectionImageUrl] = useState("");
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [sectionVisible, setSectionVisible] = useState(false);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const [canScrollProductsLeft, setCanScrollProductsLeft] = useState(false);
   const [canScrollProductsRight, setCanScrollProductsRight] = useState(false);
@@ -208,7 +204,7 @@ export default function ProductSection({
     };
 
     loadProducts();
-  }, [type, limit]);
+  }, [type]);
 
   /*
   ============================================================
@@ -259,47 +255,13 @@ export default function ProductSection({
   }, [type]);
 
   /*
-  SECTION REVEAL — starts when the viewport reaches about 60% down
-  (i.e. when the section enters the lower 40% of the screen).
-  Repeats when scrolling away and back.
-  */
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setSectionVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setSectionVisible(entry.isIntersecting);
-      },
-      {
-        threshold: 0.01,
-        // Treat the middle/lower viewport band as the trigger zone.
-        rootMargin: "-60% 0px -10% 0px",
-      }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-
-
-
-
-  /*
   ============================================================
   PRODUCTS TO SHOW
   ============================================================
   */
 
-  const pageSize = Math.max(1, limit);
-  const visibleProducts = type === "new" || type === "trending" ? products : products.slice(0, pageSize);
-  const canShowProductNavigation = type === "new" && products.length > pageSize;
+  const visibleProducts = products;
+  const canShowProductNavigation = type === "new" && products.length > 5;
 
   const updateCarouselButtons = () => {
     const viewport = carouselRef.current;
@@ -411,7 +373,7 @@ export default function ProductSection({
   */
 
   return (
-    <section ref={sectionRef} className={`product-section section-reveal ${type === "new" ? "is-new-arrivals" : ""} ${type === "trending" ? "is-trending-products" : ""} ${type === "sale" ? "is-sale-edit" : ""} ${sectionVisible ? "section-visible" : ""}`}>
+    <section className={`product-section ${type === "new" ? "is-new-arrivals" : ""} ${type === "trending" ? "is-trending-products" : ""} ${type === "sale" ? "is-sale-edit" : ""}`}>
 
       {/* HEADER */}
 
@@ -575,9 +537,13 @@ export default function ProductSection({
                   ))}
                 </div>
               </div>
-              <Link href="/sale" className="sale-shop-now sale-shop-now-right">
+              <Link
+                href="/sale"
+                aria-label="Shop the sale collection"
+                className="sale-shop-now-centered"
+              >
                 <span>SHOP NOW</span>
-                <Icon icon="solar:arrow-up-right-linear" width={19} />
+                <Icon icon="solar:arrow-up-right-linear" width={18} height={18} />
               </Link>
             </div>
           </div>
@@ -597,11 +563,10 @@ export default function ProductSection({
 
             <div className={`product-carousel-viewport ${type === "new" ? "new-arrivals-viewport" : ""}`} ref={type === "new" ? carouselRef : undefined}>
               <div className={`product-grid ${type === "new" ? "product-grid-track" : ""}`}>
-                {visibleProducts.map((product, index) => (
+                {visibleProducts.map((product) => (
                   <article
                     key={product._id}
-                    className={`product-card product-reveal ${type === "trending" ? "instagram-product-card" : ""}`}
-                    style={{ "--reveal-delay": `${index * 110}ms` } as React.CSSProperties}
+                    className={`product-card ${type === "trending" ? "instagram-product-card" : ""}`}
                   >
                     {type === "trending" && (
                       <div className="instagram-post-header">
@@ -874,86 +839,6 @@ export default function ProductSection({
 
         /* CARD */
 
-        /* CLEAR SCROLL REVEAL */
-         .product-reveal {
-           opacity: 0;
-           filter: blur(5px);
-           transform: translate3d(0, 52px, 0) scale(0.975);
-           transition:
-             opacity 850ms cubic-bezier(.16, 1, .3, 1),
-             transform 850ms cubic-bezier(.16, 1, .3, 1),
-             filter 850ms cubic-bezier(.16, 1, .3, 1);
-           transition-delay: var(--reveal-delay, 0ms);
-           will-change: opacity, transform, filter;
-         }
-
-         .product-reveal.is-visible {
-           opacity: 1;
-           filter: blur(0);
-           transform: translate3d(0, 0, 0) scale(1);
-         }
-
-         .product-reveal.is-visible .product-image-wrap {
-           animation: orive-image-reveal 900ms cubic-bezier(.16, 1, .3, 1) both;
-           animation-delay: var(--reveal-delay, 0ms);
-         }
-
-         @keyframes orive-image-reveal {
-           from {
-             clip-path: inset(8% 0 8% 0);
-           }
-           to {
-             clip-path: inset(0 0 0 0);
-           }
-         }
-
-         /* SECTION + PRODUCT REVEAL */
-         .section-reveal {
-           opacity: 0;
-           transform: translate3d(0, 48px, 0);
-           transition:
-             opacity 800ms cubic-bezier(.16, 1, .3, 1),
-             transform 800ms cubic-bezier(.16, 1, .3, 1);
-           will-change: opacity, transform;
-         }
-
-         .section-reveal.section-visible {
-           opacity: 1;
-           transform: translate3d(0, 0, 0);
-         }
-
-         .product-reveal {
-           opacity: 0;
-           filter: blur(5px);
-           transform: translate3d(0, 38px, 0) scale(.98);
-           transition:
-             opacity 750ms cubic-bezier(.16, 1, .3, 1),
-             transform 750ms cubic-bezier(.16, 1, .3, 1),
-             filter 750ms cubic-bezier(.16, 1, .3, 1);
-           transition-delay: var(--reveal-delay, 0ms);
-           will-change: opacity, transform, filter;
-         }
-
-         .section-visible .product-reveal {
-           opacity: 1;
-           filter: blur(0);
-           transform: translate3d(0, 0, 0) scale(1);
-         }
-
-         @media (prefers-reduced-motion: reduce) {
-           .section-reveal,
-           .section-reveal.section-visible,
-           .product-reveal,
-           .section-visible .product-reveal {
-             opacity: 1;
-             filter: none;
-             transform: none;
-             transition: none;
-             transition-delay: 0ms;
-             will-change: auto;
-           }
-         }
-
          .product-card {
           display: block;
           min-width: 0;
@@ -1196,22 +1081,6 @@ export default function ProductSection({
 
         /* TABLET */
 
-        @media (prefers-reduced-motion: reduce) {
-           .product-reveal,
-           .product-reveal.is-visible {
-             opacity: 1;
-             filter: none;
-             transform: none;
-             transition: none;
-             transition-delay: 0ms;
-             animation: none;
-             will-change: auto;
-           }
-
-           .product-reveal.is-visible .product-image-wrap {
-             animation: none;
-           }
-         }
 
          @media (max-width: 1100px) {
 
@@ -1835,44 +1704,7 @@ export default function ProductSection({
           width: 100%;
           height: 100%;
         }
-        .sale-shop-now {
-          display: inline-flex; align-items: center; justify-content: space-between; gap: 34px;
-          min-width: min(100%, 230px); margin-top: 16px; padding: 15px 19px;
-          border: 1px solid #5a382f; background: #5a382f; color: #f7f0e7;
-          text-decoration: none; font-size: 9px; font-weight: 700; letter-spacing: .15em;
-          transition: background .25s ease, color .25s ease, border-color .25s ease;
-        }
-        .sale-shop-now:hover { background: transparent; color: #5a382f; border-color: #5a382f; }
-        .sale-shop-now span { white-space: nowrap; }
-        .sale-shop-now :global(svg) { flex: 0 0 auto; }
-        .sale-shop-now-right {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          align-self: center;
-          flex: 0 0 auto;
-          width: 240px;
-          min-height: 58px;
-          margin: auto auto;
-          padding: 0 22px;
-          border: 1px solid #5a382f;
-          background: #5a382f;
-          color: #f7f0e7;
-          box-sizing: border-box;
-          text-decoration: none;
-          font-family: var(--font-dm-sans, Arial, sans-serif);
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: .16em;
-          line-height: 1;
-          cursor: pointer;
-          transition: background .25s ease, color .25s ease, border-color .25s ease;
-        }
-        .sale-shop-now-right:hover {
-          background: transparent;
-          color: #5a382f;
-          border-color: #5a382f;
-        }
+        /* Sale CTA styling is applied inline to prevent legacy CSS conflicts. */
 
         .sale-feature-products {
           display: flex;
@@ -1882,7 +1714,7 @@ export default function ProductSection({
           width: 100%;
           height: clamp(500px, 38vw, 610px);
           min-height: 0;
-          overflow: hidden;
+          overflow: visible;
           padding: 0;
           box-sizing: border-box;
         }
@@ -1933,8 +1765,7 @@ export default function ProductSection({
           .product-section.is-sale-edit { padding: 20px 28px 28px; }
           .sale-feature-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; padding-top: 18px; }
           .sale-feature-image { height: 500px; min-height: 500px; }
-          .sale-feature-products { height: 500px; padding: 0; }
-          .sale-shop-now-right { margin: auto auto; }
+          .sale-feature-products { height: 500px; min-height: 0; overflow: visible; padding: 0; }
           .sale-marquee-card { flex-basis: 160px; width: 160px; }
           .sale-marquee-track { gap: 13px; }
           .sale-marquee-info { padding: 10px 8px 12px; }
@@ -1946,9 +1777,7 @@ export default function ProductSection({
           .sale-feature-layout { grid-template-columns: 1fr; gap: 18px; padding-top: 16px; }
           .sale-feature-image { height: 440px; min-height: 440px; }
           .sale-feature-left { width: 100%; }
-          .sale-shop-now-right { width: min(100%, 240px); max-width: 240px; margin: 24px auto 0; }
           .sale-feature-products { display: flex; flex-direction: column; height: auto; min-height: 0; padding: 0; }
-          .sale-shop-now-right { align-self: center; margin: 24px auto 0; }
           .sale-feature-overlay { left: 20px; bottom: 24px; }
           .sale-feature-overlay h3 { font-size: 44px; }
           .sale-marquee-card { flex-basis: 155px; width: 155px; }
@@ -2159,6 +1988,56 @@ export default function ProductSection({
 
           .instagram-share-modal h3 {
             font-size: 24px;
+          }
+        }
+
+        .sale-shop-now-centered {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 24px;
+          width: 210px;
+          height: 54px;
+          min-height: 54px;
+          margin: 32px auto 0;
+          padding: 0 22px;
+          align-self: center;
+          flex: 0 0 auto;
+          box-sizing: border-box;
+          border: 1px solid #68483d;
+          border-radius: 0;
+          background: transparent;
+          color: #68483d;
+          text-decoration: none;
+          font-family: var(--font-dm-sans, Arial, sans-serif);
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.18em;
+          line-height: 1;
+          cursor: pointer;
+        }
+
+        .sale-shop-now-centered span {
+          white-space: nowrap;
+        }
+
+        .sale-shop-now-centered :global(svg) {
+          display: block;
+          flex: 0 0 auto;
+        }
+
+        .sale-shop-now-centered:hover {
+          background: #68483d;
+          color: #fffaf4;
+        }
+
+        @media (max-width: 700px) {
+          .sale-shop-now-centered {
+            width: 200px;
+            height: 50px;
+            min-height: 50px;
+            margin-top: 24px;
+            gap: 20px;
           }
         }
 

@@ -106,34 +106,29 @@ export default async function Home() {
 
         <HomeVideoSection />
 
-        <ProductSection
-          title="New Arrivals"
-          subtitle="THE LATEST EDIT"
-          type="new"
-          limit={5}
-        />
+       <ProductSection
+  title="New Arrivals"
+  subtitle="THE LATEST EDIT"
+  type="new"
+/>
 
-        <ProductSection
-          title="Sale"
-          subtitle="SPECIAL EDIT"
-          type="sale"
-          limit={5}
-        />
+<ProductSection
+  title="Sale"
+  subtitle="SPECIAL EDIT"
+  type="sale"
+/>
 
-        <ProductSection
-          title="Trending Now"
-          subtitle="WHAT'S HOT"
-          type="trending"
-          limit={5}
-        />
+<ProductSection
+  title="Trending Now"
+  subtitle="WHAT'S HOT"
+  type="trending"
+/>
 
-        <ProductSection
-          title="Best Sellers"
-          subtitle="MOST WANTED"
-          type="featured"
-          limit={5}
-        />
-
+<ProductSection
+  title="Best Sellers"
+  subtitle="MOST WANTED"
+  type="featured"
+/>
         <Benefits />
         <BrandStory />
         <Testimonials />
