@@ -22,6 +22,10 @@ type HeroForm = {
   mobileImageUrl: string;
   mobilePublicId: string;
 
+  // Independent homepage Sale feature image
+  saleSectionImageUrl: string;
+  saleSectionPublicId: string;
+
   // Legacy fields
   imageUrl: string;
   publicId: string;
@@ -34,7 +38,7 @@ type HeroForm = {
   buttonLink: string;
 };
 
-type UploadType = "desktop" | "mobile";
+type UploadType = "desktop" | "mobile" | "sale-section";
 
 type CloudinarySignature = {
   success: boolean;
@@ -61,6 +65,9 @@ const EMPTY_FORM: HeroForm = {
 
   mobileImageUrl: "",
   mobilePublicId: "",
+
+  saleSectionImageUrl: "",
+  saleSectionPublicId: "",
 
   imageUrl: "",
   publicId: "",
@@ -360,7 +367,7 @@ export default function PageHeroesAdmin() {
             current.altText ||
             `${page} page hero image`,
         }));
-      } else {
+      } else if (type === "mobile") {
         setForm((current) => ({
           ...current,
 
@@ -370,10 +377,27 @@ export default function PageHeroesAdmin() {
           mobilePublicId:
             uploaded.publicId,
         }));
+      } else {
+        setForm((current) => ({
+          ...current,
+
+          saleSectionImageUrl:
+            uploaded.imageUrl,
+
+          saleSectionPublicId:
+            uploaded.publicId,
+        }));
       }
 
+      const uploadLabel =
+        type === "sale-section"
+          ? "Sale section"
+          : type === "desktop"
+            ? "Desktop"
+            : "Mobile";
+
       setMessage(
-        `${type === "desktop" ? "Desktop" : "Mobile"} image uploaded. Click Save Changes to publish it.`
+        `${uploadLabel} image uploaded. Click Save Changes to publish it.`
       );
     } catch (err) {
       setError(
@@ -428,6 +452,23 @@ export default function PageHeroesAdmin() {
 
   /*
   =========================================================
+  REMOVE HOMEPAGE SALE SECTION IMAGE
+  =========================================================
+  */
+
+  function removeSaleSectionImage() {
+    setForm((current) => ({
+      ...current,
+      saleSectionImageUrl: "",
+      saleSectionPublicId: "",
+    }));
+
+    setMessage("");
+    setError("");
+  }
+
+  /*
+  =========================================================
   SAVE SETTINGS
   =========================================================
   */
@@ -453,6 +494,16 @@ export default function PageHeroesAdmin() {
     ) {
       setError(
         "Mobile image URL and public ID are incomplete."
+      );
+      return;
+    }
+
+    if (
+      Boolean(form.saleSectionImageUrl) !==
+      Boolean(form.saleSectionPublicId)
+    ) {
+      setError(
+        "Sale section image URL and public ID are incomplete."
       );
       return;
     }
@@ -497,6 +548,12 @@ export default function PageHeroesAdmin() {
 
             mobilePublicId:
               form.mobilePublicId,
+
+            saleSectionImageUrl:
+              form.saleSectionImageUrl,
+
+            saleSectionPublicId:
+              form.saleSectionPublicId,
 
             // Legacy fields.
             imageUrl:
@@ -548,7 +605,7 @@ export default function PageHeroesAdmin() {
 
   async function handleReset() {
     const confirmed = window.confirm(
-      `Reset the ${page} hero settings? This will delete its saved desktop and mobile hero images and hero content.`
+      `Reset the ${page} page settings? This will delete its saved desktop, mobile, and Sale section images (if present), plus hero content.`
     );
 
     if (!confirmed) return;
@@ -908,6 +965,90 @@ export default function PageHeroesAdmin() {
                   )}
 
                 </div>
+
+                {/* HOMEPAGE SALE FEATURE IMAGE */}
+
+                {page === "sale" && (
+                  <>
+                    <div className="my-7 border-t border-gray-200" />
+
+                    <div>
+                      <h3 className="text-base font-semibold">
+                        Homepage Sale Feature Image
+                      </h3>
+
+                      <p className="mt-1 text-sm text-gray-500">
+                        This image is independent of the Sale page desktop
+                        and mobile hero images. It appears in the Sale
+                        feature section on your homepage.
+                      </p>
+
+                      <div className="mt-4 flex aspect-video items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+                        {form.saleSectionImageUrl ? (
+                          <img
+                            src={form.saleSectionImageUrl}
+                            alt="Homepage Sale feature"
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex flex-col items-center text-gray-400">
+                            <Icon
+                              icon="mdi:image-outline"
+                              width={40}
+                            />
+                            <span className="mt-2 text-sm">
+                              No Sale feature image uploaded
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <label className="mt-4 block text-sm font-semibold">
+                        Upload Sale feature image
+
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          onChange={(event) =>
+                            handleImageUpload(
+                              "sale-section",
+                              event
+                            )
+                          }
+                          disabled={isBusy}
+                          className="mt-2 block w-full cursor-pointer rounded-lg border border-gray-300 p-3 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-gray-100 file:px-4 file:py-2 file:font-medium"
+                        />
+                      </label>
+
+                      {uploadingImage === "sale-section" && (
+                        <p className="mt-2 flex items-center gap-2 text-xs text-gray-600">
+                          <Icon
+                            icon="mdi:loading"
+                            className="animate-spin"
+                            width={16}
+                          />
+                          Uploading Sale feature image...
+                        </p>
+                      )}
+
+                      {form.saleSectionImageUrl && (
+                        <button
+                          type="button"
+                          onClick={removeSaleSectionImage}
+                          disabled={isBusy}
+                          className="mt-3 text-sm font-medium text-red-600 hover:text-red-800 disabled:opacity-50"
+                        >
+                          <Icon
+                            icon="mdi:delete-outline"
+                            className="mr-1 inline"
+                            width={17}
+                          />
+                          Remove Sale feature image
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
 
                 {/* IMAGE RULES */}
 
