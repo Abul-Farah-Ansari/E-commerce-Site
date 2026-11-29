@@ -9,7 +9,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import "./globals.css";
 
 import { CartProvider } from "@/components/CartContext";
-import GlobalAnimations from "@/components/GlobalAnimations";
+
 import PageLoader from "@/components/PageLoader";
 
 const GA_MEASUREMENT_ID = "G-JJE3FKF3JT";
@@ -183,7 +183,7 @@ export default function RootLayout({
         <MetaPixel />
 
         <CartProvider>
-          <GlobalAnimations />
+          
           {children}
         </CartProvider>
 
