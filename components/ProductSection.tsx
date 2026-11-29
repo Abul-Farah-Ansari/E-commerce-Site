@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
+import { createPortal } from "react-dom";
 import WishlistButton from "@/components/WishlistButton";
 
 type Product = {
@@ -84,6 +85,50 @@ export default function ProductSection({
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const [canScrollProductsLeft, setCanScrollProductsLeft] = useState(false);
   const [canScrollProductsRight, setCanScrollProductsRight] = useState(false);
+  const [shareProduct, setShareProduct] = useState<Product | null>(null);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  const getProductShareUrl = (product: Product) => {
+    if (typeof window === "undefined") return `/products/${product.slug}`;
+    return `${window.location.origin}/products/${product.slug}`;
+  };
+
+  const copyProductShareUrl = async () => {
+    if (!shareProduct) return;
+
+    const url = getProductShareUrl(shareProduct);
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
+    } catch (copyError) {
+      console.error("Unable to copy product link:", copyError);
+    }
+  };
+
+  const shareProductLink = async () => {
+    if (!shareProduct) return;
+
+    const url = getProductShareUrl(shareProduct);
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: shareProduct.name,
+          text: `Discover ${shareProduct.name} at House of Orive.`,
+          url,
+        });
+      } catch (shareError) {
+        // User cancellation is not an application error.
+        if (shareError instanceof Error && shareError.name !== "AbortError") {
+          console.error("Unable to share product:", shareError);
+        }
+      }
+    } else {
+      await copyProductShareUrl();
+    }
+  };
 
 
   /*
@@ -253,7 +298,7 @@ export default function ProductSection({
   */
 
   const pageSize = Math.max(1, limit);
-  const visibleProducts = type === "new" ? products : products.slice(0, pageSize);
+  const visibleProducts = type === "new" || type === "trending" ? products : products.slice(0, pageSize);
   const canShowProductNavigation = type === "new" && products.length > pageSize;
 
   const updateCarouselButtons = () => {
@@ -560,7 +605,15 @@ export default function ProductSection({
                   >
                     {type === "trending" && (
                       <div className="instagram-post-header">
-                        <span className="instagram-brand-avatar" aria-hidden="true">O</span>
+                        <img
+                          className="instagram-brand-avatar"
+                          src="/images/orive-instagram-logo.jpg"
+                          alt="House of Orive"
+                          width={36}
+                          height={36}
+                          loading="eager"
+                          decoding="async"
+                        />
                         <div className="instagram-brand-details">
                           <strong>houseoforive</strong>
                           <span>House of Orive</span>
@@ -615,9 +668,18 @@ export default function ProductSection({
                       <div className="instagram-post-footer">
                         <div className="instagram-post-actions">
                           <WishlistButton productId={product._id} />
-                          <Link href={`/products/${product.slug}`} className="instagram-view-product" aria-label={`View ${product.name}`}>
-                            <Icon icon="solar:paper-plane-linear" width={23} />
-                          </Link>
+                          <button
+                            type="button"
+                            className="instagram-view-product instagram-share-button"
+                            aria-label={`Share ${product.name}`}
+                            title="Share product"
+                            onClick={() => {
+                              setShareProduct(product);
+                              setShareCopied(false);
+                            }}
+                          >
+                            <Icon icon="solar:share-linear" width={22} />
+                          </button>
                         </div>
                         <Link href={`/products/${product.slug}`} className="instagram-post-caption">
                           <strong>{product.name}</strong>
@@ -683,6 +745,59 @@ export default function ProductSection({
           </div>
 
         )}
+
+      {type === "trending" && shareProduct && typeof document !== "undefined" ? createPortal((
+        <div
+          className="instagram-share-overlay"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShareProduct(null);
+          }}
+        >
+          <section
+            className="instagram-share-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="instagram-share-title"
+          >
+            <button
+              type="button"
+              className="instagram-share-close"
+              aria-label="Close share dialog"
+              onClick={() => setShareProduct(null)}
+            >
+              <Icon icon="solar:close-circle-linear" width={25} />
+            </button>
+
+            <span className="instagram-share-kicker">HOUSE OF ORIVE</span>
+            <h3 id="instagram-share-title">Share this look</h3>
+            <p>{shareProduct.name}</p>
+
+            <div className="instagram-share-link-row">
+              <input
+                type="text"
+                readOnly
+                value={getProductShareUrl(shareProduct)}
+                aria-label="Product share link"
+                onFocus={(event) => event.currentTarget.select()}
+              />
+              <button type="button" onClick={copyProductShareUrl}>
+                <Icon icon={shareCopied ? "solar:check-circle-linear" : "solar:copy-linear"} width={18} />
+                {shareCopied ? "Copied" : "Copy"}
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className="instagram-share-native"
+              onClick={shareProductLink}
+            >
+              <Icon icon="solar:share-linear" width={19} />
+              Share link
+            </button>
+          </section>
+        </div>
+        ), document.body) : null}
 
       <style jsx>{`
 
@@ -1135,18 +1250,15 @@ export default function ProductSection({
           color: #24211e;
         }
         .instagram-brand-avatar {
-          display: grid;
-          place-items: center;
+          display: block;
           flex: 0 0 36px;
           width: 36px;
           height: 36px;
-          border: 1px solid #d9c8b6;
+          border: 1px solid rgba(75, 95, 155, 0.28);
           border-radius: 50%;
-          background: #f4eee7;
-          color: #5a382f;
-          font-family: var(--font-cormorant, Georgia, serif);
-          font-size: 23px;
-          font-weight: 600;
+          object-fit: cover;
+          object-position: center;
+          background: #4b5f9b;
         }
         .instagram-brand-details { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
         .instagram-brand-details strong { color: #24211e; font-size: 11px; font-weight: 700; letter-spacing: .01em; }
@@ -1163,8 +1275,65 @@ export default function ProductSection({
         .product-section.is-trending-products .product-image-stack img { object-fit: cover; }
         .product-section.is-trending-products .product-arrow { display: none; }
         .instagram-post-footer { padding: 10px 12px 13px; color: #24211e; }
-        .instagram-post-actions { display: flex; align-items: center; gap: 13px; min-height: 30px; margin-bottom: 8px; }
+        .instagram-post-actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 14px;
+          min-height: 34px;
+          margin: 0 0 8px;
+        }
+        .instagram-post-actions :global(button) {
+          position: relative !important;
+          inset: auto !important;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 30px;
+          width: 30px;
+          height: 30px;
+          margin: 0 !important;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          color: #24211e;
+          transform: none !important;
+          cursor: pointer;
+        }
+
+        /* Keep wishlist and share actions in the Instagram action row,
+           never absolutely positioned over the profile avatar/image. */
+        .product-section.is-trending-products .instagram-post-actions {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+        }
+
+        .product-section.is-trending-products .instagram-post-actions :global(button) {
+          position: relative !important;
+          top: auto !important;
+          right: auto !important;
+          bottom: auto !important;
+          left: auto !important;
+        }
+        .instagram-post-actions :global(button:hover) {
+          background: transparent;
+          box-shadow: none;
+        }
         .instagram-post-actions :global(button) { margin: 0; }
+
+        /* Instagram-style wishlist state: active heart stays red. */
+        .product-section.is-trending-products .instagram-post-actions :global(.wishlist-button.active) {
+          color: #e1306c !important;
+          opacity: 1 !important;
+        }
+
+        .product-section.is-trending-products .instagram-post-actions :global(.wishlist-button.active svg) {
+          color: #e1306c !important;
+          fill: #e1306c !important;
+        }
+
         .instagram-view-product { display: inline-flex; align-items: center; justify-content: center; color: #24211e; text-decoration: none; }
         .instagram-post-caption { display: flex; flex-direction: column; gap: 3px; color: #24211e; text-decoration: none; font-size: 11px; line-height: 1.45; }
         .instagram-post-caption strong { font-weight: 700; }
@@ -1645,7 +1814,26 @@ export default function ProductSection({
           font-family: var(--font-cormorant, Georgia, "Times New Roman", serif); font-size: 17px; line-height: 1.55;
         }
         .sale-feature-left {
-          display: flex; flex-direction: column; align-items: flex-start; min-width: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+          min-width: 0;
+        }
+
+        /* Keep the independently uploaded Sale image visible at every breakpoint. */
+        .product-section.is-sale-edit .sale-feature-image {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          align-self: stretch;
+          flex: 0 0 auto;
+        }
+
+        .product-section.is-sale-edit .sale-feature-image > img {
+          display: block;
+          width: 100%;
+          height: 100%;
         }
         .sale-shop-now {
           display: inline-flex; align-items: center; justify-content: space-between; gap: 34px;
@@ -1767,7 +1955,215 @@ export default function ProductSection({
           .sale-marquee-track { gap: 12px; }
         }
 
-      `}</style>
+        /* =====================================================
+           NEW ARRIVALS — DISABLE ALL CARD HOVER VISUALS
+           Keep product links and wishlist actions clickable.
+        ===================================================== */
+
+        .product-section.is-new-arrivals .product-card,
+        .product-section.is-new-arrivals .product-card:hover,
+        .product-section.is-new-arrivals .product-card:focus-within {
+          transform: none !important;
+          filter: none !important;
+          box-shadow: none !important;
+          background: transparent !important;
+          transition: none !important;
+        }
+
+        .product-section.is-new-arrivals .product-card .product-image-wrap,
+        .product-section.is-new-arrivals .product-card:hover .product-image-wrap,
+        .product-section.is-new-arrivals .product-card .product-image-stack,
+        .product-section.is-new-arrivals .product-card:hover .product-image-stack {
+          transform: none !important;
+          filter: none !important;
+          background: #49362b !important;
+          transition: none !important;
+        }
+
+        .product-section.is-new-arrivals .product-card .product-image-stack img,
+        .product-section.is-new-arrivals .product-card:hover .product-image-stack img,
+        .product-section.is-new-arrivals .product-card:focus-within .product-image-stack img {
+          transform: none !important;
+          opacity: 1 !important;
+          filter: none !important;
+          transition: none !important;
+        }
+
+        /* Never reveal the alternate image: it can be absent or invalid. */
+        .product-section.is-new-arrivals .product-image-secondary {
+          display: none !important;
+        }
+
+        .product-section.is-new-arrivals .product-image-primary {
+          display: block !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+
+        .product-section.is-new-arrivals .product-card .product-arrow,
+        .product-section.is-new-arrivals .product-card:hover .product-arrow,
+        .product-section.is-new-arrivals .product-card:focus-within .product-arrow {
+          opacity: 0 !important;
+          visibility: hidden !important;
+          transform: none !important;
+          transition: none !important;
+        }
+
+        .product-section.is-new-arrivals .product-card .product-info h3,
+        .product-section.is-new-arrivals .product-card:hover .product-info h3,
+        .product-section.is-new-arrivals .product-card:focus-within .product-info h3 {
+          color: #fff8ef !important;
+          transform: none !important;
+          transition: none !important;
+        }
+
+        .product-section.is-new-arrivals .product-card a,
+        .product-section.is-new-arrivals .product-card a:hover,
+        .product-section.is-new-arrivals .product-card button,
+        .product-section.is-new-arrivals .product-card button:hover {
+          transform: none !important;
+          filter: none !important;
+          transition: none !important;
+        }
+
+        .product-section.is-new-arrivals .product-card button:hover {
+          box-shadow: none !important;
+        }
+
+
+        /* TRENDING POST SHARE ACTION */
+        .instagram-share-button {
+          border: 0;
+          background: transparent;
+          color: #292521;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 4px;
+        }
+
+        .instagram-share-button:hover,
+        .instagram-share-button:focus-visible {
+          color: #8b5545;
+          outline: none;
+        }
+
+        .instagram-share-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 10000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          background: rgba(25, 20, 17, .58);
+          backdrop-filter: blur(5px);
+        }
+
+        .instagram-share-modal {
+          position: relative;
+          width: min(100%, 460px);
+          padding: 34px;
+          background: #fbf8f3;
+          color: #28221e;
+          border: 1px solid #e8ded2;
+          border-radius: 18px;
+          box-shadow: 0 24px 80px rgba(0, 0, 0, .24);
+        }
+
+        .instagram-share-close {
+          position: absolute;
+          top: 15px;
+          right: 15px;
+          display: inline-flex;
+          padding: 5px;
+          border: 0;
+          background: transparent;
+          color: #5f554d;
+          cursor: pointer;
+        }
+
+        .instagram-share-kicker {
+          display: block;
+          margin-bottom: 10px;
+          color: #a18b76;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: .2em;
+        }
+
+        .instagram-share-modal h3 {
+          margin: 0 0 7px;
+          font-size: 28px;
+          font-weight: 500;
+          letter-spacing: -.04em;
+        }
+
+        .instagram-share-modal p {
+          margin: 0 0 22px;
+          color: #82766c;
+          font-size: 13px;
+        }
+
+        .instagram-share-link-row {
+          display: flex;
+          gap: 8px;
+          padding: 6px;
+          border: 1px solid #e5dbd0;
+          border-radius: 10px;
+          background: #fff;
+        }
+
+        .instagram-share-link-row input {
+          width: 100%;
+          min-width: 0;
+          padding: 0 8px;
+          border: 0;
+          outline: 0;
+          background: transparent;
+          color: #675b51;
+          font: inherit;
+          font-size: 12px;
+        }
+
+        .instagram-share-link-row button,
+        .instagram-share-native {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 7px;
+          flex-shrink: 0;
+          padding: 10px 13px;
+          border: 0;
+          border-radius: 7px;
+          background: #30231e;
+          color: #fffaf3;
+          font: inherit;
+          font-size: 12px;
+          cursor: pointer;
+        }
+
+        .instagram-share-native {
+          width: 100%;
+          margin-top: 12px;
+          padding: 13px;
+          background: #e9ded1;
+          color: #30231e;
+        }
+
+        @media (max-width: 520px) {
+          .instagram-share-modal {
+            padding: 28px 20px 22px;
+          }
+
+          .instagram-share-modal h3 {
+            font-size: 24px;
+          }
+        }
+
+      `}
+      </style>
 
     </section>
   );

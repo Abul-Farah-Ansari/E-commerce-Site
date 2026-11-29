@@ -2062,51 +2062,26 @@ export default function CategoryDetailsClient({
         ====================================================== */
 
         .products-grid {
-
-          width:
-
-            min(
-
-              1500px,
-
-              100%
-
-            );
-
+          width: min(1500px, 100%);
           margin: auto;
-
           display: grid;
-
-          grid-template-columns:
-
-            repeat(
-
-              4,
-
-              minmax(0,1fr)
-
-            );
-
-          gap:
-
-            45px 20px;
-
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-auto-rows: 1fr;
+          gap: 45px 20px;
         }
 
         .product-card {
-
           position: relative;
-
           min-width: 0;
-
+          height: 100%;
+          display: flex;
+          flex-direction: column;
         }
 
         .product-media {
-
           position: relative;
-
           width: 100%;
-
+          flex-shrink: 0;
         }
 
         .product-image {
@@ -2452,11 +2427,10 @@ export default function CategoryDetailsClient({
         ====================================================== */
 
         .product-details {
-
-          padding:
-
-            16px 2px 0;
-
+          padding: 16px 2px 0;
+          display: flex;
+          flex: 1;
+          flex-direction: column;
         }
 
         .product-meta {
@@ -2504,37 +2478,21 @@ export default function CategoryDetailsClient({
         }
 
         .product-name {
-
-          display: block;
-
+          display: -webkit-box;
+          min-height: 2.1em;
+          max-height: 2.1em;
           margin-top: 8px;
-
+          overflow: hidden;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
           color: #171717;
-
-          font-family:
-
-            var(--font-bodoni);
-
+          font-family: var(--font-bodoni);
           font-size: 23px;
-
           font-weight: 400;
-
-          line-height:
-
-            1.05;
-
-          letter-spacing:
-
-            -.025em;
-
-          text-decoration:
-
-            none;
-
-          transition:
-
-            opacity .2s ease;
-
+          line-height: 1.05;
+          letter-spacing: -.025em;
+          text-decoration: none;
+          transition: opacity .2s ease;
         }
 
         .product-name:hover {
@@ -2544,15 +2502,12 @@ export default function CategoryDetailsClient({
         }
 
         .price {
-
-          margin-top: 9px;
-
+          margin-top: auto;
+          padding-top: 9px;
+          min-height: 27px;
           display: flex;
-
           align-items: baseline;
-
           gap: 9px;
-
         }
 
         .price strong {
