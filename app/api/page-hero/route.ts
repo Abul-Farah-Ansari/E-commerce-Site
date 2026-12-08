@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 
 import { connectDB } from "@/lib/mongodb";
@@ -33,14 +34,11 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // TypeScript now knows this is a valid PageHeroSlug.
     const page: PageHeroSlug = pageParam;
 
     await connectDB();
 
-    const settings = await PageHeroSettings.findOne({
-      page,
-    })
+    const settings = await PageHeroSettings.findOne({ page })
       .select(
         [
           "page",
@@ -50,6 +48,11 @@ export async function GET(request: NextRequest) {
           "mobilePublicId",
           "imageUrl",
           "publicId",
+
+          // Independent homepage Sale section image
+          "saleSectionImageUrl",
+          "saleSectionPublicId",
+
           "altText",
           "eyebrow",
           "heading",
@@ -69,8 +72,7 @@ export async function GET(request: NextRequest) {
         },
         {
           headers: {
-            "Cache-Control":
-              "no-store, no-cache, must-revalidate",
+            "Cache-Control": "no-store, no-cache, must-revalidate",
           },
         }
       );
@@ -93,14 +95,25 @@ export async function GET(request: NextRequest) {
     const mobilePublicId =
       settings.mobilePublicId || "";
 
+    // Independent Sale section image
+    const saleSectionImageUrl =
+      settings.saleSectionImageUrl || "";
+
+    const saleSectionPublicId =
+      settings.saleSectionPublicId || "";
+
     const hero = {
       page: settings.page,
 
-      // Responsive image fields
+      // Responsive page hero images
       desktopImageUrl,
       desktopPublicId,
       mobileImageUrl,
       mobilePublicId,
+
+      // Independent homepage Sale image
+      saleSectionImageUrl,
+      saleSectionPublicId,
 
       // Legacy desktop aliases
       imageUrl: desktopImageUrl,
@@ -124,22 +137,17 @@ export async function GET(request: NextRequest) {
       },
       {
         headers: {
-          "Cache-Control":
-            "no-store, no-cache, must-revalidate",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
         },
       }
     );
   } catch (error) {
-    console.error(
-      "Public page hero API error:",
-      error
-    );
+    console.error("Public page hero API error:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message:
-          "Unable to load page hero settings.",
+        message: "Unable to load page hero settings.",
         hero: null,
       },
       {

@@ -12,11 +12,14 @@ import { Icon } from "@iconify/react";
 type WishlistButtonProps = {
   productId: string;
   className?: string;
+  /* Corner of the image the heart sits in. */
+  placement?: "left" | "right";
 };
 
 export default function WishlistButton({
   productId,
   className = "",
+  placement = "left",
 }: WishlistButtonProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -65,7 +68,7 @@ export default function WishlistButton({
             : [];
 
         const exists = products.some(
-          (product: any) =>
+          (product: { _id?: unknown } | null) =>
             String(product?._id) ===
             String(productId)
         );
@@ -188,7 +191,7 @@ export default function WishlistButton({
         wishlist-button
         group/heart
         absolute
-        left-3
+        ${placement === "right" ? "right-3" : "left-3"}
         top-3
         z-20
         flex
@@ -197,6 +200,10 @@ export default function WishlistButton({
         items-center
         justify-center
         rounded-full
+        after:absolute
+        after:-inset-1
+        after:rounded-full
+        after:content-['']
         bg-white/95
         shadow-sm
         backdrop-blur-sm

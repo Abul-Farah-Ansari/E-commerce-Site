@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -9,109 +10,26 @@ import {
 
 import type { TouchEvent } from "react";
 
-type HeroSlide = {
+export type HeroSlide = {
   desktopImageUrl: string;
   mobileImageUrl?: string;
   altText: string;
   sortOrder?: number;
 };
 
-const DEFAULT_ALT = "House of Orive fashion collection";
+type HeroProps = {
+  initialSlides?: HeroSlide[];
+};
+
 const SLIDE_INTERVAL = 5000;
 
-export default function Hero() {
-  const [slides, setSlides] = useState<HeroSlide[]>([]);
+export default function Hero({
+  initialSlides = [],
+}: HeroProps) {
+  const [slides] = useState<HeroSlide[]>(initialSlides);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
 
   const touchStartX = useRef<number | null>(null);
-
-  /*
-  =========================================================
-  LOAD HERO IMAGES
-  =========================================================
-  */
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadHero() {
-      try {
-        const response = await fetch("/api/hero", {
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          throw new Error("Unable to fetch hero images.");
-        }
-
-        const data = await response.json();
-
-        if (!active || !data.success) return;
-
-        const savedImages: HeroSlide[] =
-          Array.isArray(data.hero?.images)
-            ? data.hero.images
-                .map(
-                  (image: {
-                    desktopImageUrl?: string;
-                    mobileImageUrl?: string;
-                    imageUrl?: string;
-                    altText?: string;
-                    sortOrder?: number;
-                  }) => ({
-                    desktopImageUrl:
-                      image.desktopImageUrl ||
-                      image.imageUrl ||
-                      "",
-
-                    mobileImageUrl:
-                      image.mobileImageUrl || undefined,
-
-                    altText:
-                      image.altText || DEFAULT_ALT,
-
-                    sortOrder: image.sortOrder,
-                  })
-                )
-                .filter(
-                  (image: HeroSlide) =>
-                    Boolean(image.desktopImageUrl)
-                )
-                .sort(
-                  (a: HeroSlide, b: HeroSlide) =>
-                    (a.sortOrder ?? 0) -
-                    (b.sortOrder ?? 0)
-                )
-            : [];
-
-        if (!active) return;
-
-        setSlides(savedImages);
-        setActiveIndex(0);
-      } catch (error) {
-        console.error(
-          "Unable to load custom hero images:",
-          error
-        );
-
-        if (active) {
-          setSlides([]);
-          setActiveIndex(0);
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void loadHero();
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   /*
   =========================================================
@@ -210,11 +128,29 @@ export default function Hero() {
   =========================================================
   */
 
+  /*
+  Mobile sizing:
+  - Every slide has a dedicated mobile image: tall, cropped (cover) layout.
+  - Otherwise the desktop banner (1920x900, text baked in) is shown whole
+    at its own 32:15 ratio so no lettering gets cropped on phones.
+  */
+
+  const allSlidesHaveMobile =
+    slides.length > 0 &&
+    slides.every((slide) => Boolean(slide.mobileImageUrl));
+
+  const mobileSectionClass = allSlidesHaveMobile
+    ? "h-[60svh] min-h-[300px] max-h-[480px] bg-black"
+    : "aspect-[32/15] bg-[#FAF8F5]";
+
+  const mobileImageFitClass = allSlidesHaveMobile
+    ? "object-cover"
+    : "object-contain";
+
   return (
     <section
       aria-label="Featured fashion collection"
-      aria-busy={loading}
-      className="relative m-0 h-[60svh] min-h-[300px] max-h-[480px] w-full overflow-hidden bg-black p-0 md:h-[calc(100svh-76px)] md:min-h-[320px] md:max-h-none"
+      className={`relative m-0 w-full overflow-hidden p-0 ${mobileSectionClass} md:aspect-auto md:h-[calc(100svh-82px)] md:min-h-[320px] md:max-h-none md:bg-black`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -244,20 +180,14 @@ export default function Hero() {
             src={slide.desktopImageUrl}
             alt={slide.altText}
             fetchPriority={
-              index === activeIndex
-                ? "high"
-                : "auto"
+              index === 0 ? "high" : "auto"
             }
             loading={
-              index === activeIndex
-                ? "eager"
-                : "lazy"
+              index === 0 ? "eager" : "lazy"
             }
             draggable={false}
-            className="absolute inset-0 m-0 block h-full w-full object-cover object-center p-0"
-            aria-hidden={
-              index !== activeIndex
-            }
+            className={`absolute inset-0 m-0 block h-full w-full ${mobileImageFitClass} object-center p-0 md:object-cover`}
+            aria-hidden={index !== activeIndex}
           />
         </picture>
       ))}
@@ -266,42 +196,30 @@ export default function Hero() {
 
       {slides.length > 1 && (
         <>
-          {/* PREVIOUS */}
-
           <button
             type="button"
             onClick={goToPrevious}
             aria-label="Previous hero image"
-            className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:left-6 sm:h-12 sm:w-12"
+            className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 md:flex -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:left-6 sm:h-12 sm:w-12"
           >
-            <span aria-hidden="true">
-              ‹
-            </span>
+            <span aria-hidden="true">‹</span>
           </button>
-
-          {/* NEXT */}
 
           <button
             type="button"
             onClick={goToNext}
             aria-label="Next hero image"
-            className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:right-6 sm:h-12 sm:w-12"
+            className="absolute right-3 top-1/2 z-20 hidden h-10 w-10 md:flex -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:right-6 sm:h-12 sm:w-12"
           >
-            <span aria-hidden="true">
-              ›
-            </span>
+            <span aria-hidden="true">›</span>
           </button>
 
-          {/* SLIDE INDICATORS */}
-
-          <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+          <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 md:bottom-5 items-center gap-2">
             {slides.map((_, index) => (
               <button
                 key={index}
                 type="button"
-                onClick={() =>
-                  setActiveIndex(index)
-                }
+                onClick={() => setActiveIndex(index)}
                 aria-label={`Go to hero image ${index + 1}`}
                 aria-current={
                   index === activeIndex

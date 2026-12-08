@@ -786,7 +786,7 @@ function OrderDetailsStyles() {
         gap: 10px;
         margin-bottom: 38px;
         color: #99948c;
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .orive-detail-breadcrumb a {
@@ -807,16 +807,16 @@ function OrderDetailsStyles() {
       .orive-detail-eyebrow {
         margin: 0 0 9px;
         color: #969087;
-        font-size: 9px;
+        font-size: 11px;
         font-weight: 700;
         letter-spacing: .18em;
       }
 
       .orive-detail-header h1 {
         margin: 0;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: clamp(42px, 6vw, 65px);
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: -.05em;
       }
 
@@ -838,7 +838,7 @@ function OrderDetailsStyles() {
         border: 1px solid #dedbd5;
         background: #fff;
         color: #171715;
-        font-size: 10px;
+        font-size: 11px;
         cursor: pointer;
       }
 
@@ -869,9 +869,9 @@ function OrderDetailsStyles() {
       .orive-detail-section-heading h2,
       .orive-detail-card h2 {
         margin: 0;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 25px;
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: -.03em;
       }
 
@@ -881,7 +881,7 @@ function OrderDetailsStyles() {
         padding: 8px 11px;
         background: #eeefe9;
         color: #59644d;
-        font-size: 9px;
+        font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
       }
@@ -909,7 +909,7 @@ function OrderDetailsStyles() {
         align-items: center;
         gap: 10px;
         color: #aaa49a;
-        font-size: 10px;
+        font-size: 11px;
         text-align: center;
       }
 
@@ -994,7 +994,7 @@ function OrderDetailsStyles() {
       .orive-shipment-overview span,
       .orive-order-meta span {
         color: #969087;
-        font-size: 8px;
+        font-size: 11px;
         font-weight: 700;
         letter-spacing: .12em;
       }
@@ -1013,7 +1013,7 @@ function OrderDetailsStyles() {
         padding: 0 17px;
         border: 1px solid #171715;
         text-decoration: none;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 700;
       }
 
@@ -1028,7 +1028,7 @@ function OrderDetailsStyles() {
         gap: 8px;
         margin: 16px 0 0;
         color: #77736d;
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .orive-shipment-events {
@@ -1039,9 +1039,9 @@ function OrderDetailsStyles() {
 
       .orive-shipment-events h3 {
         margin: 0 0 22px;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 19px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-shipment-event {
@@ -1068,13 +1068,13 @@ function OrderDetailsStyles() {
       .orive-shipment-event p {
         margin: 5px 0;
         color: #77736d;
-        font-size: 10px;
+        font-size: 12px;
         line-height: 1.6;
       }
 
       .orive-shipment-event small {
         color: #a09a91;
-        font-size: 9px;
+        font-size: 11px;
       }
 
       .orive-no-events {
@@ -1126,13 +1126,13 @@ function OrderDetailsStyles() {
       .orive-detail-product-info span,
       .orive-detail-product-info small {
         color: #888279;
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .orive-detail-product-total {
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 17px;
-        font-weight: 400;
+        font-weight: 500;
         white-space: nowrap;
       }
 
@@ -1169,7 +1169,7 @@ function OrderDetailsStyles() {
         display: flex;
         justify-content: space-between;
         gap: 12px;
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .orive-payment-info span,
@@ -1196,9 +1196,9 @@ function OrderDetailsStyles() {
       }
 
       .orive-grand-total strong:last-child {
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 21px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-order-meta {
@@ -1213,7 +1213,7 @@ function OrderDetailsStyles() {
       }
 
       .orive-order-meta strong {
-        font-size: 10px;
+        font-size: 11px;
         overflow-wrap: anywhere;
       }
 
@@ -1232,7 +1232,7 @@ function OrderDetailsStyles() {
         gap: 8px;
         color: #292824;
         text-decoration: none;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 700;
       }
 
@@ -1254,15 +1254,15 @@ function OrderDetailsStyles() {
 
       .orive-detail-state h2 {
         margin: 0;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 27px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-detail-state p {
         margin: 0;
         color: #888279;
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.7;
       }
 
@@ -1293,7 +1293,7 @@ function OrderDetailsStyles() {
         border: 1px solid #a45e5e;
         background: #fff;
         color: #a45e5e;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 700;
         cursor: pointer;
       }
@@ -1338,9 +1338,9 @@ function OrderDetailsStyles() {
 
       .orive-cancel-modal h2 {
         margin: 0 0 12px;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 30px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-cancel-description {
@@ -1374,7 +1374,7 @@ function OrderDetailsStyles() {
         display: block;
         margin-top: 6px;
         color: #99948c;
-        font-size: 9px;
+        font-size: 11px;
         text-align: right;
       }
 
@@ -1422,7 +1422,7 @@ function OrderDetailsStyles() {
         border: 1px solid #171715;
         background: #fff;
         color: #171715;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 700;
         cursor: pointer;
       }

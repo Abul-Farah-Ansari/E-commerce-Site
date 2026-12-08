@@ -89,7 +89,7 @@ export default function AboutPage() {
           <div className="mt-20 space-y-7 border-t border-[#eeeeee] pt-10 sm:mt-24">
 
             <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
-              <span className="text-[10px] uppercase tracking-[0.12em] text-[#777777]">
+              <span className="text-[11px] uppercase tracking-[0.12em] text-[#777777]">
                 Founder:
               </span>
 
@@ -99,7 +99,7 @@ export default function AboutPage() {
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
-              <span className="text-[10px] uppercase tracking-[0.12em] text-[#777777]">
+              <span className="text-[11px] uppercase tracking-[0.12em] text-[#777777]">
                 Founded:
               </span>
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
-              <span className="text-[10px] uppercase tracking-[0.12em] text-[#777777]">
+              <span className="text-[11px] uppercase tracking-[0.12em] text-[#777777]">
                 Location:
               </span>
 
@@ -119,7 +119,7 @@ export default function AboutPage() {
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
-              <span className="text-[10px] uppercase tracking-[0.12em] text-[#777777]">
+              <span className="text-[11px] uppercase tracking-[0.12em] text-[#777777]">
                 Brand:
               </span>
 
@@ -140,7 +140,7 @@ export default function AboutPage() {
               Everyday confidence.
             </p>
 
-            <p className="mt-4 text-[9px] font-medium uppercase tracking-[0.22em] text-[#999999]">
+            <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#999999]">
               House Of Orive
             </p>
 

@@ -34,7 +34,7 @@ export default function ContactPage() {
           <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
             {/* CONTACT INFORMATION */}
             <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-black/40">
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-black/40">
                 Contact Information
               </p>
 
@@ -63,7 +63,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="min-w-0 flex-1 py-0.5">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-black/45">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-black/45">
                       Email Us
                     </p>
                     <p className="mt-2 break-all text-sm font-medium">
@@ -93,7 +93,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex-1 py-0.5">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-black/45">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-black/45">
                       Call Us
                     </p>
                     <p className="mt-2 text-sm font-medium">
@@ -125,7 +125,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex-1 py-0.5">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-black/45">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-black/45">
                       Visit Us
                     </p>
 
@@ -133,7 +133,7 @@ export default function ContactPage() {
                       {ADDRESS}
                     </p>
 
-                    <p className="mt-3 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.15em]">
+                    <p className="mt-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.15em]">
                       Get Directions
                       <Icon
                         icon="solar:arrow-up-right-linear"
@@ -147,7 +147,7 @@ export default function ContactPage() {
 
               {/* SOCIAL LINKS */}
               <div className="mt-9">
-                <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-black/45">
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-black/45">
                   Follow Our World
                 </p>
 
@@ -179,7 +179,7 @@ export default function ContactPage() {
             <div>
               <div className="mb-7 flex items-end justify-between gap-5">
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-black/40">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-black/40">
                     Write To Us
                   </p>
 
@@ -219,7 +219,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="mt-8 border-b border-black pb-2 text-[10px] font-medium uppercase tracking-[0.18em]"
+                      className="mt-8 border-b border-black pb-2 text-[11px] font-medium uppercase tracking-[0.18em]"
                     >
                       Send Another Message
                     </button>
@@ -234,7 +234,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="mb-2.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-black/65"
+                        className="mb-2.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-black/65"
                       >
                         Your Name *
                       </label>
@@ -253,7 +253,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="contact-phone"
-                        className="mb-2.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-black/65"
+                        className="mb-2.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-black/65"
                       >
                         Phone Number
                       </label>
@@ -272,7 +272,7 @@ export default function ContactPage() {
                   <div className="mt-6">
                     <label
                       htmlFor="contact-email"
-                      className="mb-2.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-black/65"
+                      className="mb-2.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-black/65"
                     >
                       Email Address *
                     </label>
@@ -291,7 +291,7 @@ export default function ContactPage() {
                   <div className="mt-6">
                     <label
                       htmlFor="contact-subject"
-                      className="mb-2.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-black/65"
+                      className="mb-2.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-black/65"
                     >
                       How Can We Help? *
                     </label>
@@ -317,7 +317,7 @@ export default function ContactPage() {
                   <div className="mt-6">
                     <label
                       htmlFor="contact-message"
-                      className="mb-2.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-black/65"
+                      className="mb-2.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-black/65"
                     >
                       Your Message *
                     </label>
@@ -334,7 +334,7 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    className="group mt-7 flex min-h-14 w-full items-center justify-center gap-3 bg-black px-6 py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-black/80"
+                    className="group mt-7 flex min-h-14 w-full items-center justify-center gap-3 bg-black px-6 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-black/80"
                   >
                     Send Your Message
 
@@ -346,7 +346,7 @@ export default function ContactPage() {
                     />
                   </button>
 
-                  <p className="mt-4 text-center text-[10px] leading-5 text-black/40">
+                  <p className="mt-4 text-center text-[11px] leading-5 text-black/40">
                     We appreciate you reaching out to House Of Orive.
                   </p>
                 </form>
@@ -363,7 +363,7 @@ export default function ContactPage() {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-black/40" />
 
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-black/45">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-black/45">
                     Find Our Location
                   </p>
                 </div>
@@ -387,7 +387,7 @@ export default function ContactPage() {
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-3 border-b border-black pb-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-opacity hover:opacity-55"
+                className="inline-flex w-fit items-center gap-3 border-b border-black pb-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-opacity hover:opacity-55"
               >
                 Open Google Maps
 
@@ -419,7 +419,7 @@ export default function ContactPage() {
                   />
 
                   <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.16em]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.16em]">
                       House Of Orive
                     </p>
 
@@ -437,7 +437,7 @@ export default function ContactPage() {
         <section className="border-t border-black/10 bg-white">
           <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-7 px-6 py-14 sm:px-10 md:flex-row md:items-center lg:px-16 lg:py-16">
             <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-black/40">
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-black/40">
                 The House Of Orive Experience
               </p>
 
@@ -452,7 +452,7 @@ export default function ContactPage() {
 
             <Link
               href="/products"
-              className="group inline-flex min-h-12 items-center justify-center gap-4 border border-black px-6 py-4 text-[10px] font-medium uppercase tracking-[0.17em] transition-colors duration-300 hover:bg-black hover:text-white"
+              className="group inline-flex min-h-12 items-center justify-center gap-4 border border-black px-6 py-4 text-[11px] font-medium uppercase tracking-[0.17em] transition-colors duration-300 hover:bg-black hover:text-white"
             >
               Explore Collection
 

@@ -238,7 +238,7 @@ export default function ForgotPasswordPage() {
               href="/"
               style={{
                 display: "inline-block",
-                fontFamily: "Georgia, 'Times New Roman', serif",
+                fontFamily: "var(--font-display)",
                 fontSize: "27px",
                 letterSpacing: "1px",
                 color: "#292521",
@@ -260,7 +260,7 @@ export default function ForgotPasswordPage() {
 
             <h1
               style={{
-                fontFamily: "Georgia, 'Times New Roman', serif",
+                fontFamily: "var(--font-display)",
                 fontSize: "29px",
                 fontWeight: 400,
                 margin: "0 0 10px",

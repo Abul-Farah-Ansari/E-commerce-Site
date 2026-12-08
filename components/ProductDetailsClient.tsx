@@ -40,6 +40,21 @@ type ProductDetailsClientProps = {
   initialProduct: Product;
 };
 
+/**
+ * Requests appropriately sized, automatically formatted Cloudinary images.
+ * Non-Cloudinary URLs are returned unchanged.
+ */
+const getCloudinaryImageUrl = (url: string, width: number): string => {
+  if (!url || !url.includes("res.cloudinary.com")) {
+    return url;
+  }
+
+  return url.replace(
+    "/image/upload/",
+    `/image/upload/f_auto,q_auto,w_${width}/`
+  );
+};
+
 export default function ProductDetailsClient({
   initialProduct,
 }: ProductDetailsClientProps) {
@@ -605,7 +620,7 @@ export default function ProductDetailsClient({
                           }}
                         >
                           <img
-                            src={image}
+                            src={getCloudinaryImageUrl(image, 240)}
                             alt={`${product.name} thumbnail ${index + 1}`}
                             loading="lazy"
                             style={{
@@ -643,13 +658,12 @@ export default function ProductDetailsClient({
                     aspectRatio: "4 / 5",
                     overflow: "hidden",
                     background: "#FAF8F5",
-                    border: "1px solid #eee9e1",
                     cursor: mainImage ? "crosshair" : "default",
                   }}
                 >
                   {mainImage ? (
                     <img
-                      src={mainImage}
+                      src={getCloudinaryImageUrl(mainImage, 1000)}
                       alt={product.name}
                       fetchPriority="high"
                       style={{
@@ -665,6 +679,7 @@ export default function ProductDetailsClient({
                       style={{
                         width: "100%",
                         height: "100%",
+                        minHeight: "320px",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -680,7 +695,7 @@ export default function ProductDetailsClient({
                       className="product-image-zoom-preview"
                       aria-label="3x magnified product image preview"
                       style={{
-                        backgroundImage: `url("${mainImage}")`,
+                        backgroundImage: `url("${getCloudinaryImageUrl(mainImage, 1800)}")`,
                         backgroundSize: "300% 300%",
                         backgroundPosition: `${zoomPosition.x}% ${zoomPosition.y}%`,
                       }}
@@ -735,30 +750,73 @@ export default function ProductDetailsClient({
                 </div>
               </div>
 
-              {/* Service assurances */}
-              <div
-                className="product-service-cards"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                  gap: "10px",
-                  marginTop: "18px",
-                }}
-              >
-                <div style={{ background: "#FAF8F5", padding: "14px 8px", textAlign: "center" }}>
-                  <Icon icon="solar:shield-check-linear" width="21" />
-                  <div style={{ marginTop: "6px", fontSize: "11px", color: "#555", fontWeight: 600 }}>Quality</div>
-                </div>
-                <div style={{ background: "#FAF8F5", padding: "14px 8px", textAlign: "center" }}>
-                  <Icon icon="solar:delivery-linear" width="21" />
-                  <div style={{ marginTop: "6px", fontSize: "11px", color: "#555", fontWeight: 600 }}>Fast Delivery</div>
-                </div>
-                <div style={{ background: "#FAF8F5", padding: "14px 8px", textAlign: "center" }}>
-                  <Icon icon="solar:refresh-linear" width="21" />
-                 
-                </div>
-              </div>
-            </div>
+             
+{/* Service assurances */}
+<div
+  className="product-service-cards"
+  style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gap: "12px",
+    marginTop: "20px",
+  }}
+>
+  {[
+    {
+      icon: "solar:shield-check-linear",
+      label: "Quality Assured",
+    },
+    {
+      icon: "solar:delivery-linear",
+      label: "Fast Delivery",
+    },
+    {
+      icon: "solar:refresh-linear",
+      label: "Easy Exchanges",
+    },
+  ].map((item) => (
+    <div
+      key={item.label}
+      style={{
+        minWidth: 0,
+        minHeight: "76px",
+        padding: "14px 8px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "9px",
+        background: "#FFFFFF",
+        border: "1px solid #EAE5DD",
+        borderRadius: "8px",
+        textAlign: "center",
+      }}
+    >
+      <Icon
+        icon={item.icon}
+        width="22"
+        height="22"
+        style={{
+          display: "block",
+          color: "#29251F",
+          flexShrink: 0,
+        }}
+      />
+
+      <span
+        style={{
+          fontSize: "11px",
+          lineHeight: 1.3,
+          color: "#44403A",
+          fontWeight: 600,
+          whiteSpace: "normal",
+        }}
+      >
+        {item.label}
+      </span>
+    </div>
+  ))}
+</div></div>
 
             {/* ================= PRODUCT INFO ================= */}
 
@@ -1450,7 +1508,42 @@ export default function ProductDetailsClient({
                  
 
                   <div>
-                   
+                   <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    padding: "17px 0",
+  }}
+>
+  <Icon
+    icon="solar:refresh-linear"
+    width="22"
+    style={{ flexShrink: 0 }}
+  />
+
+  <div>
+    <div
+      style={{
+        fontSize: "13px",
+        fontWeight: 700,
+        color: "#111",
+        marginBottom: "3px",
+      }}
+    >
+      Easy Exchanges
+    </div>
+
+    <div
+      style={{
+        fontSize: "12px",
+        color: "#777",
+      }}
+    >
+      Need a different size? Contact our team for exchange assistance.
+    </div>
+  </div>
+</div>
 
                   
                   </div>
@@ -1846,7 +1939,7 @@ export default function ProductDetailsClient({
         .size-guide-figure-label {
           margin: 0;
           color: #8b7a64;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.2em;
           text-transform: uppercase;
@@ -1855,9 +1948,9 @@ export default function ProductDetailsClient({
         .size-guide-header h2 {
           margin: 9px 0 7px;
           color: #171613;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(27px, 3.3vw, 40px);
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.045em;
           line-height: 1.05;
         }
@@ -1907,9 +2000,9 @@ export default function ProductDetailsClient({
         .size-guide-section-heading h3 {
           margin: 8px 0 7px;
           color: #171613;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 25px;
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.035em;
         }
 
@@ -1944,7 +2037,7 @@ export default function ProductDetailsClient({
           border: 1px solid #ded6ca;
           border-radius: 0;
           color: #887965;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 11px;
         }
 
@@ -1958,7 +2051,7 @@ export default function ProductDetailsClient({
         .size-guide-instruction-list p {
           margin: 0;
           color: #77716a;
-          font-size: 11px;
+          font-size: 12px;
           line-height: 1.7;
         }
 
@@ -1993,7 +2086,7 @@ export default function ProductDetailsClient({
           max-width: 340px;
           margin: 0;
           color: #82796e;
-          font-size: 11px;
+          font-size: 12px;
           line-height: 1.65;
         }
 
@@ -2043,7 +2136,7 @@ export default function ProductDetailsClient({
         }
 
         .size-guide-chart-heading > p {
-          font-size: 11px;
+          font-size: 12px;
         }
 
         .size-guide-table-scroll {
@@ -2074,7 +2167,7 @@ export default function ProductDetailsClient({
         .size-guide-table thead th {
           background: #171613;
           color: #fff;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
@@ -2119,7 +2212,7 @@ export default function ProductDetailsClient({
 
         .size-guide-note p {
           margin: 0;
-          font-size: 11px;
+          font-size: 12px;
           line-height: 1.6;
         }
 
@@ -2132,7 +2225,7 @@ export default function ProductDetailsClient({
           border-top: 1px solid #e7e2d9;
           background: #f6f3ed;
           color: #8b7a64;
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.16em;
           text-transform: uppercase;
@@ -2197,7 +2290,7 @@ export default function ProductDetailsClient({
 
           .size-guide-footer {
             padding: 12px 19px;
-            font-size: 7px;
+            font-size: 11px;
           }
         }
 
@@ -2283,7 +2376,7 @@ export default function ProductDetailsClient({
           padding: 5px 7px;
           color: #fff;
           background: rgba(23, 23, 23, 0.82);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.08em;
         }
@@ -2319,22 +2412,44 @@ export default function ProductDetailsClient({
             gap: 10px !important;
           }
 
+          /* Thumbnails: clean horizontal strip, about 4.5 visible, snap. */
           .product-gallery-thumbnails {
             width: 100%;
             max-height: none;
             flex-direction: row;
+            gap: 8px;
             overflow-x: auto;
             overflow-y: hidden;
-            padding-bottom: 4px;
+            padding-bottom: 2px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          .product-gallery-thumbnails::-webkit-scrollbar {
+            display: none;
           }
 
           .product-gallery-thumbnails button {
-            width: 68px !important;
-            min-width: 68px;
+            flex: 0 0 calc((100% - 32px) / 4.5) !important;
+            width: auto !important;
+            min-width: 0;
+            padding: 0 !important;
+            scroll-snap-align: start;
           }
 
+          .product-gallery-thumbnails button img {
+            object-fit: cover !important;
+          }
+
+          /* Main image fills the width at its own aspect ratio (no bars). */
           .product-main-image {
-            aspect-ratio: 4 / 5 !important;
+            aspect-ratio: auto !important;
+            background: transparent !important;
+          }
+
+          .product-main-image img {
+            height: auto !important;
           }
 
           .product-details-grid {

@@ -12,6 +12,45 @@ type HomeVideo = {
   sortOrder: number;
 };
 
+/*
+  Descriptions come from the admin as plain text. Turn "*" / "•" bullets
+  (inline or one per line) and "- " lines into a real list, and drop
+  markdown bold markers, so raw asterisks never reach the page.
+*/
+type DescriptionBlock =
+  | { type: "p"; text: string }
+  | { type: "ul"; items: string[] };
+
+function parseDescription(text: string): DescriptionBlock[] {
+  const blocks: DescriptionBlock[] = [];
+
+  const pushItem = (item: string) => {
+    const last = blocks[blocks.length - 1];
+    if (last && last.type === "ul") last.items.push(item);
+    else blocks.push({ type: "ul", items: [item] });
+  };
+
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/\*\*(.+?)\*\*/g, "$1").trim();
+    if (!line) continue;
+
+    const dashItem = line.match(/^[-–]\s+(.*)$/);
+    if (dashItem) {
+      pushItem(dashItem[1].trim());
+      continue;
+    }
+
+    const [lead, ...items] = line.split(/^[*•]\s*|\s[*•]\s+/);
+    if (lead && lead.trim()) blocks.push({ type: "p", text: lead.trim() });
+    items
+      .map((item) => item.replace(/[*•]+$/, "").trim())
+      .filter(Boolean)
+      .forEach(pushItem);
+  }
+
+  return blocks;
+}
+
 export default function HomeVideoSection() {
   const [videos, setVideos] = useState<HomeVideo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -105,7 +144,21 @@ export default function HomeVideoSection() {
           <div className="single-caption">
             <span className="caption-eyebrow">HOUSE OF ORIVE</span>
             <h2>{video.title}</h2>
-            {video.description && <p>{video.description}</p>}
+            {video.description && (
+              <div className="video-desc">
+                {parseDescription(video.description).map((block, blockIndex) =>
+                  block.type === "p" ? (
+                    <p key={blockIndex}>{block.text}</p>
+                  ) : (
+                    <ul key={blockIndex}>
+                      {block.items.map((item, itemIndex) => (
+                        <li key={itemIndex}>{item}</li>
+                      ))}
+                    </ul>
+                  )
+                )}
+              </div>
+            )}
           </div>
 
           <button
@@ -166,17 +219,34 @@ export default function HomeVideoSection() {
             display: block;
             margin-bottom: 13px;
             color: rgba(255, 255, 255, 0.8);
-            font-size: 10px;
+            font-size: 11px;
             letter-spacing: 0.25em;
           }
 
           .single-caption h2 {
             margin: 0 0 10px;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: clamp(30px, 4.5vw, 60px);
-            font-weight: 400;
+            font-weight: 500;
             letter-spacing: -0.04em;
             line-height: 1.12;
+          }
+
+          .single-caption ul {
+            margin: 8px 0 0;
+            padding-left: 1.15em;
+            list-style: disc;
+          }
+
+          .single-caption li {
+            margin: 3px 0 0;
+            color: inherit;
+            font-size: 14px;
+            line-height: 1.6;
+          }
+
+          .single-caption ul li::marker {
+            color: rgba(255, 255, 255, 0.7);
           }
 
           .single-caption p {
@@ -276,7 +346,21 @@ export default function HomeVideoSection() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h2>{video.title}</h2>
-                    {video.description && <p>{video.description}</p>}
+                    {video.description && (
+              <div className="video-desc">
+                {parseDescription(video.description).map((block, blockIndex) =>
+                  block.type === "p" ? (
+                    <p key={blockIndex}>{block.text}</p>
+                  ) : (
+                    <ul key={blockIndex}>
+                      {block.items.map((item, itemIndex) => (
+                        <li key={itemIndex}>{item}</li>
+                      ))}
+                    </ul>
+                  )
+                )}
+              </div>
+            )}
                   </div>
                 </div>
 
@@ -312,16 +396,16 @@ export default function HomeVideoSection() {
             display: block;
             margin-bottom: 12px;
             color: #8a7964;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
             letter-spacing: 0.24em;
           }
 
           .two-heading h2 {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: clamp(30px, 4vw, 46px);
-            font-weight: 400;
+            font-weight: 500;
             letter-spacing: -0.04em;
           }
 
@@ -374,17 +458,34 @@ export default function HomeVideoSection() {
             display: block;
             margin-bottom: 12px;
             color: rgba(255, 255, 255, 0.8);
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: 14px;
             font-style: italic;
           }
 
           .two-overlay h2 {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: clamp(23px, 2.6vw, 34px);
-            font-weight: 400;
+            font-weight: 500;
             line-height: 1.2;
+          }
+
+          .two-overlay ul {
+            margin: 8px 0 0;
+            padding-left: 1.15em;
+            list-style: disc;
+          }
+
+          .two-overlay li {
+            margin: 3px 0 0;
+            color: inherit;
+            font-size: 13px;
+            line-height: 1.6;
+          }
+
+          .two-overlay ul li::marker {
+            color: rgba(255, 255, 255, 0.7);
           }
 
           .two-overlay p {
@@ -488,7 +589,21 @@ export default function HomeVideoSection() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3>{video.title}</h3>
-                  {video.description && <p>{video.description}</p>}
+                  {video.description && (
+              <div className="video-desc">
+                {parseDescription(video.description).map((block, blockIndex) =>
+                  block.type === "p" ? (
+                    <p key={blockIndex}>{block.text}</p>
+                  ) : (
+                    <ul key={blockIndex}>
+                      {block.items.map((item, itemIndex) => (
+                        <li key={itemIndex}>{item}</li>
+                      ))}
+                    </ul>
+                  )
+                )}
+              </div>
+            )}
                 </div>
               </div>
 
@@ -525,16 +640,16 @@ export default function HomeVideoSection() {
           display: block;
           margin-bottom: 13px;
           color: #8a7964;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.25em;
         }
 
         .gallery-heading h2 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(29px, 4vw, 48px);
-          font-weight: 400;
+          font-weight: 500;
           line-height: 1.15;
           letter-spacing: -0.045em;
         }
@@ -640,18 +755,35 @@ export default function HomeVideoSection() {
           display: block;
           margin-bottom: 10px;
           color: rgba(255, 255, 255, 0.8);
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 13px;
           font-style: italic;
         }
 
         .tile-caption h3 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 23px;
-          font-weight: 400;
+          font-weight: 500;
           line-height: 1.25;
           overflow-wrap: anywhere;
+        }
+
+        .tile-caption ul {
+          margin: 8px 0 0;
+          padding-left: 1.15em;
+          list-style: disc;
+        }
+
+        .tile-caption li {
+          margin: 3px 0 0;
+          color: inherit;
+          font-size: 12px;
+          line-height: 1.6;
+        }
+
+        .tile-caption ul li::marker {
+          color: rgba(255, 255, 255, 0.7);
         }
 
         .tile-caption p {
@@ -822,7 +954,21 @@ function FullscreenViewer({
 
         <div className="fullscreen-caption">
           <h2>{video.title}</h2>
-          {video.description && <p>{video.description}</p>}
+          {video.description && (
+              <div className="video-desc">
+                {parseDescription(video.description).map((block, blockIndex) =>
+                  block.type === "p" ? (
+                    <p key={blockIndex}>{block.text}</p>
+                  ) : (
+                    <ul key={blockIndex}>
+                      {block.items.map((item, itemIndex) => (
+                        <li key={itemIndex}>{item}</li>
+                      ))}
+                    </ul>
+                  )
+                )}
+              </div>
+            )}
         </div>
       </div>
 
@@ -869,6 +1015,23 @@ function FullscreenViewer({
           margin: 0;
           font-size: 20px;
           font-weight: 400;
+        }
+
+        .fullscreen-caption ul {
+          margin: 8px 0 0;
+          padding-left: 1.15em;
+          list-style: disc;
+        }
+
+        .fullscreen-caption li {
+          margin: 3px 0 0;
+          color: inherit;
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        .fullscreen-caption ul li::marker {
+          color: rgba(255, 255, 255, 0.7);
         }
 
         .fullscreen-caption p {

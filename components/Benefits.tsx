@@ -133,7 +133,7 @@ export default function Benefits() {
 
         .benefits-eyebrow {
           color: #796a58;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.24em;
           text-align: center;
@@ -147,9 +147,9 @@ export default function Benefits() {
 
         .benefits-intro h2 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(30px, 3.5vw, 48px);
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.045em;
           line-height: 1.18;
         }
@@ -202,7 +202,7 @@ export default function Benefits() {
 
         .benefit-number {
           color: #a49a8b;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 14px;
           font-style: italic;
         }
@@ -255,7 +255,7 @@ export default function Benefits() {
         .benefit-kicker {
           margin: 0 0 9px;
           color: #897965;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.13em;
           line-height: 1.5;
@@ -264,9 +264,9 @@ export default function Benefits() {
 
         .benefit-copy h3 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(19px, 1.6vw, 24px);
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.035em;
           line-height: 1.3;
         }
@@ -300,7 +300,7 @@ export default function Benefits() {
         }
 
         .benefits-footer span {
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.2em;
         }
@@ -446,7 +446,7 @@ export default function Benefits() {
           }
 
           .benefits-eyebrow {
-            font-size: 8px;
+            font-size: 11px;
             letter-spacing: 0.17em;
           }
 
@@ -491,7 +491,7 @@ export default function Benefits() {
           }
 
           .benefit-kicker {
-            font-size: 8px;
+            font-size: 11px;
             letter-spacing: 0.08em;
           }
 
@@ -501,7 +501,7 @@ export default function Benefits() {
 
           .benefit-description {
             margin-top: 9px;
-            font-size: 11px;
+            font-size: 12px;
             line-height: 1.7;
           }
 
@@ -510,7 +510,7 @@ export default function Benefits() {
           }
 
           .benefits-footer span {
-            font-size: 8px;
+            font-size: 11px;
             letter-spacing: 0.13em;
           }
         }

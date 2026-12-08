@@ -20,14 +20,14 @@ export default function ReturnRefundPolicyPage() {
           .policy-back-link{display:inline-flex;gap:9px;align-items:center;color:#555;font-size:12px;letter-spacing:.04em;text-decoration:none}
           .policy-back-link:hover,.policy-footer a:hover{color:#000}
           .policy-header{padding:78px 0 42px;max-width:720px}
-          .policy-eyebrow{margin:0 0 18px;color:#777168;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-          .policy-page h1{margin:0;font-family:var(--font-cormorant,Georgia,serif);font-size:clamp(45px,8vw,78px);font-weight:400;letter-spacing:-.055em;line-height:.98}
+          .policy-eyebrow{margin:0 0 18px;color:#777168;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+          .policy-page h1{margin:0;font-family: var(--font-display);font-size:clamp(45px,8vw,78px);font-weight: 500;letter-spacing:-.055em;line-height:.98}
           .policy-intro{max-width:650px;margin:26px 0 0;color:#64615c;font-size:15px;line-height:1.9}
           .policy-rule{height:1px;background:#dcd9d2}
           .policy-section{display:grid;grid-template-columns:54px minmax(0,1fr);gap:22px;padding:34px 0;border-bottom:1px solid #e3e0da}
           .policy-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid #d8d3ca;border-radius:50%;color:#554f45;background:#fbfaf8}
           .policy-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-          .policy-section h2,.policy-contact h2{margin:0 0 12px;font-family:var(--font-cormorant,Georgia,serif);font-size:clamp(25px,4vw,34px);font-weight:400;letter-spacing:-.025em}
+          .policy-section h2,.policy-contact h2{margin:0 0 12px;font-family: var(--font-display);font-size:clamp(25px,4vw,34px);font-weight: 500;letter-spacing:-.025em}
           .policy-section p{margin:0;color:#5f5c57;font-size:14px;line-height:1.9}
           .policy-list{display:grid;gap:11px;margin:0;padding-left:19px;color:#5f5c57;font-size:14px;line-height:1.9}
           .policy-list li{padding-left:4px}
@@ -37,7 +37,7 @@ export default function ReturnRefundPolicyPage() {
           .policy-contact h2{margin-bottom:10px;color:#fff}
           .policy-contact>p:not(.policy-eyebrow){margin:0;color:#c5c2bd;font-size:14px;line-height:1.9}
           .policy-button{display:inline-flex;align-items:center;gap:18px;margin-top:24px;padding:13px 17px;background:#f8f7f4;color:#171717;font-size:11px;font-weight:700;letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
-          .policy-footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:36px;color:#777168;font-size:10px;letter-spacing:.12em}
+          .policy-footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:36px;color:#777168;font-size:11px;letter-spacing:.12em}
           .policy-footer a{color:#777168;text-decoration:none;letter-spacing:0}
           @media(max-width:560px){.policy-page{padding:24px 17px 44px}.policy-header{padding:60px 0 32px}.policy-section{grid-template-columns:42px minmax(0,1fr);gap:14px;padding:26px 0}.policy-icon{width:38px;height:38px}.policy-section p,.policy-list{font-size:13px}.policy-contact{padding:25px 20px}}
         `}</style>

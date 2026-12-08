@@ -429,7 +429,7 @@ export default function Categories() {
           }
 
           .categories-label {
-            font-size: 10px !important;
+            font-size: 11px !important;
             letter-spacing: 0.2em !important;
           }
 
@@ -495,7 +495,7 @@ export default function Categories() {
           }
 
           .category-description {
-            font-size: 7px !important;
+            font-size: 11px !important;
             letter-spacing: 0.08em !important;
             margin-bottom: 5px !important;
           }
@@ -576,7 +576,7 @@ export default function Categories() {
           }
 
           .category-description {
-            font-size: 6px !important;
+            font-size: 11px !important;
             letter-spacing: 0.07em !important;
             margin-bottom: 4px !important;
           }
@@ -644,7 +644,7 @@ export default function Categories() {
           }
 
           .category-description {
-            font-size: 5.5px !important;
+            font-size: 11px !important;
           }
 
           .category-name {

@@ -40,6 +40,51 @@ type CategoryPageProps = {
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1800&q=90";
 
+
+
+// Category-specific editorial copy. Keep these descriptions aligned with
+// the products actually available in each collection.
+function getEditorialContent(category: Category) {
+  const categoryKey = `${category.slug} ${category.name}`.toLowerCase();
+
+  if (categoryKey.includes("kurta") && !categoryKey.includes("kurti")) {
+    return {
+      heading: <>Made for <i>everyday expression.</i></>,
+      description:
+        "Explore kurta styles selected for versatile dressing, from relaxed everyday looks to thoughtfully styled outfits. Discover the pieces that suit your wardrobe and the occasions you dress for.",
+    };
+  }
+
+  if (categoryKey.includes("kurti")) {
+    return {
+      heading: <>A little ease, <i>a lot of style.</i></>,
+      description:
+        "Discover kurtis designed to bring ease and individuality to your wardrobe. Explore the available styles and find pieces that work for everyday plans and effortless styling.",
+    };
+  }
+
+  if (categoryKey.includes("suit")) {
+    return {
+      heading: <>Tradition with <i>a modern touch.</i></>,
+      description:
+        "Explore ethnic suit styles that bring together classic inspiration and contemporary dressing. Browse the collection to find an outfit for the moments that matter.",
+    };
+  }
+
+  if (categoryKey.includes("festive")) {
+    return {
+      heading: <>Dress for <i>the moments that matter.</i></>,
+      description:
+        "Explore festive styles selected for celebrations and special occasions. Discover the available designs and find a look that feels right for your next gathering.",
+    };
+  }
+
+  return {
+    heading: <>Designed for <i>your kind of elegance.</i></>,
+    description:
+      `Explore the ${category.name} collection at House of Orive. Browse the available styles and discover pieces selected to bring character and versatility to your wardrobe.`,
+  };
+}
 export default function CategoryDetailsClient({
   initialCategory,
   initialProducts,
@@ -47,6 +92,7 @@ export default function CategoryDetailsClient({
   const category = initialCategory;
   const products = initialProducts;
   const loading = false;
+  const editorialContent = getEditorialContent(category);
 
   const [activeFilter, setActiveFilter] = useState<
     "all" | "new" | "sale"
@@ -250,13 +296,7 @@ export default function CategoryDetailsClient({
 
               }
 
-              alt={
-
-                category?.name ||
-
-                "House Of Orive"
-
-              }
+              alt={`${category.name} collection at House of Orive`}
 
               onError={(event) => {
 
@@ -422,29 +462,9 @@ export default function CategoryDetailsClient({
 
             </span>
 
-            <h2>
+            <h2>{editorialContent.heading}</h2>
 
-              Designed for
-
-              <br />
-
-              <i>everyday elegance.</i>
-
-            </h2>
-
-            <p>
-
-              Explore our carefully selected
-
-              collection of pieces created to
-
-              bring effortless character,
-
-              comfort and confidence to your
-
-              everyday wardrobe.
-
-            </p>
+            <p>{editorialContent.description}</p>
 
           </div>
 
@@ -768,19 +788,23 @@ export default function CategoryDetailsClient({
 
                       >
 
-                        <Link
+                        <div className="product-media">
 
-                          href={`/products/${product.slug}`}
+                          <Link
 
-                          className="product-image"
+                            href={`/products/${product.slug}`}
 
-                        >
+                            className="product-image"
+
+                            aria-label={`View ${product.name}`}
+
+                          >
 
                           <img
 
                             src={image}
 
-                            alt={product.name}
+                            alt={`${product.name} - House of Orive`}
 
                             loading={
 
@@ -801,18 +825,7 @@ export default function CategoryDetailsClient({
                             }}
 
                           />
-
-                          <div className="category-wishlist">
-
-                            <WishlistButton
-
-                              productId={product._id}
-
-                            />
-
-                          </div>
-
-                          <div className="image-index">
+<div className="image-index">
 
                             {String(
 
@@ -879,6 +892,18 @@ export default function CategoryDetailsClient({
                           </div>
 
                         </Link>
+
+                          <div className="category-wishlist">
+
+                            <WishlistButton
+
+                              productId={product._id}
+
+                            />
+
+                          </div>
+
+                        </div>
 
                         <div className="product-details">
 
@@ -1162,7 +1187,7 @@ export default function CategoryDetailsClient({
 
           font-family: var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1318,7 +1343,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1360,7 +1385,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 10px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1396,7 +1421,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .76;
 
@@ -1498,7 +1523,7 @@ export default function CategoryDetailsClient({
 
           display: block;
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1522,7 +1547,7 @@ export default function CategoryDetailsClient({
 
           font-size: 43px;
 
-          font-weight: 400;
+          font-weight: 500;
 
           letter-spacing:
 
@@ -1554,7 +1579,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1614,7 +1639,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 10px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1650,7 +1675,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .84;
 
@@ -1772,7 +1797,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .85;
 
@@ -1800,7 +1825,7 @@ export default function CategoryDetailsClient({
 
           font-size: 42px;
 
-          font-weight: 400;
+          font-weight: 500;
 
         }
 
@@ -1812,7 +1837,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1906,7 +1931,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1940,7 +1965,7 @@ export default function CategoryDetailsClient({
 
           color: #aaa59d;
 
-          font-size: 8px;
+          font-size: 11px;
 
         }
 
@@ -1978,7 +2003,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2037,43 +2062,26 @@ export default function CategoryDetailsClient({
         ====================================================== */
 
         .products-grid {
-
-          width:
-
-            min(
-
-              1500px,
-
-              100%
-
-            );
-
+          width: min(1500px, 100%);
           margin: auto;
-
           display: grid;
-
-          grid-template-columns:
-
-            repeat(
-
-              4,
-
-              minmax(0,1fr)
-
-            );
-
-          gap:
-
-            45px 20px;
-
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-auto-rows: 1fr;
+          gap: 45px 20px;
         }
 
         .product-card {
-
           position: relative;
-
           min-width: 0;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+        }
 
+        .product-media {
+          position: relative;
+          width: 100%;
+          flex-shrink: 0;
         }
 
         .product-image {
@@ -2174,7 +2182,7 @@ export default function CategoryDetailsClient({
 
           right: 14px;
 
-          z-index: 30;
+          z-index: 5;
 
           width: 40px;
 
@@ -2188,7 +2196,7 @@ export default function CategoryDetailsClient({
 
         }
 
-        .category-wishlist > button {
+        .category-wishlist > :global(button) {
 
           position: static !important;
 
@@ -2218,7 +2226,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2264,7 +2272,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 7px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2322,7 +2330,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2398,7 +2406,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2419,11 +2427,10 @@ export default function CategoryDetailsClient({
         ====================================================== */
 
         .product-details {
-
-          padding:
-
-            16px 2px 0;
-
+          padding: 16px 2px 0;
+          display: flex;
+          flex: 1;
+          flex-direction: column;
         }
 
         .product-meta {
@@ -2450,7 +2457,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 7px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2471,37 +2478,21 @@ export default function CategoryDetailsClient({
         }
 
         .product-name {
-
-          display: block;
-
+          display: -webkit-box;
+          min-height: 2.1em;
+          max-height: 2.1em;
           margin-top: 8px;
-
+          overflow: hidden;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
           color: #171717;
-
-          font-family:
-
-            var(--font-bodoni);
-
+          font-family: var(--font-bodoni);
           font-size: 23px;
-
-          font-weight: 400;
-
-          line-height:
-
-            1.05;
-
-          letter-spacing:
-
-            -.025em;
-
-          text-decoration:
-
-            none;
-
-          transition:
-
-            opacity .2s ease;
-
+          font-weight: 500;
+          line-height: 1.05;
+          letter-spacing: -.025em;
+          text-decoration: none;
+          transition: opacity .2s ease;
         }
 
         .product-name:hover {
@@ -2511,15 +2502,12 @@ export default function CategoryDetailsClient({
         }
 
         .price {
-
-          margin-top: 9px;
-
+          margin-top: auto;
+          padding-top: 9px;
+          min-height: 27px;
           display: flex;
-
           align-items: baseline;
-
           gap: 9px;
-
         }
 
         .price strong {
@@ -2530,7 +2518,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 10px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2546,7 +2534,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           text-decoration:
 
@@ -2776,7 +2764,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2806,7 +2794,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .84;
 
@@ -2866,7 +2854,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -3018,7 +3006,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .78;
 
@@ -3050,7 +3038,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -3178,7 +3166,7 @@ export default function CategoryDetailsClient({
 
           .hero-top {
 
-            font-size: 7px;
+            font-size: 11px;
 
           }
 
@@ -3210,7 +3198,7 @@ export default function CategoryDetailsClient({
 
             margin-top: 23px;
 
-            font-size: 11px;
+            font-size: 12px;
 
           }
 
@@ -3226,7 +3214,7 @@ export default function CategoryDetailsClient({
 
             bottom: 19px;
 
-            font-size: 7px;
+            font-size: 11px;
 
           }
 
@@ -3394,7 +3382,7 @@ export default function CategoryDetailsClient({
 
               6px 7px;
 
-            font-size: 6px;
+            font-size: 11px;
 
           }
 
@@ -3420,7 +3408,7 @@ export default function CategoryDetailsClient({
 
               0 9px;
 
-            font-size: 6px;
+            font-size: 11px;
 
           }
 
@@ -3432,7 +3420,7 @@ export default function CategoryDetailsClient({
 
           .product-meta span {
 
-            font-size: 5.5px;
+            font-size: 11px;
 
           }
 
@@ -3452,13 +3440,13 @@ export default function CategoryDetailsClient({
 
           .price strong {
 
-            font-size: 8px;
+            font-size: 11px;
 
           }
 
           .price span {
 
-            font-size: 7px;
+            font-size: 11px;
 
           }
 

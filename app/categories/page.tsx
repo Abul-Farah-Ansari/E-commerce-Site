@@ -218,7 +218,7 @@ export default function CategoriesPage() {
               />
             </div>
 
-            <p className="mt-6 text-[10px] font-medium uppercase tracking-[0.22em] text-black/40">
+            <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.22em] text-black/40">
               House Of Orive
             </p>
 
@@ -235,7 +235,7 @@ export default function CategoriesPage() {
               onClick={() =>
                 window.location.reload()
               }
-              className="mt-7 bg-black px-7 py-3.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white"
+              className="mt-7 bg-black px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white"
             >
               Try Again
             </button>
@@ -272,7 +272,7 @@ export default function CategoriesPage() {
               <div className="flex items-center gap-3">
                 <span className="h-px w-10 bg-white/60" />
 
-                <span className="text-[9px] font-medium uppercase tracking-[0.3em] text-white/65">
+                <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/65">
                   House Of Orive
                 </span>
               </div>
@@ -290,7 +290,7 @@ export default function CategoriesPage() {
             </div>
 
             <div className="hidden shrink-0 text-right lg:block">
-              <span className="block text-[9px] uppercase tracking-[0.25em] text-white/45">
+              <span className="block text-[11px] uppercase tracking-[0.25em] text-white/45">
                 Collections
               </span>
 
@@ -311,7 +311,7 @@ export default function CategoriesPage() {
               className="text-white/60"
             />
 
-            <span className="text-[8px] uppercase tracking-[0.25em] text-white/50">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-white/50">
               Explore
             </span>
           </div>
@@ -321,172 +321,7 @@ export default function CategoriesPage() {
         {/* INTRO */}
         {/* ================================================= */}
 
-        <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-32">
-          <div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-24">
-            <div>
-              <span className="text-[9px] font-medium uppercase tracking-[0.27em] text-black/40">
-                The Orive Edit
-              </span>
-
-              <span className="mt-5 block font-serif text-7xl leading-none text-black/10 sm:text-8xl">
-                01
-              </span>
-            </div>
-
-            <div className="max-w-[750px]">
-              <h2 className="font-serif text-4xl leading-[1] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-                Find your
-                <br />
-                <i>expression.</i>
-              </h2>
-
-              <p className="mt-7 max-w-[600px] text-sm leading-8 text-black/50">
-                Explore collections created around
-                modern dressing — from everyday
-                essentials to pieces designed to make
-                an impression.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================= */}
-        {/* FEATURED COLLECTION */}
-        {/* ================================================= */}
-
-        {featuredCategories.length > 0 && (
-          <section className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-            <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
-              <div>
-                <span className="text-[9px] font-medium uppercase tracking-[0.25em] text-black/40">
-                  Featured
-                </span>
-
-                <h2 className="mt-2 font-serif text-3xl tracking-[-0.03em] sm:text-4xl">
-                  The Featured Edit
-                </h2>
-              </div>
-
-              <span className="hidden text-[9px] uppercase tracking-[0.18em] text-black/35 sm:block">
-                Selected Collections
-              </span>
-            </div>
-
-            <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr]">
-              {/* MAIN FEATURED */}
-              {featuredCategories[0] && (
-                <Link
-                  href={`/categories/${featuredCategories[0].slug}`}
-                  className="group relative min-h-[600px] overflow-hidden bg-[#eeeeeb] lg:min-h-[700px]"
-                >
-                  <img
-                    src={getImage(
-                      featuredCategories[0],
-                      0
-                    )}
-                    alt={
-                      featuredCategories[0].name
-                    }
-                    className="absolute inset-0 h-full w-full object-cover grayscale transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] group-hover:grayscale-[70%]"
-                    onError={(event) => {
-                      event.currentTarget.src =
-                        FALLBACK_IMAGES[0];
-                    }}
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-
-                  <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-[9px] uppercase tracking-[0.25em] text-white/55">
-                          Featured Collection
-                        </span>
-
-                        <h3 className="mt-3 font-serif text-5xl leading-none tracking-[-0.035em] text-white sm:text-6xl">
-                          {
-                            featuredCategories[0]
-                              .name
-                          }
-                        </h3>
-                      </div>
-
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/35 text-white transition-all duration-300 group-hover:bg-white group-hover:text-black">
-                        <Icon
-                          icon="solar:arrow-right-up-linear"
-                          width={20}
-                          height={20}
-                        />
-                      </span>
-                    </div>
-
-                    {featuredCategories[0]
-                      .description && (
-                      <p className="mt-5 max-w-[560px] text-sm leading-6 text-white/65">
-                        {
-                          featuredCategories[0]
-                            .description
-                        }
-                      </p>
-                    )}
-                  </div>
-                </Link>
-              )}
-
-              {/* SECONDARY FEATURED */}
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                {featuredCategories
-                  .slice(1, 3)
-                  .map((category, index) => (
-                    <Link
-                      key={category._id}
-                      href={`/categories/${category.slug}`}
-                      className="group relative min-h-[300px] overflow-hidden bg-[#eeeeeb] lg:min-h-0"
-                    >
-                      <img
-                        src={getImage(
-                          category,
-                          index + 1
-                        )}
-                        alt={category.name}
-                        className="absolute inset-0 h-full w-full object-cover grayscale transition-transform duration-1000 ease-out group-hover:scale-[1.05] group-hover:grayscale-[70%]"
-                        onError={(event) => {
-                          event.currentTarget.src =
-                            FALLBACK_IMAGES[
-                              (index + 1) %
-                                FALLBACK_IMAGES.length
-                            ];
-                        }}
-                      />
-
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
-
-                      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                        <div className="flex items-end justify-between gap-5">
-                          <div>
-                            <span className="text-[8px] uppercase tracking-[0.22em] text-white/55">
-                              Collection
-                            </span>
-
-                            <h3 className="mt-2 font-serif text-3xl leading-none text-white sm:text-4xl">
-                              {category.name}
-                            </h3>
-                          </div>
-
-                          <Icon
-                            icon="solar:arrow-right-up-linear"
-                            width={19}
-                            height={19}
-                            className="text-white transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                          />
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-              </div>
-            </div>
-          </section>
-        )}
+       
 
         {/* ================================================= */}
         {/* ALL COLLECTIONS */}
@@ -496,7 +331,7 @@ export default function CategoriesPage() {
           <section className="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
             <div className="mb-10 flex flex-col gap-5 border-b border-black/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="text-[9px] font-medium uppercase tracking-[0.25em] text-black/40">
+                <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-black/40">
                   Explore
                 </span>
 
@@ -512,22 +347,22 @@ export default function CategoriesPage() {
                   ).padStart(2, "0")}
                 </span>
 
-                <span className="text-[8px] uppercase tracking-[0.18em] text-black/35">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-black/35">
                   Collections
                 </span>
               </div>
             </div>
 
-            <div className="grid gap-x-4 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid auto-rows-fr gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {categories.map(
                 (category, index) => (
                   <Link
                     key={category._id}
                     href={`/categories/${category.slug}`}
-                    className="group"
+                    className="group flex h-full min-w-0 flex-col"
                   >
-                    {/* IMAGE */}
-                    <div className="relative aspect-[4/5] overflow-hidden bg-[#efefec]">
+                    {/* IMAGE — identical ratio and dimensions for every collection */}
+                    <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-[#efefec]">
                       <img
                         src={getImage(
                           category,
@@ -546,7 +381,7 @@ export default function CategoriesPage() {
                       />
 
                       {/* NUMBER */}
-                      <div className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[9px] font-medium">
+                      <div className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[11px] font-medium">
                         {String(
                           index + 1
                         ).padStart(2, "0")}
@@ -563,21 +398,20 @@ export default function CategoriesPage() {
                     </div>
 
                     {/* TEXT */}
-                    <div className="flex items-start justify-between gap-5 pt-5">
-                      <div>
-                        <span className="text-[8px] font-medium uppercase tracking-[0.22em] text-black/35">
+                    {/* TEXT — fixed-height content area keeps every card aligned */}
+                    <div className="flex min-h-[166px] flex-1 items-start justify-between gap-4 pt-5">
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-black/35">
                           Collection
                         </span>
 
-                        <h3 className="mt-2 font-serif text-3xl leading-none tracking-[-0.025em]">
+                        <h3 className="mt-2 line-clamp-2 min-h-[56px] font-serif text-2xl leading-[1.08] tracking-[-0.025em] sm:text-3xl">
                           {category.name}
                         </h3>
 
-                        {category.description && (
-                          <p className="mt-3 max-w-[360px] text-xs leading-6 text-black/45">
-                            {category.description}
-                          </p>
-                        )}
+                        <p className="mt-3 line-clamp-3 min-h-[60px] max-w-[360px] text-xs leading-5 text-black/45">
+                          {category.description?.trim() || "Explore the latest pieces from this collection."}
+                        </p>
                       </div>
 
                       <Icon
@@ -607,7 +441,7 @@ export default function CategoriesPage() {
                   00
                 </span>
 
-                <p className="mt-7 text-[9px] font-medium uppercase tracking-[0.25em] text-black/40">
+                <p className="mt-7 text-[11px] font-medium uppercase tracking-[0.25em] text-black/40">
                   House Of Orive
                 </p>
 
@@ -622,7 +456,7 @@ export default function CategoriesPage() {
 
                 <Link
                   href="/products"
-                  className="mt-7 inline-flex bg-black px-7 py-3.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white"
+                  className="mt-7 inline-flex bg-black px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white"
                 >
                   Shop All Products
                 </Link>
@@ -645,7 +479,7 @@ export default function CategoriesPage() {
 
           <div className="relative z-10 flex min-h-[600px] items-center justify-center px-6 text-center">
             <div>
-              <span className="text-[9px] font-medium uppercase tracking-[0.3em] text-white/55">
+              <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/55">
                 House Of Orive
               </span>
 
@@ -664,7 +498,7 @@ export default function CategoriesPage() {
 
               <Link
                 href="/products"
-                className="group mt-9 inline-flex items-center gap-4 border border-white/40 px-7 py-4 text-[10px] font-medium uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-black"
+                className="group mt-9 inline-flex items-center gap-4 border border-white/40 px-7 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-white hover:text-black"
               >
                 Shop The Full Edit
 

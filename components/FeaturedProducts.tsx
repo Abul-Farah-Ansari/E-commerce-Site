@@ -709,7 +709,7 @@ export default function FeaturedProducts() {
                               borderRadius:
                                 "999px",
                               fontSize:
-                                "10px",
+                                "11px",
                               fontWeight: 600,
                               letterSpacing:
                                 "0.08em",
@@ -881,7 +881,7 @@ export default function FeaturedProducts() {
                               color:
                                 "#555555",
                               fontSize:
-                                "10px",
+                                "11px",
                               fontWeight: 600,
                               letterSpacing:
                                 "0.14em",
@@ -911,7 +911,7 @@ export default function FeaturedProducts() {
                           className="featured-product-category"
                           style={{
                             margin: 0,
-                            fontSize: "10px",
+                            fontSize: "11px",
                             fontWeight: 500,
                             textTransform:
                               "uppercase",
@@ -1044,7 +1044,7 @@ export default function FeaturedProducts() {
         .featured-product-category {
           display: block;
           color: #8a8278 !important;
-          font-size: 9px !important;
+          font-size: 11px !important;
           letter-spacing: .16em !important;
         }
         .featured-product-name { font-weight: 500 !important; line-height: 1.35 !important; }
@@ -1127,7 +1127,7 @@ export default function FeaturedProducts() {
           }
 
           .featured-label {
-            font-size: 10px !important;
+            font-size: 11px !important;
             letter-spacing: 0.2em !important;
           }
 
@@ -1205,7 +1205,7 @@ export default function FeaturedProducts() {
             top: 9px !important;
             left: 9px !important;
             padding: 5px 7px !important;
-            font-size: 7px !important;
+            font-size: 11px !important;
           }
 
           .featured-wishlist {
@@ -1225,7 +1225,7 @@ export default function FeaturedProducts() {
             right: 9px !important;
             bottom: 9px !important;
             height: 36px !important;
-            font-size: 8px !important;
+            font-size: 11px !important;
             letter-spacing: 0.08em !important;
             opacity: 1 !important;
             transform: translateY(0) !important;
@@ -1241,7 +1241,7 @@ export default function FeaturedProducts() {
             right: 9px !important;
             bottom: 9px !important;
             height: 36px !important;
-            font-size: 7px !important;
+            font-size: 11px !important;
           }
 
           /* =================================================
@@ -1253,7 +1253,7 @@ export default function FeaturedProducts() {
           }
 
           .featured-product-category {
-            font-size: 7px !important;
+            font-size: 11px !important;
             letter-spacing: 0.12em !important;
             white-space: nowrap;
             overflow: hidden;
@@ -1280,7 +1280,7 @@ export default function FeaturedProducts() {
           }
 
           .featured-product-price span:last-child {
-            font-size: 10px !important;
+            font-size: 11px !important;
           }
         }
 
@@ -1333,7 +1333,7 @@ export default function FeaturedProducts() {
             top: 7px !important;
             left: 7px !important;
             padding: 4px 6px !important;
-            font-size: 6px !important;
+            font-size: 11px !important;
           }
 
           .featured-wishlist {
@@ -1353,7 +1353,7 @@ export default function FeaturedProducts() {
             right: 7px !important;
             bottom: 7px !important;
             height: 32px !important;
-            font-size: 7px !important;
+            font-size: 11px !important;
           }
 
           .featured-quick-add :global(svg) {
@@ -1366,7 +1366,7 @@ export default function FeaturedProducts() {
             right: 7px !important;
             bottom: 7px !important;
             height: 32px !important;
-            font-size: 6px !important;
+            font-size: 11px !important;
           }
 
           .featured-product-info {
@@ -1374,7 +1374,7 @@ export default function FeaturedProducts() {
           }
 
           .featured-product-category {
-            font-size: 6px !important;
+            font-size: 11px !important;
             letter-spacing: 0.1em !important;
           }
 
@@ -1393,7 +1393,7 @@ export default function FeaturedProducts() {
           }
 
           .featured-product-price span:last-child {
-            font-size: 9px !important;
+            font-size: 11px !important;
           }
         }
 
@@ -1456,11 +1456,11 @@ export default function FeaturedProducts() {
           }
 
           .featured-product-price span {
-            font-size: 10px !important;
+            font-size: 11px !important;
           }
 
           .featured-product-price span:last-child {
-            font-size: 8px !important;
+            font-size: 11px !important;
           }
         }
 

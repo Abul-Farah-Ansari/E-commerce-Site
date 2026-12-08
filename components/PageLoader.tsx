@@ -1,32 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Icon } from "@iconify/react";
-
-const fashionIcons = [
-  "mdi:hanger",
-  "mdi:tshirt-crew-outline",
-  "mdi:hanger",
-  "mdi:shoe-heel",
-  "mdi:tshirt-crew-outline",
-];
 
 export default function PageLoader() {
   const [visible, setVisible] = useState(true);
-  const [iconIndex, setIconIndex] = useState(0);
 
   useEffect(() => {
-    const iconTimer = window.setInterval(() => {
-      setIconIndex((current) => (current + 1) % fashionIcons.length);
-    }, 650);
-
     const startedAt = Date.now();
     let hideTimer: number | undefined;
 
     const hideLoader = () => {
       const elapsed = Date.now() - startedAt;
-      const remaining = Math.max(0, 1200 - elapsed);
-      hideTimer = window.setTimeout(() => setVisible(false), remaining);
+      const remaining = Math.max(0, 900 - elapsed);
+
+      hideTimer = window.setTimeout(() => {
+        setVisible(false);
+      }, remaining);
     };
 
     if (document.readyState === "complete") {
@@ -36,29 +25,103 @@ export default function PageLoader() {
     }
 
     return () => {
-      window.clearInterval(iconTimer);
       window.removeEventListener("load", hideLoader);
-      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      if (hideTimer !== undefined) {
+        window.clearTimeout(hideTimer);
+      }
     };
   }, []);
 
   if (!visible) return null;
 
   return (
-    <div className="orive-loader" role="status" aria-label="Loading House of Orive">
+    <div
+      className="orive-loader"
+      role="status"
+      aria-label="Loading House of Orive"
+    >
       <div className="orive-loader__content">
-        <div className="orive-loader__brand">HOUSE OF ORIVE</div>
-        <div className="orive-loader__tagline">THE ART OF DRESSING</div>
+        <p className="orive-loader__brand">HOUSE OF ORIVE</p>
+        <span className="orive-loader__tagline">A considered way to dress.</span>
 
-        <div className="orive-loader__fashion-icon" aria-hidden="true">
-          <Icon icon={fashionIcons[iconIndex]} width={58} height={58} />
-        </div>
-
-        <div className="orive-loader__loading-copy">PREPARING YOUR EXPERIENCE</div>
         <div className="orive-loader__track" aria-hidden="true">
           <span className="orive-loader__progress" />
         </div>
       </div>
+
+      <style jsx>{`
+        .orive-loader {
+          position: fixed;
+          inset: 0;
+          z-index: 99999;
+          display: grid;
+          place-items: center;
+          background: #fff;
+          color: #111;
+        }
+
+        .orive-loader__content {
+          width: min(260px, calc(100% - 48px));
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .orive-loader__brand {
+          margin: 0;
+          font-family: var(--font-display);
+          font-size: clamp(23px, 4vw, 30px);
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          line-height: 1.2;
+          white-space: nowrap;
+        }
+
+        .orive-loader__tagline {
+          margin-top: 11px;
+          color: #777;
+          font-family: var(--font-dm-sans, Arial, sans-serif);
+          font-size: 11px;
+          font-weight: 400;
+          letter-spacing: 0.12em;
+        }
+
+        .orive-loader__track {
+          position: relative;
+          width: 100%;
+          height: 1px;
+          margin-top: 34px;
+          overflow: hidden;
+          background: #e7e7e7;
+        }
+
+        .orive-loader__progress {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 34%;
+          height: 100%;
+          background: #171717;
+          animation: orive-loading 1.25s ease-in-out infinite;
+        }
+
+        @keyframes orive-loading {
+          0% {
+            transform: translateX(-110%);
+          }
+          100% {
+            transform: translateX(310%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .orive-loader__progress {
+            animation: none;
+            left: 33%;
+          }
+        }
+      `}</style>
     </div>
   );
 }

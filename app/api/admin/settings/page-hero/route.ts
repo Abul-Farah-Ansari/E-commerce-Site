@@ -37,6 +37,10 @@ type HeroSettingsRecord = {
   mobileImageUrl?: string;
   mobilePublicId?: string;
 
+  // Independent homepage Sale section image
+  saleSectionImageUrl?: string;
+  saleSectionPublicId?: string;
+
   // Legacy fields
   imageUrl?: string;
   publicId?: string;
@@ -157,9 +161,13 @@ function getPublicIds(
   const mobilePublicId =
     settings.mobilePublicId || "";
 
+  const saleSectionPublicId =
+    settings.saleSectionPublicId || "";
+
   return [
     desktopPublicId,
     mobilePublicId,
+    saleSectionPublicId,
   ].filter(
     (id): id is string =>
       Boolean(id) &&
@@ -369,6 +377,20 @@ export async function PUT(
     );
 
     /*
+     * INDEPENDENT SALE SECTION IMAGE
+     */
+
+    const saleSectionImageUrl = cleanText(
+      body.saleSectionImageUrl,
+      2000
+    );
+
+    const saleSectionPublicId = cleanText(
+      body.saleSectionPublicId,
+      300
+    );
+
+    /*
      * DESKTOP VALIDATION
      *
      * Both values must exist together,
@@ -489,6 +511,64 @@ export async function PUT(
     }
 
     /*
+     * SALE SECTION IMAGE VALIDATION
+     * Optional, but URL and public ID must be paired.
+     */
+
+    if (
+      Boolean(saleSectionImageUrl) !==
+      Boolean(saleSectionPublicId)
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Sale section image URL and public ID must both be provided.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (
+      saleSectionImageUrl &&
+      !isValidImageUrl(saleSectionImageUrl)
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Invalid Sale section image URL.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!isValidPublicId(saleSectionPublicId)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Invalid Sale section Cloudinary public ID.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const submittedImageIds = [
+      desktopPublicId,
+      mobilePublicId,
+      saleSectionPublicId,
+    ].filter(Boolean);
+
+    if (new Set(submittedImageIds).size !== submittedImageIds.length) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Desktop, mobile, and Sale section images must be separate uploads.",
+        },
+        { status: 400 }
+      );
+    }
+
+    /*
      * TEXT FIELDS
      */
 
@@ -498,6 +578,8 @@ export async function PUT(
       desktopPublicId,
       mobileImageUrl,
       mobilePublicId,
+      saleSectionImageUrl,
+      saleSectionPublicId,
 
       // Legacy fields point to desktop image
       imageUrl: desktopImageUrl,
@@ -588,6 +670,7 @@ export async function PUT(
     const newPublicIds = new Set([
       desktopPublicId,
       mobilePublicId,
+      saleSectionPublicId,
     ].filter(Boolean));
 
     const removedPublicIds =
@@ -684,7 +767,7 @@ export async function DELETE(
     await settings.deleteOne();
 
     /*
-     * DELETE DESKTOP + MOBILE IMAGES
+     * DELETE DESKTOP, MOBILE + SALE SECTION IMAGES
      */
 
     await destroyCloudinaryImages(

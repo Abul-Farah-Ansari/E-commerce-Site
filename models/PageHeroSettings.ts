@@ -1,3 +1,4 @@
+
 import mongoose, { Schema, type Model } from "mongoose";
 
 export const PAGE_HERO_SLUGS = [
@@ -13,15 +14,19 @@ export type PageHeroSlug =
 export interface IPageHeroSettings {
   page: PageHeroSlug;
 
-  // Desktop image
+  // Desktop hero image
   desktopImageUrl: string;
   desktopPublicId: string;
 
-  // Mobile image
+  // Mobile hero image
   mobileImageUrl: string;
   mobilePublicId: string;
 
-  // Legacy fields for backward compatibility
+  // Separate Sale section image
+  saleSectionImageUrl: string;
+  saleSectionPublicId: string;
+
+  // Legacy fields
   imageUrl: string;
   publicId: string;
 
@@ -48,7 +53,6 @@ const PageHeroSettingsSchema =
       },
 
       // DESKTOP IMAGE
-
       desktopImageUrl: {
         type: String,
         default: "",
@@ -62,7 +66,6 @@ const PageHeroSettingsSchema =
       },
 
       // MOBILE IMAGE
-
       mobileImageUrl: {
         type: String,
         default: "",
@@ -75,9 +78,20 @@ const PageHeroSettingsSchema =
         trim: true,
       },
 
-      // LEGACY IMAGE FIELDS
-      // These will continue to represent the desktop image.
+      // SEPARATE SALE SECTION IMAGE
+      saleSectionImageUrl: {
+        type: String,
+        default: "",
+        trim: true,
+      },
 
+      saleSectionPublicId: {
+        type: String,
+        default: "",
+        trim: true,
+      },
+
+      // LEGACY IMAGE FIELDS
       imageUrl: {
         type: String,
         default: "",
@@ -91,7 +105,6 @@ const PageHeroSettingsSchema =
       },
 
       // HERO CONTENT
-
       altText: {
         type: String,
         default: "House Of Orive collection",

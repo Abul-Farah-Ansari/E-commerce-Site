@@ -6,7 +6,9 @@ import Product from "@/models/Product";
 import ProductDetailsClient from "@/components/ProductDetailsClient";
 
 type Props = {
-  params: { slug: string } | Promise<{ slug: string }>;
+  params: Promise<{
+    slug: string;
+  }>;
 };
 
 type ProductDetailsData = {
@@ -32,7 +34,7 @@ type ProductDetailsData = {
   newArrival: boolean;
 };
 
-const BASE_URL = "https://houseoforive.in";
+const BASE_URL = "https://www.houseoforive.in";
 
 export const dynamic = "force-dynamic";
 
