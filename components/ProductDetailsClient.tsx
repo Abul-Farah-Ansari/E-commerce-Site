@@ -1948,9 +1948,9 @@ export default function ProductDetailsClient({
         .size-guide-header h2 {
           margin: 9px 0 7px;
           color: #171613;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(27px, 3.3vw, 40px);
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.045em;
           line-height: 1.05;
         }
@@ -2000,9 +2000,9 @@ export default function ProductDetailsClient({
         .size-guide-section-heading h3 {
           margin: 8px 0 7px;
           color: #171613;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 25px;
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.035em;
         }
 
@@ -2037,7 +2037,7 @@ export default function ProductDetailsClient({
           border: 1px solid #ded6ca;
           border-radius: 0;
           color: #887965;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 11px;
         }
 

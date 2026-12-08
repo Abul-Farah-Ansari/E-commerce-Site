@@ -803,7 +803,7 @@ export default function ProductSection({
             5vw,
             76px
           );
-          font-weight: 400;
+          font-weight: 500;
           line-height: .85;
           letter-spacing: -.055em;
         }
@@ -817,7 +817,7 @@ export default function ProductSection({
         .section-count strong {
           font-family: var(--font-bodoni);
           font-size: 32px;
-          font-weight: 400;
+          font-weight: 500;
         }
 
         .section-count span {
@@ -1675,12 +1675,12 @@ export default function ProductSection({
           letter-spacing: .24em;
         }
         .sale-feature-overlay h3 {
-          margin: 0; font-family: var(--font-cormorant, Georgia, "Times New Roman", serif);
-          font-size: clamp(42px, 4vw, 64px); font-weight: 400; line-height: .98; letter-spacing: -.035em;
+          margin: 0; font-family: var(--font-display);
+          font-size: clamp(42px, 4vw, 64px); font-weight: 500; line-height: .98; letter-spacing: -.035em;
         }
         .sale-feature-overlay p {
           max-width: 340px; margin: 18px 0 24px; color: rgba(255,250,243,.88);
-          font-family: var(--font-cormorant, Georgia, "Times New Roman", serif); font-size: 17px; line-height: 1.55;
+          font-family: var(--font-display); font-size: 17px; line-height: 1.55;
         }
         .sale-feature-left {
           display: flex;
@@ -1739,7 +1739,7 @@ export default function ProductSection({
         .sale-marquee-card:hover .sale-marquee-image img { transform: scale(1.045); }
         .sale-marquee-info { display: flex; justify-content: space-between; gap: 8px; padding: 12px 11px 14px; }
         .sale-marquee-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
-        .sale-mini-name { color: #38251f; text-decoration: none; font-family: var(--font-cormorant, Georgia, "Times New Roman", serif); font-size: 17px; font-weight: 500; line-height: 1.25; }
+        .sale-mini-name { color: #38251f; text-decoration: none; font-family: var(--font-display); font-size: 17px; font-weight: 500; line-height: 1.25; }
         .sale-mini-name:hover { color: #873f35; }
         .sale-mini-brand { color: #927b68; font-size: 7px; font-weight: 600; letter-spacing: .15em; }
         .sale-mini-prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 2px; color: #3c2520; font-size: 11px; }
@@ -1751,7 +1751,7 @@ export default function ProductSection({
         .sale-view-all {
           display: flex; align-items: center; justify-content: space-between; gap: 12px;
           margin-top: 22px; padding: 16px 0 3px; border-top: 1px solid #cfc1b3; color: #783b35; text-decoration: none;
-          font-family: var(--font-cormorant, Georgia, "Times New Roman", serif); font-size: 16px; font-weight: 500; letter-spacing: .08em;
+          font-family: var(--font-display); font-size: 16px; font-weight: 500; letter-spacing: .08em;
         }
         .sale-view-all:hover { color: #38251f; }
         @keyframes sale-marquee-left {

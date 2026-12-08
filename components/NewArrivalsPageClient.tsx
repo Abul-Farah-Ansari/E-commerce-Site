@@ -1095,7 +1095,7 @@ export default function NewArrivalsPage({
             9vw,
             132px
           );
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.045em;
           line-height: 0.82;
         }
@@ -1181,7 +1181,7 @@ export default function NewArrivalsPage({
             5vw,
             68px
           );
-          font-weight: 400;
+          font-weight: 500;
           line-height: 0.95;
           letter-spacing: -0.035em;
         }
@@ -1787,7 +1787,7 @@ export default function NewArrivalsPage({
             6vw,
             88px
           );
-          font-weight: 400;
+          font-weight: 500;
           line-height: 0.88;
           letter-spacing: -0.035em;
         }
@@ -2293,7 +2293,7 @@ export default function NewArrivalsPage({
 
         .product-name {
           color: #302044;
-          font-family: var(--font-cormorant), Georgia, serif;
+          font-family: var(--font-display);
           font-size: 20px;
           font-weight: 600;
           line-height: 1.12;

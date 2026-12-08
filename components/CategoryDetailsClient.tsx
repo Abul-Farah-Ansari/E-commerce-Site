@@ -1421,7 +1421,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .76;
 
@@ -1547,7 +1547,7 @@ export default function CategoryDetailsClient({
 
           font-size: 43px;
 
-          font-weight: 400;
+          font-weight: 500;
 
           letter-spacing:
 
@@ -1675,7 +1675,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .84;
 
@@ -1797,7 +1797,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .85;
 
@@ -1825,7 +1825,7 @@ export default function CategoryDetailsClient({
 
           font-size: 42px;
 
-          font-weight: 400;
+          font-weight: 500;
 
         }
 
@@ -2488,7 +2488,7 @@ export default function CategoryDetailsClient({
           color: #171717;
           font-family: var(--font-bodoni);
           font-size: 23px;
-          font-weight: 400;
+          font-weight: 500;
           line-height: 1.05;
           letter-spacing: -.025em;
           text-decoration: none;
@@ -2794,7 +2794,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .84;
 
@@ -3006,7 +3006,7 @@ export default function CategoryDetailsClient({
 
             );
 
-          font-weight: 400;
+          font-weight: 500;
 
           line-height: .78;
 

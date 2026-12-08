@@ -147,9 +147,9 @@ export default function Benefits() {
 
         .benefits-intro h2 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(30px, 3.5vw, 48px);
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.045em;
           line-height: 1.18;
         }
@@ -202,7 +202,7 @@ export default function Benefits() {
 
         .benefit-number {
           color: #a49a8b;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 14px;
           font-style: italic;
         }
@@ -264,9 +264,9 @@ export default function Benefits() {
 
         .benefit-copy h3 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(19px, 1.6vw, 24px);
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: -0.035em;
           line-height: 1.3;
         }

@@ -70,9 +70,9 @@ export default function PageLoader() {
 
         .orive-loader__brand {
           margin: 0;
-          font-family: var(--font-bodoni, Georgia, serif);
+          font-family: var(--font-display);
           font-size: clamp(23px, 4vw, 30px);
-          font-weight: 400;
+          font-weight: 500;
           letter-spacing: 0.16em;
           line-height: 1.2;
           white-space: nowrap;

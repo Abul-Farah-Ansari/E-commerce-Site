@@ -172,9 +172,9 @@ export default function HomeVideoSection() {
 
           .single-caption h2 {
             margin: 0 0 10px;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: clamp(30px, 4.5vw, 60px);
-            font-weight: 400;
+            font-weight: 500;
             letter-spacing: -0.04em;
             line-height: 1.12;
           }
@@ -319,9 +319,9 @@ export default function HomeVideoSection() {
 
           .two-heading h2 {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: clamp(30px, 4vw, 46px);
-            font-weight: 400;
+            font-weight: 500;
             letter-spacing: -0.04em;
           }
 
@@ -374,16 +374,16 @@ export default function HomeVideoSection() {
             display: block;
             margin-bottom: 12px;
             color: rgba(255, 255, 255, 0.8);
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: 14px;
             font-style: italic;
           }
 
           .two-overlay h2 {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: var(--font-display);
             font-size: clamp(23px, 2.6vw, 34px);
-            font-weight: 400;
+            font-weight: 500;
             line-height: 1.2;
           }
 
@@ -532,9 +532,9 @@ export default function HomeVideoSection() {
 
         .gallery-heading h2 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(29px, 4vw, 48px);
-          font-weight: 400;
+          font-weight: 500;
           line-height: 1.15;
           letter-spacing: -0.045em;
         }
@@ -640,16 +640,16 @@ export default function HomeVideoSection() {
           display: block;
           margin-bottom: 10px;
           color: rgba(255, 255, 255, 0.8);
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 13px;
           font-style: italic;
         }
 
         .tile-caption h3 {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: 23px;
-          font-weight: 400;
+          font-weight: 500;
           line-height: 1.25;
           overflow-wrap: anywhere;
         }

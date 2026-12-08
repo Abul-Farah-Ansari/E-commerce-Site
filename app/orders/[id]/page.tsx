@@ -814,9 +814,9 @@ function OrderDetailsStyles() {
 
       .orive-detail-header h1 {
         margin: 0;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: clamp(42px, 6vw, 65px);
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: -.05em;
       }
 
@@ -869,9 +869,9 @@ function OrderDetailsStyles() {
       .orive-detail-section-heading h2,
       .orive-detail-card h2 {
         margin: 0;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 25px;
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: -.03em;
       }
 
@@ -1039,9 +1039,9 @@ function OrderDetailsStyles() {
 
       .orive-shipment-events h3 {
         margin: 0 0 22px;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 19px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-shipment-event {
@@ -1130,9 +1130,9 @@ function OrderDetailsStyles() {
       }
 
       .orive-detail-product-total {
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 17px;
-        font-weight: 400;
+        font-weight: 500;
         white-space: nowrap;
       }
 
@@ -1196,9 +1196,9 @@ function OrderDetailsStyles() {
       }
 
       .orive-grand-total strong:last-child {
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 21px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-order-meta {
@@ -1254,9 +1254,9 @@ function OrderDetailsStyles() {
 
       .orive-detail-state h2 {
         margin: 0;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 27px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-detail-state p {
@@ -1338,9 +1338,9 @@ function OrderDetailsStyles() {
 
       .orive-cancel-modal h2 {
         margin: 0 0 12px;
-        font-family: Georgia, serif;
+        font-family: var(--font-display);
         font-size: 30px;
-        font-weight: 400;
+        font-weight: 500;
       }
 
       .orive-cancel-description {

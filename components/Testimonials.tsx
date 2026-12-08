@@ -204,7 +204,7 @@ export default function Testimonials() {
         }
         .testimonial-top { display: flex; align-items: center; justify-content: space-between; }
         .testimonial-number { color: #aaa; font-size: 9px; font-weight: 600; letter-spacing: .14em; }
-        .testimonial-quote-mark { height: 31px; margin-top: 14px; color: #111; font-family: Georgia, serif; font-size: 54px; line-height: .8; }
+        .testimonial-quote-mark { height: 31px; margin-top: 14px; color: #111; font-family: var(--font-display); font-size: 54px; line-height: .8; }
         .testimonial-review { margin: 8px 0 0; color: #333; font-size: 13px; line-height: 1.65; }
         .testimonial-customer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 20px; }
         .testimonial-avatar { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; border-radius: 50%; background: #111; color: #fff; font-size: 10px; font-weight: 600; }

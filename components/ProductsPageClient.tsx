@@ -1192,7 +1192,7 @@ const productsStyles = `
     color: #ffffff;
     font-family: var(--font-bodoni);
     font-size: clamp(72px, 11vw, 140px);
-    font-weight: 400;
+    font-weight: 500;
     line-height: .88;
     letter-spacing: -.045em;
   }
@@ -1246,7 +1246,7 @@ const productsStyles = `
     color: #ffffff;
     font-family: var(--font-bodoni);
     font-size: 27px;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: 0;
   }
 
@@ -1886,7 +1886,7 @@ const productsStyles = `
     margin: 22px 0 0;
     font-family: var(--font-bodoni);
     font-size: clamp(58px, 6vw, 90px);
-    font-weight: 400;
+    font-weight: 500;
     line-height: .78;
     letter-spacing: -.055em;
   }

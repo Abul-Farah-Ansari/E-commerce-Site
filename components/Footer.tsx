@@ -242,9 +242,9 @@ export default function Footer() {
         .footer-brand-name {
           display: inline-block;
           color: #ffffff;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: var(--font-display);
           font-size: clamp(25px, 2vw, 31px);
-          font-weight: 400;
+          font-weight: 500;
           line-height: 1.08;
           letter-spacing: .075em;
           text-decoration: none;

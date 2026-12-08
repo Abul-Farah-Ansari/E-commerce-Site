@@ -12,28 +12,17 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  margin: 0;
-  padding: 0;
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 
-  background: #FAF8F5;
-  color: #111111;
-
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
+  button {
+    cursor: pointer;
+  }
 }
 
 /* =========================================
@@ -770,132 +759,63 @@ button {
     min-height: 70px;
   }
 }
-:root {
-  --font-display: var(--font-cormorant);
-  --font-body: var(--font-manrope);
-}
-
 /* =========================================
-   GLOBAL TYPOGRAPHY
-========================================= */
-
-html,
-body {
-  font-family: var(--font-body);
-}
-
-/* Premium editorial headings */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display);
-}
-
-/* Body text */
-
-p,
-span,
-a,
-button,
-input,
-textarea,
-select {
-  font-family: var(--font-body);
-}
-/* =========================================
-   HOUSE OF ORIVE
-   PREMIUM TYPOGRAPHY SYSTEM
+   HOUSE OF ORIVE TYPOGRAPHY SYSTEM
+   One display serif (Cormorant Garamond) for headings,
+   one sans (Manrope) for body text and small UI labels.
+   Legacy variable names used across components are aliased
+   here so they resolve to the two fonts actually loaded.
 ========================================= */
 
 :root {
-  --font-display: var(--font-bodoni);
-  --font-body: var(--font-dm-sans);
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-manrope), Arial, sans-serif;
+
+  /* Legacy aliases (never loaded as separate fonts) */
+  --font-bodoni: var(--font-display);
+  --font-dm-sans: var(--font-body);
 }
 
-/* =========================================
-   GLOBAL
-========================================= */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #FAF8F5;
+    color: #222222;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-bodoni,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
 
-  font-family: var(--font-body);
+  p,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  option {
+    font-family: var(--font-body);
+  }
 
-  background: #FAF8F5;
-  color: #111111;
-
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* =========================================
-   DISPLAY / EDITORIAL
-========================================= */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display);
-
-  font-weight: 500;
-
-  letter-spacing: -0.025em;
-}
-
-/* =========================================
-   BODY / UI
-========================================= */
-
-p,
-a,
-button,
-input,
-textarea,
-select,
-option {
-  font-family: var(--font-body);
-}
-
-/* =========================================
-   PREMIUM SELECTION
-========================================= */
-
-::selection {
-  background: #111111;
-  color: #ffffff;
-}
-/* Default font for the website */
-body {
-  font-family: var(--font-dm-sans), sans-serif;
-}
-
-/* Premium editorial font for fashion headings */
-h1,
-h2,
-h3,
-.font-bodoni {
-  font-family: var(--font-bodoni), serif;
-}
-
-
-html,
-body {
-  background-color: #FAF8F5;
-  color: #222222;
-  min-height: 100%;
-}
-
-body {
-  font-family: var(--font-manrope), sans-serif;
+  ::selection {
+    background: #111111;
+    color: #ffffff;
+  }
 }
 
 /* Global scroll reveal animation */

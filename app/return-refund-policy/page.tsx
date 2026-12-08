@@ -21,13 +21,13 @@ export default function ReturnRefundPolicyPage() {
           .policy-back-link:hover,.policy-footer a:hover{color:#000}
           .policy-header{padding:78px 0 42px;max-width:720px}
           .policy-eyebrow{margin:0 0 18px;color:#777168;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-          .policy-page h1{margin:0;font-family:var(--font-cormorant,Georgia,serif);font-size:clamp(45px,8vw,78px);font-weight:400;letter-spacing:-.055em;line-height:.98}
+          .policy-page h1{margin:0;font-family: var(--font-display);font-size:clamp(45px,8vw,78px);font-weight: 500;letter-spacing:-.055em;line-height:.98}
           .policy-intro{max-width:650px;margin:26px 0 0;color:#64615c;font-size:15px;line-height:1.9}
           .policy-rule{height:1px;background:#dcd9d2}
           .policy-section{display:grid;grid-template-columns:54px minmax(0,1fr);gap:22px;padding:34px 0;border-bottom:1px solid #e3e0da}
           .policy-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid #d8d3ca;border-radius:50%;color:#554f45;background:#fbfaf8}
           .policy-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-          .policy-section h2,.policy-contact h2{margin:0 0 12px;font-family:var(--font-cormorant,Georgia,serif);font-size:clamp(25px,4vw,34px);font-weight:400;letter-spacing:-.025em}
+          .policy-section h2,.policy-contact h2{margin:0 0 12px;font-family: var(--font-display);font-size:clamp(25px,4vw,34px);font-weight: 500;letter-spacing:-.025em}
           .policy-section p{margin:0;color:#5f5c57;font-size:14px;line-height:1.9}
           .policy-list{display:grid;gap:11px;margin:0;padding-left:19px;color:#5f5c57;font-size:14px;line-height:1.9}
           .policy-list li{padding-left:4px}

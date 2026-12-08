@@ -467,21 +467,21 @@ function OrdersStyles() {
       .orive-breadcrumb svg { font-size:15px; }
       .orive-orders-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; padding:0 0 38px; border-bottom:1px solid #dedbd5; }
       .orive-eyebrow { margin:0; color:#89847b; font-size:9px; font-weight:700; letter-spacing:.22em; line-height:1.5; }
-      .orive-orders-hero h1 { margin:14px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:clamp(48px, 7vw, 78px); font-weight:400; letter-spacing:-.065em; line-height:.95; }
+      .orive-orders-hero h1 { margin:14px 0 0; font-family: var(--font-display); font-size:clamp(48px, 7vw, 78px); font-weight: 500; letter-spacing:-.065em; line-height:.95; }
       .orive-orders-hero h1 em { font-weight:400; color:#8b8174; }
       .orive-hero-copy { max-width:490px; margin:18px 0 0; color:#77736d; font-size:13px; line-height:1.8; }
       .orive-hero-mark { width:104px; height:104px; border:1px solid #d8d4cd; border-radius:50%; display:flex; flex-direction:column; justify-content:center; align-items:center; flex-shrink:0; color:#777167; }
-      .orive-hero-mark span { font-family:Georgia,serif; font-size:49px; line-height:1; }
+      .orive-hero-mark span { font-family: var(--font-display); font-size:49px; line-height:1; }
       .orive-hero-mark small { margin-top:5px; font-size:7px; letter-spacing:.18em; }
       .orive-order-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:24px 0 66px; }
       .orive-stat-card { min-height:126px; padding:20px 22px; background:#fff; border:1px solid #ebe8e2; }
       .orive-stat-label { display:block; color:#969087; font-size:8px; letter-spacing:.17em; font-weight:700; }
-      .orive-stat-card strong { display:block; margin-top:13px; font-family:Georgia,serif; font-size:32px; font-weight:400; letter-spacing:-.04em; line-height:1; }
+      .orive-stat-card strong { display:block; margin-top:13px; font-family: var(--font-display); font-size:32px; font-weight: 500; letter-spacing:-.04em; line-height:1; }
       .orive-stat-spend strong { font-size:28px; }
       .orive-stat-foot { display:block; margin-top:9px; color:#99948c; font-size:10px; }
       .orive-orders-section { min-width:0; }
       .orive-list-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:23px; }
-      .orive-list-heading h2 { margin:8px 0 0; font-family:Georgia,serif; font-size:32px; font-weight:400; letter-spacing:-.04em; }
+      .orive-list-heading h2 { margin:8px 0 0; font-family: var(--font-display); font-size:32px; font-weight: 500; letter-spacing:-.04em; }
       .orive-list-heading h2 span { color:#aaa49a; font-family:Arial,sans-serif; font-size:13px; letter-spacing:0; }
       .orive-search { width:min(330px,100%); height:46px; padding:0 14px; display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #e4e0d9; }
       .orive-search > svg { color:#8d887f; font-size:17px; flex-shrink:0; }
@@ -525,7 +525,7 @@ function OrdersStyles() {
       .orive-card-meta > span, .orive-card-total > span { color:#a09a91; font-size:8px; font-weight:700; letter-spacing:.16em; }
       .orive-card-meta strong { color:#393731; font-size:11px; font-weight:600; }
       .orive-card-meta small, .orive-card-total small { overflow:hidden; color:#a09a91; font-size:9px; text-overflow:ellipsis; white-space:nowrap; }
-      .orive-card-total strong { font-family:Georgia,serif; font-size:23px; font-weight:400; letter-spacing:-.03em; }
+      .orive-card-total strong { font-family: var(--font-display); font-size:23px; font-weight: 500; letter-spacing:-.03em; }
       .orive-order-card-bottom { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:52px; border-top:1px solid #efede8; }
       .orive-delivery-hint { min-width:0; display:flex; align-items:center; gap:8px; color:#858077; font-size:9px; }
       .orive-delivery-hint svg { flex-shrink:0; font-size:15px; }
@@ -537,7 +537,7 @@ function OrdersStyles() {
       .orive-empty-card, .orive-no-results, .orive-state-card, .orive-loading-card { background:#fff; border:1px solid #eae7e1; text-align:center; }
       .orive-empty-card { padding:76px 24px; }
       .orive-empty-symbol, .orive-state-icon { display:grid; place-items:center; width:67px; height:67px; margin:0 auto 25px; border:1px solid #e5e0d8; border-radius:50%; color:#746e63; font-size:28px; }
-      .orive-empty-card h2, .orive-state-card h1 { margin:12px 0 10px; font-family:Georgia,serif; font-size:34px; font-weight:400; letter-spacing:-.04em; }
+      .orive-empty-card h2, .orive-state-card h1 { margin:12px 0 10px; font-family: var(--font-display); font-size:34px; font-weight: 500; letter-spacing:-.04em; }
       .orive-empty-card > p:not(.orive-eyebrow), .orive-state-copy { max-width:410px; margin:0 auto; color:#858077; font-size:11px; line-height:1.8; }
       .orive-button { min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:0 19px; border:1px solid #171715; text-decoration:none; font-size:10px; font-weight:700; cursor:pointer; transition:background .2s, color .2s; }
       .orive-button svg { font-size:16px; }
@@ -547,7 +547,7 @@ function OrdersStyles() {
       .orive-button-light:hover { background:#f1efeb; }
       .orive-no-results { padding:54px 20px; color:#77736d; }
       .orive-no-results > svg { font-size:25px; }
-      .orive-no-results h3 { margin:13px 0 7px; color:#25241f; font-family:Georgia,serif; font-size:25px; font-weight:400; }
+      .orive-no-results h3 { margin:13px 0 7px; color:#25241f; font-family: var(--font-display); font-size:25px; font-weight: 500; }
       .orive-no-results p { margin:0; font-size:11px; }
       .orive-no-results button { margin-top:18px; padding:8px 0; border:0; border-bottom:1px solid #171715; background:transparent; color:#171715; font-size:10px; font-weight:700; cursor:pointer; }
       .orive-help-strip { display:flex; align-items:center; gap:15px; margin-top:48px; padding:19px 22px; border:1px solid #e1ddd5; }
@@ -558,7 +558,7 @@ function OrdersStyles() {
       .orive-help-strip a { display:inline-flex; align-items:center; gap:6px; color:#171715; text-decoration:none; font-size:9px; font-weight:700; white-space:nowrap; }
       .orive-help-strip a svg { font-size:14px; }
       .orive-loading-card { width:min(390px,100%); margin:45px auto; padding:52px 20px; }
-      .orive-loading-card p { margin:18px 0 5px; font-family:Georgia,serif; font-size:23px; }
+      .orive-loading-card p { margin:18px 0 5px; font-family: var(--font-display); font-size:23px; }
       .orive-loading-card > span:last-child { color:#99948c; font-size:10px; }
       .orive-loader { display:block; width:28px; height:28px; margin:auto; border:1px solid #d3cec5; border-top-color:#171715; border-radius:50%; animation:orive-spin .8s linear infinite; }
       @keyframes orive-spin { to { transform:rotate(360deg); } }
