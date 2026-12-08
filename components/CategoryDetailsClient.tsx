@@ -2196,7 +2196,7 @@ export default function CategoryDetailsClient({
 
         }
 
-        .category-wishlist > button {
+        .category-wishlist > :global(button) {
 
           position: static !important;
 
