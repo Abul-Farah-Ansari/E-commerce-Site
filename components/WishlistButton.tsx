@@ -65,7 +65,7 @@ export default function WishlistButton({
             : [];
 
         const exists = products.some(
-          (product: any) =>
+          (product: { _id?: unknown } | null) =>
             String(product?._id) ===
             String(productId)
         );
@@ -197,6 +197,10 @@ export default function WishlistButton({
         items-center
         justify-center
         rounded-full
+        after:absolute
+        after:-inset-1
+        after:rounded-full
+        after:content-['']
         bg-white/95
         shadow-sm
         backdrop-blur-sm
