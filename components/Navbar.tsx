@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "@iconify/react";
@@ -390,14 +391,16 @@ export default function Navbar() {
             onClick={closeMobile}
             className="flex shrink-0 items-center gap-3"
           >
-            {/* Logo Container */}
-            <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#eee9e3] bg-[#FAF8F5]">
-              <img
-                src="/ORIVE-logo.webp"
-                alt="House Of Orive Logo"
-                className="h-full w-full object-contain"
-              />
-            </div>
+            {/* Logo: 2x wordmark (317x80) shown 36-40px tall */}
+            <Image
+              src="/orive-wordmark.webp"
+              alt="House Of Orive Logo"
+              width={317}
+              height={80}
+              preload
+              unoptimized
+              className="block h-9 w-auto shrink-0 sm:h-10"
+            />
 
             {/* Brand Name */}
             <div className="hidden sm:block">
@@ -975,7 +978,7 @@ export default function Navbar() {
                 </Link>
 
                 {/* Shop */}
-                <div className="border-b border-black/10">
+                <div className="border-b border-[#eee8e1]">
                   <button
                     type="button"
                     onClick={() =>
@@ -985,7 +988,7 @@ export default function Navbar() {
                     }
                     className="flex w-full items-center justify-between py-4 text-[12px] font-medium uppercase tracking-[0.18em] leading-normal text-[#302a24] transition-colors duration-200 hover:text-[#9b7654]"
                   >
-                    <span>Shop</span>
+                    <span className="text-[12px] font-medium">Shop</span>
 
                     <Icon
                       icon="solar:alt-arrow-down-linear"
@@ -1075,6 +1078,14 @@ export default function Navbar() {
                   Contact
                 </Link>
 
+                <Link
+                  href="/wishlist"
+                  onClick={closeMobile}
+                  className="border-b border-[#eee8e1] py-4 text-[12px] font-medium uppercase tracking-[0.18em] text-[#302a24] transition-colors duration-200 hover:text-[#9b7654]"
+                >
+                  Wishlist
+                </Link>
+
                 {/* Mobile Account */}
                 {!loadingUser && (
                   <div className="pt-5">
@@ -1120,19 +1131,6 @@ export default function Navbar() {
                             height={18}
                           />
                           My Orders
-                        </Link>
-
-                        <Link
-                          href="/wishlist"
-                          onClick={closeMobile}
-                          className="flex items-center gap-3 py-3 text-[12px] uppercase tracking-[0.12em]"
-                        >
-                          <Icon
-                            icon="solar:heart-linear"
-                            width={18}
-                            height={18}
-                          />
-                          Wishlist
                         </Link>
 
                         <button
