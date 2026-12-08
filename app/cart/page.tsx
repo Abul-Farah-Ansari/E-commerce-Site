@@ -319,7 +319,7 @@ export default function CartPage() {
                     <div>
                       <span
                         style={{
-                          fontSize: "10px",
+                          fontSize: "11px",
                           fontWeight: 500,
                           textTransform:
                             "uppercase",

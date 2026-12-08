@@ -151,7 +151,7 @@ export default function WishlistPage() {
                 className="text-black/45"
               />
 
-              <span className="text-[9px] font-medium uppercase tracking-[0.25em] text-black/40">
+              <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-black/40">
                 Your Selection
               </span>
             </div>
@@ -178,7 +178,7 @@ export default function WishlistPage() {
                       ).padStart(2, "0")}
                     </strong>
 
-                    <span className="text-[8px] uppercase tracking-[0.18em] text-black/35">
+                    <span className="text-[11px] uppercase tracking-[0.18em] text-black/35">
                       Pieces
                     </span>
                   </div>
@@ -233,7 +233,7 @@ export default function WishlistPage() {
                 <button
                   type="button"
                   onClick={loadWishlist}
-                  className="mt-6 bg-black px-7 py-3 text-[9px] font-medium uppercase tracking-[0.18em] text-white"
+                  className="mt-6 bg-black px-7 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-white"
                 >
                   Try Again
                 </button>
@@ -257,7 +257,7 @@ export default function WishlistPage() {
                     />
                   </div>
 
-                  <span className="mt-7 block text-[9px] font-medium uppercase tracking-[0.25em] text-black/35">
+                  <span className="mt-7 block text-[11px] font-medium uppercase tracking-[0.25em] text-black/35">
                     Your Wishlist
                   </span>
 
@@ -273,7 +273,7 @@ export default function WishlistPage() {
 
                   <Link
                     href="/products"
-                    className="mt-7 inline-flex bg-black px-7 py-3.5 text-[9px] font-medium uppercase tracking-[0.18em] text-white"
+                    className="mt-7 inline-flex bg-black px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white"
                   >
                     Explore Products
                   </Link>
@@ -331,7 +331,7 @@ export default function WishlistPage() {
                           </div>
 
                           {outOfStock && (
-                            <div className="absolute bottom-3 left-3 bg-white/90 px-3 py-2 text-[8px] font-medium uppercase tracking-[0.15em]">
+                            <div className="absolute bottom-3 left-3 bg-white/90 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.15em]">
                               Out of stock
                             </div>
                           )}
@@ -340,7 +340,7 @@ export default function WishlistPage() {
                         <div className="pt-5">
                           <div className="flex items-start justify-between gap-3">
                             <div>
-                              <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-black/35">
+                              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-black/35">
                                 {product
                                   .category
                                   ?.name ||

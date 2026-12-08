@@ -133,7 +133,7 @@ export default function Benefits() {
 
         .benefits-eyebrow {
           color: #796a58;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.24em;
           text-align: center;
@@ -255,7 +255,7 @@ export default function Benefits() {
         .benefit-kicker {
           margin: 0 0 9px;
           color: #897965;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.13em;
           line-height: 1.5;
@@ -300,7 +300,7 @@ export default function Benefits() {
         }
 
         .benefits-footer span {
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.2em;
         }
@@ -446,7 +446,7 @@ export default function Benefits() {
           }
 
           .benefits-eyebrow {
-            font-size: 8px;
+            font-size: 11px;
             letter-spacing: 0.17em;
           }
 
@@ -491,7 +491,7 @@ export default function Benefits() {
           }
 
           .benefit-kicker {
-            font-size: 8px;
+            font-size: 11px;
             letter-spacing: 0.08em;
           }
 
@@ -501,7 +501,7 @@ export default function Benefits() {
 
           .benefit-description {
             margin-top: 9px;
-            font-size: 11px;
+            font-size: 12px;
             line-height: 1.7;
           }
 
@@ -510,7 +510,7 @@ export default function Benefits() {
           }
 
           .benefits-footer span {
-            font-size: 8px;
+            font-size: 11px;
             letter-spacing: 0.13em;
           }
         }

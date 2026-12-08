@@ -228,7 +228,7 @@ export default function AccountPage() {
         >
           <span
             style={{
-              fontSize: "10px",
+              fontSize: "11px",
               fontWeight: 600,
               letterSpacing: "0.2em",
               textTransform: "uppercase",
@@ -741,7 +741,7 @@ export default function AccountPage() {
           }
 
           .profile-header p {
-            font-size: 10px !important;
+            font-size: 12px !important;
           }
 
           .orders-card {
@@ -760,7 +760,7 @@ export default function AccountPage() {
           }
 
           .orders-description {
-            font-size: 10px !important;
+            font-size: 12px !important;
           }
 
           .detail-row {
@@ -788,7 +788,7 @@ export default function AccountPage() {
           }
 
           .account-subtitle {
-            font-size: 10px !important;
+            font-size: 11px !important;
           }
 
           .profile-card {
@@ -812,7 +812,7 @@ export default function AccountPage() {
           }
 
           .profile-header p {
-            font-size: 9px !important;
+            font-size: 12px !important;
           }
 
           .orders-card {
@@ -830,7 +830,7 @@ export default function AccountPage() {
           }
 
           .orders-description {
-            font-size: 9px !important;
+            font-size: 12px !important;
           }
 
           .detail-row {
@@ -849,7 +849,7 @@ export default function AccountPage() {
           }
 
           .detail-label {
-            font-size: 9px !important;
+            font-size: 11px !important;
           }
 
           .detail-value {
@@ -858,7 +858,7 @@ export default function AccountPage() {
           }
 
           .continue-shopping {
-            font-size: 10px !important;
+            font-size: 11px !important;
           }
         }
       `}</style>
@@ -891,7 +891,7 @@ const detailIconStyle = {
 };
 
 const detailLabelStyle = {
-  fontSize: "10px",
+  fontSize: "11px",
   textTransform: "uppercase" as const,
   letterSpacing: "0.08em",
   color: "#999999",

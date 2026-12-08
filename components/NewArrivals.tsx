@@ -735,7 +735,7 @@ export default function NewArrivals() {
           background: #FAF8F5;
           border-radius: 999px;
           color: #111111;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -753,7 +753,7 @@ export default function NewArrivals() {
           background: #111111;
           color: #ffffff;
           border-radius: 999px;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.08em;
         }
@@ -778,7 +778,7 @@ export default function NewArrivals() {
             0.92
           );
           color: #555555;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -834,7 +834,7 @@ export default function NewArrivals() {
 
         .new-arrivals-category {
           margin: 0;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 500;
           letter-spacing: 0.15em;
           text-transform: uppercase;
@@ -1012,7 +1012,7 @@ export default function NewArrivals() {
           }
 
           .new-arrivals-label span:last-child {
-            font-size: 10px;
+            font-size: 11px;
             letter-spacing: 0.2em;
           }
 
@@ -1091,14 +1091,14 @@ export default function NewArrivals() {
             top: 9px;
             left: 9px;
             padding: 5px 8px;
-            font-size: 7px;
+            font-size: 11px;
           }
 
           .new-arrivals-discount {
             left: 9px;
             bottom: 9px;
             padding: 5px 7px;
-            font-size: 7px;
+            font-size: 11px;
           }
 
           .new-arrivals-stock {
@@ -1106,7 +1106,7 @@ export default function NewArrivals() {
             right: 9px;
             bottom: 9px;
             height: 32px;
-            font-size: 7px;
+            font-size: 11px;
           }
 
           .new-arrivals-wishlist {
@@ -1131,7 +1131,7 @@ export default function NewArrivals() {
           }
 
           .new-arrivals-category {
-            font-size: 7px;
+            font-size: 11px;
             letter-spacing: 0.11em;
             white-space: nowrap;
             overflow: hidden;
@@ -1163,7 +1163,7 @@ export default function NewArrivals() {
           }
 
           .new-arrivals-old-price {
-            font-size: 9px;
+            font-size: 11px;
           }
 
           .new-arrivals-arrow {
@@ -1224,7 +1224,7 @@ export default function NewArrivals() {
           }
 
           .new-arrivals-category {
-            font-size: 6px;
+            font-size: 11px;
           }
 
           .new-arrivals-product-name {
@@ -1236,7 +1236,7 @@ export default function NewArrivals() {
           }
 
           .new-arrivals-old-price {
-            font-size: 8px;
+            font-size: 11px;
           }
 
           .new-arrivals-arrow {
@@ -1298,7 +1298,7 @@ export default function NewArrivals() {
           }
 
           .new-arrivals-price {
-            font-size: 10px;
+            font-size: 11px;
           }
 
           .new-arrivals-arrow {

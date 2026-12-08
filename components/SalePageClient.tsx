@@ -360,7 +360,7 @@ export default function SalePageClient({
           >
 
             <p
-              className={`text-[10px] font-medium uppercase tracking-[0.32em] ${
+              className={`text-[11px] font-medium uppercase tracking-[0.32em] ${
                 hasHeroImage
                   ? "text-white/65"
                   : "text-black/45"
@@ -392,7 +392,7 @@ export default function SalePageClient({
             {hero.buttonText && hero.buttonLink ? (
               <Link
                 href={hero.buttonLink}
-                className={`mt-6 inline-flex items-center border px-5 py-3 text-[10px] uppercase tracking-[0.2em] transition sm:mt-8 sm:px-6 sm:text-xs ${
+                className={`mt-6 inline-flex items-center border px-5 py-3 text-[11px] uppercase tracking-[0.2em] transition sm:mt-8 sm:px-6 sm:text-xs ${
                   hasHeroImage
                     ? "border-white/60 text-white hover:bg-white hover:text-black"
                     : "border-black/40 text-black hover:bg-black hover:text-white"
@@ -415,7 +415,7 @@ export default function SalePageClient({
 
           <div className="absolute bottom-5 right-5 z-10 hidden text-right lg:block">
             <p
-              className={`text-[9px] uppercase tracking-[0.25em] ${
+              className={`text-[11px] uppercase tracking-[0.25em] ${
                 hasHeroImage
                   ? "text-white/55"
                   : "text-black/40"
@@ -448,7 +448,7 @@ export default function SalePageClient({
           <div className="mb-10 flex flex-col gap-6 border-b border-black/10 pb-7 md:flex-row md:items-end md:justify-between">
 
             <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-black/40">
+              <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-black/40">
                 Special Edit
               </p>
 
@@ -467,7 +467,7 @@ export default function SalePageClient({
             {/* SORT */}
 
             <div className="flex items-center gap-3">
-              <span className="text-[10px] uppercase tracking-[0.18em] text-black/40">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-black/40">
                 Sort
               </span>
 
@@ -528,7 +528,7 @@ export default function SalePageClient({
             {/* CATEGORY */}
 
             <div className="flex items-center gap-3">
-              <span className="text-[10px] uppercase tracking-[0.18em] text-black/40">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-black/40">
                 Category
               </span>
 
@@ -600,14 +600,14 @@ export default function SalePageClient({
 
                       {/* SALE BADGE */}
 
-                      <span className="absolute left-3 top-3 bg-black px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.15em] text-white">
+                      <span className="absolute left-3 top-3 bg-black px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-white">
                         Sale
                       </span>
 
                       {/* DISCOUNT */}
 
                       {discount && (
-                        <span className="absolute right-3 top-3 bg-white px-2.5 py-1.5 text-[9px] font-medium tracking-[0.08em] text-black">
+                        <span className="absolute right-3 top-3 bg-white px-2.5 py-1.5 text-[11px] font-medium tracking-[0.08em] text-black">
                           {discount}% OFF
                         </span>
                       )}
@@ -635,7 +635,7 @@ export default function SalePageClient({
                     {/* PRODUCT INFO */}
 
                     <div className="pt-4">
-                      <p className="text-[9px] uppercase tracking-[0.15em] text-black/40">
+                      <p className="text-[11px] uppercase tracking-[0.15em] text-black/40">
                         {getCategoryName(product.category)}
                       </p>
 
@@ -692,7 +692,7 @@ export default function SalePageClient({
 
                 <Link
                   href="/products"
-                  className="mt-7 inline-flex bg-black px-7 py-3.5 text-[10px] font-medium uppercase tracking-[0.16em] text-white transition-opacity hover:opacity-80"
+                  className="mt-7 inline-flex bg-black px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition-opacity hover:opacity-80"
                 >
                   Shop All Products
                 </Link>

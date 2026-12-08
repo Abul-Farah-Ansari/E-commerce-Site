@@ -1187,7 +1187,7 @@ export default function CategoryDetailsClient({
 
           font-family: var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1343,7 +1343,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1385,7 +1385,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 10px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1523,7 +1523,7 @@ export default function CategoryDetailsClient({
 
           display: block;
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1579,7 +1579,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1639,7 +1639,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 10px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1837,7 +1837,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1931,7 +1931,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -1965,7 +1965,7 @@ export default function CategoryDetailsClient({
 
           color: #aaa59d;
 
-          font-size: 8px;
+          font-size: 11px;
 
         }
 
@@ -2003,7 +2003,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2226,7 +2226,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2272,7 +2272,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 7px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2330,7 +2330,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2406,7 +2406,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2457,7 +2457,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 7px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2518,7 +2518,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 10px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2534,7 +2534,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           text-decoration:
 
@@ -2764,7 +2764,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 8px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -2854,7 +2854,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -3038,7 +3038,7 @@ export default function CategoryDetailsClient({
 
             var(--font-dm-sans);
 
-          font-size: 9px;
+          font-size: 11px;
 
           font-weight: 700;
 
@@ -3166,7 +3166,7 @@ export default function CategoryDetailsClient({
 
           .hero-top {
 
-            font-size: 7px;
+            font-size: 11px;
 
           }
 
@@ -3198,7 +3198,7 @@ export default function CategoryDetailsClient({
 
             margin-top: 23px;
 
-            font-size: 11px;
+            font-size: 12px;
 
           }
 
@@ -3214,7 +3214,7 @@ export default function CategoryDetailsClient({
 
             bottom: 19px;
 
-            font-size: 7px;
+            font-size: 11px;
 
           }
 
@@ -3382,7 +3382,7 @@ export default function CategoryDetailsClient({
 
               6px 7px;
 
-            font-size: 6px;
+            font-size: 11px;
 
           }
 
@@ -3408,7 +3408,7 @@ export default function CategoryDetailsClient({
 
               0 9px;
 
-            font-size: 6px;
+            font-size: 11px;
 
           }
 
@@ -3420,7 +3420,7 @@ export default function CategoryDetailsClient({
 
           .product-meta span {
 
-            font-size: 5.5px;
+            font-size: 11px;
 
           }
 
@@ -3440,13 +3440,13 @@ export default function CategoryDetailsClient({
 
           .price strong {
 
-            font-size: 8px;
+            font-size: 11px;
 
           }
 
           .price span {
 
-            font-size: 7px;
+            font-size: 11px;
 
           }
 

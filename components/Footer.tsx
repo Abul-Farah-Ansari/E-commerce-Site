@@ -374,7 +374,7 @@ export default function Footer() {
 
         .contact-item small {
           color: #777777;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: .16em;
           text-transform: uppercase;
@@ -406,7 +406,7 @@ export default function Footer() {
         .copyright {
           margin: 0;
           color: #777777;
-          font-size: 11px;
+          font-size: 12px;
           line-height: 1.7;
         }
 
@@ -449,7 +449,7 @@ export default function Footer() {
           padding-top: 17px;
           border-top: 1px solid #202020;
           color: #777777;
-          font-size: 10px;
+          font-size: 11px;
           letter-spacing: .06em;
           text-align: center;
         }
@@ -498,7 +498,7 @@ export default function Footer() {
           .footer-social { margin-top: 20px; }
           .footer-heading {
             margin: 3px 0 18px;
-            font-size: 10px;
+            font-size: 11px;
           }
           .footer-links { gap: 12px; }
           .footer-links a { font-size: 12px; }
@@ -520,15 +520,15 @@ export default function Footer() {
             gap: 6px;
           }
           .footer-bottom-links a,
-          .footer-bottom-separator { font-size: 10px; }
+          .footer-bottom-separator { font-size: 11px; }
         }
 
         @media (max-width: 420px) {
           .footer-container { padding: 44px 18px 20px; }
           .footer-grid { gap: 32px 18px; }
           .footer-brand-name { font-size: 23px; }
-          .footer-description { font-size: 11px; line-height: 1.8; }
-          .footer-heading { font-size: 9px; letter-spacing: .16em; }
+          .footer-description { font-size: 12px; line-height: 1.8; }
+          .footer-heading { font-size: 11px; letter-spacing: .16em; }
           .footer-links { gap: 10px; }
           .footer-links a { font-size: 11px; }
           .contact-list { gap: 12px; }
@@ -539,14 +539,14 @@ export default function Footer() {
           }
           .contact-icon :global(svg) { width: 16px; height: 16px; }
           .contact-item { gap: 8px; }
-          .contact-item small { font-size: 8px; }
-          .contact-item strong { font-size: 10px; }
+          .contact-item small { font-size: 11px; }
+          .contact-item strong { font-size: 11px; }
           .footer-divider { margin: 35px 0 17px; }
-          .copyright { font-size: 10px; }
+          .copyright { font-size: 12px; }
           .footer-bottom-links { gap: 4px; }
           .footer-bottom-links a,
-          .footer-bottom-separator { font-size: 9px; }
-          .footer-credit { font-size: 9px; }
+          .footer-bottom-separator { font-size: 11px; }
+          .footer-credit { font-size: 11px; }
         }
 
         @media (max-width: 340px) {

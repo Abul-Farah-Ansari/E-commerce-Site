@@ -162,7 +162,7 @@ export default function RegisterPage() {
 
             <span
               style={{
-                fontSize: "10px",
+                fontSize: "11px",
                 fontWeight: 600,
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",

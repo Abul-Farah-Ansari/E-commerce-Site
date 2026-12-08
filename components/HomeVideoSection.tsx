@@ -166,7 +166,7 @@ export default function HomeVideoSection() {
             display: block;
             margin-bottom: 13px;
             color: rgba(255, 255, 255, 0.8);
-            font-size: 10px;
+            font-size: 11px;
             letter-spacing: 0.25em;
           }
 
@@ -312,7 +312,7 @@ export default function HomeVideoSection() {
             display: block;
             margin-bottom: 12px;
             color: #8a7964;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
             letter-spacing: 0.24em;
           }
@@ -525,7 +525,7 @@ export default function HomeVideoSection() {
           display: block;
           margin-bottom: 13px;
           color: #8a7964;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.25em;
         }

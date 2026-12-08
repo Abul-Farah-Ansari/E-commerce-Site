@@ -405,7 +405,7 @@ export default function Navbar() {
                 House Of Orive
               </span>
 
-              <span className="mt-2 block text-[8px] font-medium uppercase tracking-[0.38em] text-[#8b8177]">
+              <span className="mt-2 block text-[11px] font-medium uppercase tracking-[0.38em] text-[#8b8177]">
                 Fashion & Lifestyle
               </span>
             </div>

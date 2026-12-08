@@ -1081,7 +1081,7 @@ export default function NewArrivalsPage({
           margin-bottom: 24px;
           color: #777777;
           font-family: var(--font-body);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.32em;
         }
@@ -1118,7 +1118,7 @@ export default function NewArrivalsPage({
           gap: 15px;
           color: #999999;
           font-family: var(--font-body);
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.22em;
         }
@@ -1140,7 +1140,7 @@ export default function NewArrivalsPage({
           transform: translateY(-50%);
           color: #999999;
           font-family: var(--font-body);
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.22em;
           writing-mode: vertical-rl;
@@ -1167,7 +1167,7 @@ export default function NewArrivalsPage({
           margin-bottom: 20px;
           color: #888888;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.24em;
         }
@@ -1205,7 +1205,7 @@ export default function NewArrivalsPage({
           margin-top: 28px;
           color: #111111;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.2em;
         }
@@ -1247,7 +1247,7 @@ export default function NewArrivalsPage({
           color: #888888;
           cursor: pointer;
           font-family: var(--font-body);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.13em;
           text-transform: uppercase;
@@ -1287,7 +1287,7 @@ export default function NewArrivalsPage({
         .result-count {
           color: #999999;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.16em;
         }
@@ -1302,7 +1302,7 @@ export default function NewArrivalsPage({
         .sort-wrapper label {
           color: #888888;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.15em;
         }
@@ -1318,7 +1318,7 @@ export default function NewArrivalsPage({
           color: #111111;
           cursor: pointer;
           font-family: var(--font-body);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 500;
         }
 
@@ -1394,7 +1394,7 @@ export default function NewArrivalsPage({
           background: #111111;
           color: #ffffff;
           font-family: var(--font-body);
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.14em;
         }
@@ -1408,7 +1408,7 @@ export default function NewArrivalsPage({
           background: #FAF8F5;
           color: #111111;
           font-family: var(--font-body);
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.08em;
         }
@@ -1505,7 +1505,7 @@ export default function NewArrivalsPage({
           text-decoration: none;
           cursor: pointer;
           font-family: var(--font-body);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.1em;
           text-transform: uppercase;
@@ -1524,7 +1524,7 @@ export default function NewArrivalsPage({
           margin-bottom: 7px;
           color: #999999;
           font-family: var(--font-body);
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.17em;
           text-transform: uppercase;
@@ -1573,7 +1573,7 @@ export default function NewArrivalsPage({
           gap: 8px;
           color: #999999;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
         }
 
         .variant-hint span + span {
@@ -1584,7 +1584,7 @@ export default function NewArrivalsPage({
         .stock-text {
           margin-top: 9px;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
         }
 
@@ -1700,7 +1700,7 @@ export default function NewArrivalsPage({
           color: #ffffff;
           cursor: pointer;
           font-family: var(--font-body);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -1774,7 +1774,7 @@ export default function NewArrivalsPage({
           display: block;
           margin-bottom: 25px;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.28em;
         }
@@ -1822,7 +1822,7 @@ export default function NewArrivalsPage({
           color: #ffffff;
           text-decoration: none;
           font-family: var(--font-body);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.14em;
           text-transform: uppercase;
@@ -1944,14 +1944,14 @@ export default function NewArrivalsPage({
             top: 9px;
             left: 9px;
             padding: 6px 7px;
-            font-size: 7px;
+            font-size: 11px;
           }
 
           .discount-badge {
             top: 9px;
             left: 49px;
             padding: 6px 7px;
-            font-size: 7px;
+            font-size: 11px;
           }
 
           .wishlist-button {
@@ -1965,7 +1965,7 @@ export default function NewArrivalsPage({
 
           .product-category {
             margin-bottom: 6px;
-            font-size: 7px;
+            font-size: 11px;
           }
 
           .product-name {
@@ -1981,11 +1981,11 @@ export default function NewArrivalsPage({
           }
 
           .product-old-price {
-            font-size: 10px;
+            font-size: 11px;
           }
 
           .variant-hint {
-            font-size: 8px;
+            font-size: 11px;
           }
 
           .editorial-banner {
@@ -2030,7 +2030,7 @@ export default function NewArrivalsPage({
           }
 
           .hero-eyebrow {
-            font-size: 8px;
+            font-size: 11px;
             letter-spacing: 0.25em;
           }
 
@@ -2070,11 +2070,11 @@ export default function NewArrivalsPage({
           }
 
           .filter-button {
-            font-size: 8px;
+            font-size: 11px;
           }
 
           .result-count {
-            font-size: 8px;
+            font-size: 11px;
           }
 
           .sort-wrapper label {
@@ -2083,7 +2083,7 @@ export default function NewArrivalsPage({
 
           .sort-wrapper select {
             min-width: 110px;
-            font-size: 9px;
+            font-size: 11px;
           }
 
           .products-section {
@@ -2101,23 +2101,23 @@ export default function NewArrivalsPage({
           }
 
           .product-category {
-            font-size: 6.5px;
+            font-size: 11px;
           }
 
           .product-price {
-            font-size: 10px;
+            font-size: 11px;
           }
 
           .product-old-price {
-            font-size: 9px;
+            font-size: 11px;
           }
 
           .variant-hint {
-            font-size: 7px;
+            font-size: 11px;
           }
 
           .stock-text {
-            font-size: 8px;
+            font-size: 11px;
           }
 
           .editorial-banner {
@@ -2135,7 +2135,7 @@ export default function NewArrivalsPage({
           }
 
           .editorial-content p {
-            font-size: 11px;
+            font-size: 12px;
             margin:
               22px 0 26px;
           }

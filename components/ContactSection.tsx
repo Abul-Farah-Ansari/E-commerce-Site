@@ -314,7 +314,7 @@ export default function ContactSection() {
             var(--font-dm-sans),
             Arial,
             sans-serif;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.23em;
         }
@@ -408,7 +408,7 @@ export default function ContactSection() {
             var(--font-dm-sans),
             Arial,
             sans-serif;
-          font-size: 7px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.18em;
         }
@@ -434,7 +434,7 @@ export default function ContactSection() {
           align-items: center;
           gap: 12px;
           color: #aaaaaa;
-          font-size: 7px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.18em;
         }
@@ -468,7 +468,7 @@ export default function ContactSection() {
           display: block;
           margin-bottom: 9px;
           color: #999999;
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.2em;
         }
@@ -508,7 +508,7 @@ export default function ContactSection() {
             var(--font-dm-sans),
             Arial,
             sans-serif;
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.16em;
         }
@@ -579,7 +579,7 @@ export default function ContactSection() {
             var(--font-dm-sans),
             Arial,
             sans-serif;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.17em;
           transition:
@@ -598,7 +598,7 @@ export default function ContactSection() {
           margin: 0;
           color: #aaaaaa;
           text-align: center;
-          font-size: 8px;
+          font-size: 12px;
           line-height: 1.5;
         }
 
@@ -648,7 +648,7 @@ export default function ContactSection() {
           }
 
           .contact-description {
-            font-size: 11px;
+            font-size: 12px;
             line-height: 1.85;
           }
 
@@ -697,7 +697,7 @@ export default function ContactSection() {
           }
 
           .contact-detail-text strong {
-            font-size: 11px;
+            font-size: 12px;
           }
 
           .contact-form-wrapper {

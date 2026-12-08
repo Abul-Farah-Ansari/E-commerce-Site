@@ -145,7 +145,7 @@ export default function Testimonials() {
           gap: 9px;
           margin-bottom: 10px;
           color: #777;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: .18em;
           text-transform: uppercase;
@@ -162,7 +162,7 @@ export default function Testimonials() {
         .testimonials-title span { color: #898985; }
         .testimonials-heading-right { width: 300px; flex: 0 0 300px; }
         .testimonials-description { margin: 0; color: #666; font-size: 12px; line-height: 1.6; }
-        .rating-overview { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e9e7e2; color: #777; font-size: 9px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+        .rating-overview { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e9e7e2; color: #777; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
         .rating-stars, .testimonial-stars { display: flex; align-items: center; gap: 2px; color: #111; }
 
         .slider-controls { display: flex; gap: 8px; flex: 0 0 auto; }
@@ -203,18 +203,18 @@ export default function Testimonials() {
           scroll-snap-align: start;
         }
         .testimonial-top { display: flex; align-items: center; justify-content: space-between; }
-        .testimonial-number { color: #aaa; font-size: 9px; font-weight: 600; letter-spacing: .14em; }
+        .testimonial-number { color: #aaa; font-size: 11px; font-weight: 600; letter-spacing: .14em; }
         .testimonial-quote-mark { height: 31px; margin-top: 14px; color: #111; font-family: var(--font-display); font-size: 54px; line-height: .8; }
         .testimonial-review { margin: 8px 0 0; color: #333; font-size: 13px; line-height: 1.65; }
         .testimonial-customer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 20px; }
-        .testimonial-avatar { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; border-radius: 50%; background: #111; color: #fff; font-size: 10px; font-weight: 600; }
+        .testimonial-avatar { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; border-radius: 50%; background: #111; color: #fff; font-size: 11px; font-weight: 600; }
         .testimonial-name { color: #111; font-size: 12px; font-weight: 600; }
-        .testimonial-role { display: flex; align-items: center; gap: 4px; margin-top: 3px; color: #858582; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+        .testimonial-role { display: flex; align-items: center; gap: 4px; margin-top: 3px; color: #858582; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 
         .review-summary { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; padding: 13px 18px; border: 1px solid #e9e9e7; border-radius: 11px; color: #111; }
-        .summary-title { color: #222; font-size: 10px; font-weight: 600; }
+        .summary-title { color: #222; font-size: 11px; font-weight: 600; }
         .summary-divider { width: 1px; height: 12px; background: #d8d8d5; }
-        .summary-subtitle { color: #8a8a87; font-size: 10px; }
+        .summary-subtitle { color: #8a8a87; font-size: 12px; }
 
         @media (max-width: 760px) {
           .testimonials-section { padding: 36px 0; }
@@ -223,15 +223,15 @@ export default function Testimonials() {
           .testimonials-heading-left { grid-column: 1 / -1; }
           .testimonials-title { font-size: 32px; }
           .testimonials-heading-right { width: auto; flex: initial; }
-          .testimonials-description { font-size: 11px; }
-          .rating-overview { margin-top: 9px; padding-top: 8px; font-size: 8px; }
+          .testimonials-description { font-size: 12px; }
+          .rating-overview { margin-top: 9px; padding-top: 8px; font-size: 11px; }
           .slider-controls { align-self: end; }
           .slider-controls button { width: 32px; height: 32px; }
           .testimonials-grid { gap: 12px; }
           .testimonial-card { flex-basis: 86%; min-height: 225px; padding: 19px; }
           .testimonial-review { font-size: 12px; }
           .review-summary { flex-wrap: wrap; gap: 7px; margin-top: 15px; padding: 12px; text-align: center; }
-          .summary-title, .summary-subtitle { font-size: 9px; }
+          .summary-title, .summary-subtitle { font-size: 11px; }
         }
 
         @media (max-width: 380px) {

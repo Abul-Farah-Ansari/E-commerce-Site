@@ -2117,7 +2117,7 @@ export default function CheckoutPage() {
                           borderRadius:
                             "5px",
                           fontSize:
-                            "10px",
+                            "11px",
                           color:
                             "#666",
                         }}

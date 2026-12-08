@@ -788,7 +788,7 @@ export default function ProductSection({
           margin-bottom: 12px;
           color: #99948c;
           font-family: var(--font-dm-sans);
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: .22em;
           text-transform: uppercase;
@@ -823,7 +823,7 @@ export default function ProductSection({
         .section-count span {
           color: #99948c;
           font-family: var(--font-dm-sans);
-          font-size: 7px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: .15em;
         }
@@ -976,7 +976,7 @@ export default function ProductSection({
           margin-top: 7px;
           color: #99948c;
           font-family: var(--font-dm-sans);
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: .16em;
         }
@@ -1012,7 +1012,7 @@ export default function ProductSection({
 
         .discount-percent {
           color: #8a4b3c;
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: .06em;
         }
@@ -1066,7 +1066,7 @@ export default function ProductSection({
             1px solid #e5e2dd;
           color: #777;
           font-family: var(--font-dm-sans);
-          font-size: 10px;
+          font-size: 11px;
         }
 
         /* EMPTY */
@@ -1131,7 +1131,7 @@ export default function ProductSection({
         }
         .instagram-brand-details { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
         .instagram-brand-details strong { color: #24211e; font-size: 11px; font-weight: 700; letter-spacing: .01em; }
-        .instagram-brand-details span { color: #77716b; font-size: 9px; }
+        .instagram-brand-details span { color: #77716b; font-size: 11px; }
         .instagram-post-header :global(svg) { color: #292521; }
         .product-section.is-trending-products .instagram-post-image-link { display: block; color: inherit; text-decoration: none; }
         .product-section.is-trending-products .product-image-wrap {
@@ -1204,13 +1204,13 @@ export default function ProductSection({
         }
 
         .instagram-view-product { display: inline-flex; align-items: center; justify-content: center; color: #24211e; text-decoration: none; }
-        .instagram-post-caption { display: flex; flex-direction: column; gap: 3px; color: #24211e; text-decoration: none; font-size: 11px; line-height: 1.45; }
+        .instagram-post-caption { display: flex; flex-direction: column; gap: 3px; color: #24211e; text-decoration: none; font-size: 12px; line-height: 1.45; }
         .instagram-post-caption strong { font-weight: 700; }
         .instagram-post-caption span { color: #5e5953; }
         .instagram-post-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin-top: 8px; font-size: 11px; }
         .instagram-post-price strong { color: #24211e; font-weight: 700; }
-        .instagram-post-price del { color: #96908a; font-size: 10px; }
-        .instagram-post-price span { color: #8b4036; font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+        .instagram-post-price del { color: #96908a; font-size: 11px; }
+        .instagram-post-price span { color: #8b4036; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
 
         @media (max-width: 1100px) {
           .product-section.is-trending-products .product-grid {
@@ -1252,12 +1252,12 @@ export default function ProductSection({
           }
           .instagram-post-header { min-height: 49px; gap: 7px; padding: 7px 8px; }
           .instagram-brand-avatar { flex-basis: 30px; width: 30px; height: 30px; font-size: 20px; }
-          .instagram-brand-details strong { font-size: 9px; }
-          .instagram-brand-details span { font-size: 8px; }
+          .instagram-brand-details strong { font-size: 11px; }
+          .instagram-brand-details span { font-size: 11px; }
           .instagram-post-footer { padding: 8px 9px 10px; }
           .instagram-post-actions { gap: 10px; margin-bottom: 6px; }
-          .instagram-post-caption { font-size: 10px; }
-          .instagram-post-price { font-size: 10px; gap: 5px; }
+          .instagram-post-caption { font-size: 12px; }
+          .instagram-post-price { font-size: 11px; gap: 5px; }
 
           .product-info {
             display: block;
@@ -1282,7 +1282,7 @@ export default function ProductSection({
           }
 
           .product-price del {
-            font-size: 9px;
+            font-size: 11px;
           }
 
           .price-meta {
@@ -1290,7 +1290,7 @@ export default function ProductSection({
           }
 
           .discount-percent {
-            font-size: 8px;
+            font-size: 11px;
           }
 
           .product-arrow {
@@ -1496,7 +1496,7 @@ export default function ProductSection({
         .product-section.is-new-arrivals .product-category {
           margin-top: 5px;
           color: #c5a584;
-          font-size: 8px;
+          font-size: 11px;
           letter-spacing: .2em;
         }
 
@@ -1632,7 +1632,7 @@ export default function ProductSection({
           align-items: flex-end; padding-bottom: 18px; border-bottom: 1px solid #cfc1b3;
         }
         .product-section.is-sale-edit .section-eyebrow {
-          display: block; margin-bottom: 13px; color: #8a6557; font-size: 9px; letter-spacing: .24em;
+          display: block; margin-bottom: 13px; color: #8a6557; font-size: 11px; letter-spacing: .24em;
         }
         .product-section.is-sale-edit .product-section-header h2 {
           color: #3c2520; font-family: var(--font-bodoni); font-size: clamp(54px, 6vw, 86px);
@@ -1671,7 +1671,7 @@ export default function ProductSection({
           max-width: 420px; color: #fffaf3;
         }
         .sale-feature-kicker {
-          display: block; margin-bottom: 15px; color: #e4c9ad; font-size: 9px; font-weight: 700;
+          display: block; margin-bottom: 15px; color: #e4c9ad; font-size: 11px; font-weight: 700;
           letter-spacing: .24em;
         }
         .sale-feature-overlay h3 {
@@ -1720,7 +1720,7 @@ export default function ProductSection({
         }
         .sale-products-heading {
           display: flex; justify-content: space-between; gap: 12px; padding: 4px 0 16px;
-          border-bottom: 1px solid #cfc1b3; color: #8a6557; font-size: 8px; font-weight: 700; letter-spacing: .2em;
+          border-bottom: 1px solid #cfc1b3; color: #8a6557; font-size: 11px; font-weight: 700; letter-spacing: .2em;
         }
         .sale-marquee-viewport { flex: 0 0 auto; width: 100%; overflow: hidden; min-width: 0; padding: 18px 0 12px; box-sizing: border-box; }
         .sale-marquee-track {
@@ -1741,11 +1741,11 @@ export default function ProductSection({
         .sale-marquee-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
         .sale-mini-name { color: #38251f; text-decoration: none; font-family: var(--font-display); font-size: 17px; font-weight: 500; line-height: 1.25; }
         .sale-mini-name:hover { color: #873f35; }
-        .sale-mini-brand { color: #927b68; font-size: 7px; font-weight: 600; letter-spacing: .15em; }
+        .sale-mini-brand { color: #927b68; font-size: 11px; font-weight: 600; letter-spacing: .15em; }
         .sale-mini-prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 2px; color: #3c2520; font-size: 11px; }
         .sale-mini-prices strong { font-weight: 700; }
-        .sale-mini-prices del { color: #9b8b7c; font-size: 9px; }
-        .sale-mini-prices span { color: #873f35; font-size: 7px; font-weight: 700; letter-spacing: .04em; }
+        .sale-mini-prices del { color: #9b8b7c; font-size: 11px; }
+        .sale-mini-prices span { color: #873f35; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
         .sale-mini-wishlist { align-self: flex-start; flex: 0 0 auto; }
         .sale-mini-wishlist :global(button) { transform: scale(.7); transform-origin: top right; }
         .sale-view-all {
@@ -1917,7 +1917,7 @@ export default function ProductSection({
           display: block;
           margin-bottom: 10px;
           color: #a18b76;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: .2em;
         }
@@ -2010,7 +2010,7 @@ export default function ProductSection({
           color: #68483d;
           text-decoration: none;
           font-family: var(--font-dm-sans, Arial, sans-serif);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.18em;
           line-height: 1;

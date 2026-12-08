@@ -1182,7 +1182,7 @@ const productsStyles = `
   .hero-content > span {
     color: rgba(255,255,255,.65);
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .24em;
   }
@@ -1214,7 +1214,7 @@ const productsStyles = `
     border: 1px solid rgba(255,255,255,.6);
     padding: 13px 24px;
     color: #fff;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -1237,7 +1237,7 @@ const productsStyles = `
     gap: 7px;
     color: rgba(255,255,255,.55);
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .2em;
   }
@@ -1271,7 +1271,7 @@ const productsStyles = `
   .products-heading > div:first-child > span {
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .2em;
   }
@@ -1300,7 +1300,7 @@ const productsStyles = `
   .heading-count span {
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 6px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .15em;
   }
@@ -1335,7 +1335,7 @@ const productsStyles = `
 
 .filter-header > span {
   font-family: var(--font-dm-sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .14em;
 }
@@ -1346,7 +1346,7 @@ const productsStyles = `
   background: transparent;
   color: #777777;
   font-family: var(--font-dm-sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: .06em;
   cursor: pointer;
@@ -1363,7 +1363,7 @@ const productsStyles = `
   margin-bottom: 15px;
   color: #999999;
   font-family: var(--font-dm-sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .15em;
 }
@@ -1447,7 +1447,7 @@ const productsStyles = `
 .category-filter button small {
   color: #999999;
   font-family: var(--font-dm-sans);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .category-filter button svg {
@@ -1488,7 +1488,7 @@ const productsStyles = `
     background: transparent;
     color: #666666;
     font-family: var(--font-dm-sans);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1533,7 +1533,7 @@ const productsStyles = `
   .active-filter-heading > div > span {
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .16em;
   }
@@ -1550,7 +1550,7 @@ const productsStyles = `
   .active-filter-count {
     color: #777777;
     font-family: var(--font-dm-sans);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     white-space: nowrap;
@@ -1567,7 +1567,7 @@ const productsStyles = `
   .product-toolbar > span {
     color: #888888;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -1579,7 +1579,7 @@ const productsStyles = `
     background: transparent;
     color: #111111;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -1638,7 +1638,7 @@ const productsStyles = `
     background: #FAF8F5;
     color: #111111;
     font-family: var(--font-dm-sans);
-    font-size: 6px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1664,7 +1664,7 @@ const productsStyles = `
     background: #111111;
     color: #ffffff;
     font-family: var(--font-dm-sans);
-    font-size: 6px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -1684,7 +1684,7 @@ const productsStyles = `
     background: rgba(17,17,17,.94);
     color: #ffffff;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .11em;
     text-transform: uppercase;
@@ -1709,7 +1709,7 @@ const productsStyles = `
     margin-bottom: 7px;
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 6px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .15em;
     text-transform: uppercase;
@@ -1734,14 +1734,14 @@ const productsStyles = `
 
   .price-row strong {
     font-family: var(--font-dm-sans);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
   }
 
   .price-row span {
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 8px;
+    font-size: 11px;
     text-decoration: line-through;
   }
 
@@ -1772,7 +1772,7 @@ const productsStyles = `
     margin-top: 20px;
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .2em;
   }
@@ -1788,7 +1788,7 @@ const productsStyles = `
     max-width: 390px;
     color: #777777;
     font-family: var(--font-dm-sans);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
   }
 
@@ -1799,7 +1799,7 @@ const productsStyles = `
     background: #111111;
     color: #ffffff;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -1877,7 +1877,7 @@ const productsStyles = `
   .closing-copy > span {
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .2em;
   }
@@ -1896,7 +1896,7 @@ const productsStyles = `
     margin: 30px 0 0;
     color: #686868;
     font-family: var(--font-dm-sans);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.8;
   }
 
@@ -1908,7 +1908,7 @@ const productsStyles = `
     color: #111111;
     text-decoration: none;
     font-family: var(--font-dm-sans);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: .13em;
     text-transform: uppercase;
@@ -1957,7 +1957,7 @@ const productsStyles = `
     margin-top: 25px;
     color: #999999;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .2em;
   }
@@ -1973,7 +1973,7 @@ const productsStyles = `
     max-width: 390px;
     color: #777777;
     font-family: var(--font-dm-sans);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
   }
 
@@ -1988,7 +1988,7 @@ const productsStyles = `
     background: #111111;
     color: #ffffff;
     font-family: var(--font-dm-sans);
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -2038,7 +2038,7 @@ const productsStyles = `
 
     .hero-content p {
       max-width: 330px;
-      font-size: 10px;
+      font-size: 12px;
     }
 
     .products-hero-button {
@@ -2049,7 +2049,7 @@ const productsStyles = `
     border: 1px solid rgba(255,255,255,.6);
     padding: 13px 24px;
     color: #fff;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -2094,7 +2094,7 @@ const productsStyles = `
       background: #FAF8F5;
       color: #111111;
       font-family: var(--font-dm-sans);
-      font-size: 7px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
@@ -2105,7 +2105,7 @@ const productsStyles = `
       margin-left: auto;
       margin-right: 10px;
       color: #888888;
-      font-size: 6px;
+      font-size: 11px;
     }
 
     .products-layout {
@@ -2146,7 +2146,7 @@ const productsStyles = `
 
     .product-badges span {
       padding: 6px;
-      font-size: 5px;
+      font-size: 11px;
     }
 
     .view-product {
@@ -2155,7 +2155,7 @@ const productsStyles = `
       bottom: 7px;
       min-height: 34px;
       padding: 0 8px;
-      font-size: 5.5px;
+      font-size: 11px;
       opacity: 1;
       transform: none;
     }
@@ -2165,7 +2165,7 @@ const productsStyles = `
     }
 
     .product-category {
-      font-size: 5px;
+      font-size: 11px;
     }
 
     .product-name {
@@ -2177,11 +2177,11 @@ const productsStyles = `
     }
 
     .price-row strong {
-      font-size: 8px;
+      font-size: 11px;
     }
 
     .price-row span {
-      font-size: 7px;
+      font-size: 11px;
     }
 
     .products-closing {

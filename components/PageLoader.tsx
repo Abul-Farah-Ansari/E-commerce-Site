@@ -82,7 +82,7 @@ export default function PageLoader() {
           margin-top: 11px;
           color: #777;
           font-family: var(--font-dm-sans, Arial, sans-serif);
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 400;
           letter-spacing: 0.12em;
         }

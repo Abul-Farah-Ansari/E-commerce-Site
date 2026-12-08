@@ -1939,7 +1939,7 @@ export default function ProductDetailsClient({
         .size-guide-figure-label {
           margin: 0;
           color: #8b7a64;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.2em;
           text-transform: uppercase;
@@ -2051,7 +2051,7 @@ export default function ProductDetailsClient({
         .size-guide-instruction-list p {
           margin: 0;
           color: #77716a;
-          font-size: 11px;
+          font-size: 12px;
           line-height: 1.7;
         }
 
@@ -2086,7 +2086,7 @@ export default function ProductDetailsClient({
           max-width: 340px;
           margin: 0;
           color: #82796e;
-          font-size: 11px;
+          font-size: 12px;
           line-height: 1.65;
         }
 
@@ -2136,7 +2136,7 @@ export default function ProductDetailsClient({
         }
 
         .size-guide-chart-heading > p {
-          font-size: 11px;
+          font-size: 12px;
         }
 
         .size-guide-table-scroll {
@@ -2167,7 +2167,7 @@ export default function ProductDetailsClient({
         .size-guide-table thead th {
           background: #171613;
           color: #fff;
-          font-size: 9px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
@@ -2212,7 +2212,7 @@ export default function ProductDetailsClient({
 
         .size-guide-note p {
           margin: 0;
-          font-size: 11px;
+          font-size: 12px;
           line-height: 1.6;
         }
 
@@ -2225,7 +2225,7 @@ export default function ProductDetailsClient({
           border-top: 1px solid #e7e2d9;
           background: #f6f3ed;
           color: #8b7a64;
-          font-size: 8px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.16em;
           text-transform: uppercase;
@@ -2290,7 +2290,7 @@ export default function ProductDetailsClient({
 
           .size-guide-footer {
             padding: 12px 19px;
-            font-size: 7px;
+            font-size: 11px;
           }
         }
 
@@ -2376,7 +2376,7 @@ export default function ProductDetailsClient({
           padding: 5px 7px;
           color: #fff;
           background: rgba(23, 23, 23, 0.82);
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.08em;
         }

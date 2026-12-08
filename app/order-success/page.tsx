@@ -264,7 +264,7 @@ function OrderSuccessContent() {
             style={{
               display: "block",
               marginTop: "28px",
-              fontSize: "10px",
+              fontSize: "11px",
               fontWeight: 700,
               letterSpacing: "0.22em",
               textTransform: "uppercase",
@@ -325,7 +325,7 @@ function OrderSuccessContent() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "7px",
-                  fontSize: "10px",
+                  fontSize: "11px",
                   fontWeight: 600,
                   textTransform: "uppercase",
                   letterSpacing: "0.13em",
@@ -500,7 +500,7 @@ function OrderSuccessContent() {
                       <p
                         style={{
                           margin: "9px 0 0",
-                          fontSize: "10px",
+                          fontSize: "11px",
                           lineHeight: "1.4",
                           fontWeight: completed ? 600 : 400,
                           overflowWrap: "anywhere",
@@ -667,7 +667,7 @@ function OrderSuccessContent() {
           }
 
           .timeline-grid p {
-            font-size: 9px !important;
+            font-size: 12px !important;
           }
         }
 
