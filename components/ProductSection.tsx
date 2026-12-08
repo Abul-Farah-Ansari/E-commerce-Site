@@ -373,7 +373,10 @@ export default function ProductSection({
   */
 
   return (
-    <section className={`product-section ${type === "new" ? "is-new-arrivals" : ""} ${type === "trending" ? "is-trending-products" : ""} ${type === "sale" ? "is-sale-edit" : ""}`}>
+    <section
+      className={`product-section ${type === "new" ? "is-new-arrivals" : ""} ${type === "trending" ? "is-trending-products" : ""} ${type === "sale" ? "is-sale-edit" : ""} ${type === "featured" ? "is-featured" : ""} ${type === "featured" && !loading && visibleProducts.length > 0 && visibleProducts.length < 3 ? "is-sparse" : ""}`}
+      style={{ "--product-count": Math.max(1, visibleProducts.length) } as React.CSSProperties}
+    >
 
       {/* HEADER */}
 
@@ -647,7 +650,7 @@ export default function ProductSection({
                           </button>
                         </div>
                         <Link href={`/products/${product.slug}`} className="instagram-post-caption">
-                          <strong>{product.name}</strong>
+                          <strong>{product.name}</strong>{" "}
                           <span>Discover this look at House of Orive.</span>
                         </Link>
                         <div className="instagram-post-price">
@@ -1133,7 +1136,7 @@ export default function ProductSection({
         .instagram-brand-details strong { color: #24211e; font-size: 11px; font-weight: 700; letter-spacing: .01em; }
         .instagram-brand-details span { color: #77716b; font-size: 11px; }
         .instagram-post-header :global(svg) { color: #292521; }
-        .product-section.is-trending-products .instagram-post-image-link { display: block; color: inherit; text-decoration: none; }
+        .product-section.is-trending-products :global(.instagram-post-image-link) { display: block; color: inherit; text-decoration: none; }
         .product-section.is-trending-products .product-image-wrap {
           width: 100%;
           aspect-ratio: 1 / 1;
@@ -1148,9 +1151,9 @@ export default function ProductSection({
           display: flex;
           align-items: center;
           justify-content: flex-start;
-          gap: 14px;
-          min-height: 34px;
-          margin: 0 0 8px;
+          gap: 0;
+          min-height: 44px;
+          margin: -4px 0 4px -10px;
         }
         .instagram-post-actions :global(button) {
           position: relative !important;
@@ -1158,9 +1161,9 @@ export default function ProductSection({
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          flex: 0 0 30px;
-          width: 30px;
-          height: 30px;
+          flex: 0 0 44px;
+          width: 44px;
+          height: 44px;
           margin: 0 !important;
           padding: 0;
           border: 0;
@@ -1204,9 +1207,9 @@ export default function ProductSection({
         }
 
         .instagram-view-product { display: inline-flex; align-items: center; justify-content: center; color: #24211e; text-decoration: none; }
-        .instagram-post-caption { display: flex; flex-direction: column; gap: 3px; color: #24211e; text-decoration: none; font-size: 12px; line-height: 1.45; }
-        .instagram-post-caption strong { font-weight: 700; }
-        .instagram-post-caption span { color: #5e5953; }
+        .instagram-post-footer :global(.instagram-post-caption) { display: flex; flex-direction: column; gap: 4px; color: #24211e; text-decoration: none; font-size: 13px; line-height: 1.45; }
+        .instagram-post-footer :global(.instagram-post-caption strong) { font-weight: 700; }
+        .instagram-post-footer :global(.instagram-post-caption span) { color: #5e5953; }
         .instagram-post-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin-top: 8px; font-size: 11px; }
         .instagram-post-price strong { color: #24211e; font-weight: 700; }
         .instagram-post-price del { color: #96908a; font-size: 11px; }
@@ -1255,8 +1258,14 @@ export default function ProductSection({
           .instagram-brand-details strong { font-size: 11px; }
           .instagram-brand-details span { font-size: 11px; }
           .instagram-post-footer { padding: 8px 9px 10px; }
-          .instagram-post-actions { gap: 10px; margin-bottom: 6px; }
-          .instagram-post-caption { font-size: 12px; }
+          .instagram-post-actions { gap: 0; margin-bottom: 2px; }
+          .instagram-post-footer :global(.instagram-post-caption) { font-size: 12px; }
+          .instagram-post-footer :global(.instagram-post-caption span) {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
           .instagram-post-price { font-size: 11px; gap: 5px; }
 
           .product-info {
@@ -1304,6 +1313,7 @@ export default function ProductSection({
         .product-carousel-shell {
           position: relative;
           width: 100%;
+          container-type: inline-size;
         }
 
         .product-carousel-viewport {
@@ -1321,7 +1331,9 @@ export default function ProductSection({
         .new-arrivals-side-arrow {
           position: absolute;
           z-index: 5;
-          top: 50%;
+          /* Centre on the 4:5 product image (5 columns, 18px gaps), not the whole card. */
+          top: calc((100cqw - 72px) / 5 * 0.625);
+          transform: translateY(-50%);
           width: 44px;
           height: 44px;
           display: grid;
@@ -1341,7 +1353,13 @@ export default function ProductSection({
         .new-arrivals-side-arrow:hover:not(:disabled) {
           background: #e4c5a0;
           color: #2b1b14;
-          transform: scale(1.06);
+          transform: translateY(-50%) scale(1.06);
+        }
+
+        @media (hover: none), (max-width: 767px) {
+          .new-arrivals-side-arrow { display: none; }
+          .new-arrivals-viewport { scroll-snap-type: x mandatory; }
+          .new-arrivals-viewport .product-card { scroll-snap-align: start; }
         }
 
         .new-arrivals-side-arrow:disabled {
@@ -1552,6 +1570,7 @@ export default function ProductSection({
             grid-auto-columns: calc((100% - 32px) / 3);
             gap: 16px;
           }
+          .new-arrivals-side-arrow { top: calc((100cqw - 32px) / 3 * 0.625); }
           .new-arrivals-side-arrow-left { left: -14px; }
           .new-arrivals-side-arrow-right { right: -14px; }
         }
@@ -1659,7 +1678,9 @@ export default function ProductSection({
         }
         .sale-feature-image::after {
           content: ""; position: absolute; inset: 0; z-index: 1;
-          background: linear-gradient(180deg, rgba(24,15,12,.02) 30%, rgba(24,15,12,.72) 100%);
+          background:
+            radial-gradient(120% 70% at 0% 100%, rgba(20,12,9,.72) 0%, rgba(20,12,9,0) 70%),
+            linear-gradient(180deg, rgba(20,12,9,0) 30%, rgba(20,12,9,.55) 58%, rgba(20,12,9,.9) 100%);
         }
         .sale-feature-image > img {
           position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -1668,7 +1689,8 @@ export default function ProductSection({
         .sale-feature-image:hover > img { transform: scale(1.035); }
         .sale-feature-overlay {
           position: absolute; z-index: 2; left: clamp(22px, 3vw, 42px); right: 22px; bottom: clamp(26px, 3vw, 42px);
-          max-width: 420px; color: #fffaf3;
+          max-width: 380px; color: #fffaf3;
+          text-shadow: 0 2px 18px rgba(0,0,0,.45);
         }
         .sale-feature-kicker {
           display: block; margin-bottom: 15px; color: #e4c9ad; font-size: 11px; font-weight: 700;
@@ -1722,9 +1744,14 @@ export default function ProductSection({
           display: flex; justify-content: space-between; gap: 12px; padding: 4px 0 16px;
           border-bottom: 1px solid #cfc1b3; color: #8a6557; font-size: 11px; font-weight: 700; letter-spacing: .2em;
         }
-        .sale-marquee-viewport { flex: 0 0 auto; width: 100%; overflow: hidden; min-width: 0; padding: 18px 0 12px; box-sizing: border-box; }
+        .sale-marquee-viewport {
+          flex: 0 0 auto; width: 100%; overflow: hidden; min-width: 0; padding: 18px 0 12px 16px; box-sizing: border-box;
+          -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+        }
         .sale-marquee-track {
-          display: flex; align-items: stretch; gap: 18px; width: max-content;
+          --sale-gap: 18px;
+          display: flex; align-items: stretch; gap: var(--sale-gap); width: max-content;
           animation: sale-marquee-left 34s linear infinite;
           will-change: transform;
         }
@@ -1732,22 +1759,28 @@ export default function ProductSection({
         .sale-feature-products:focus-within .sale-marquee-track { animation-play-state: paused; }
         .sale-marquee-card {
           flex: 0 0 clamp(155px, 17vw, 220px); width: clamp(155px, 17vw, 220px);
+          position: relative;
           min-width: 0; background: rgba(255,255,255,.38); border: 1px solid rgba(120,82,61,.14);
         }
-        .sale-marquee-image { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #dfd3c5; }
-        .sale-marquee-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
-        .sale-marquee-card:hover .sale-marquee-image img { transform: scale(1.045); }
+        /* Equal image heights. The image wrapper is a <Link>, so target it with :global(). */
+        .sale-marquee-card :global(.sale-marquee-image) { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #dfd3c5; }
+        .sale-marquee-card :global(.sale-marquee-image img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+        .sale-marquee-card:hover :global(.sale-marquee-image img) { transform: scale(1.045); }
         .sale-marquee-info { display: flex; justify-content: space-between; gap: 8px; padding: 12px 11px 14px; }
         .sale-marquee-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
-        .sale-mini-name { color: #38251f; text-decoration: none; font-family: var(--font-display); font-size: 17px; font-weight: 500; line-height: 1.25; }
-        .sale-mini-name:hover { color: #873f35; }
+        /* Name link: 44px minimum hit area. */
+        .sale-marquee-copy :global(.sale-mini-name) {
+          display: flex; align-items: center; min-height: 44px; margin: -6px 0 -4px;
+          color: #38251f; text-decoration: none; font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2;
+        }
+        .sale-marquee-copy :global(.sale-mini-name:hover) { color: #873f35; }
         .sale-mini-brand { color: #927b68; font-size: 11px; font-weight: 600; letter-spacing: .15em; }
         .sale-mini-prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 2px; color: #3c2520; font-size: 11px; }
         .sale-mini-prices strong { font-weight: 700; }
         .sale-mini-prices del { color: #9b8b7c; font-size: 11px; }
         .sale-mini-prices span { color: #873f35; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
-        .sale-mini-wishlist { align-self: flex-start; flex: 0 0 auto; }
-        .sale-mini-wishlist :global(button) { transform: scale(.7); transform-origin: top right; }
+        /* Heart sits on the card image corner (card is position: relative). */
+        .sale-mini-wishlist { flex: 0 0 auto; }
         .sale-view-all {
           display: flex; align-items: center; justify-content: space-between; gap: 12px;
           margin-top: 22px; padding: 16px 0 3px; border-top: 1px solid #cfc1b3; color: #783b35; text-decoration: none;
@@ -1756,7 +1789,7 @@ export default function ProductSection({
         .sale-view-all:hover { color: #38251f; }
         @keyframes sale-marquee-left {
           from { transform: translateX(0); }
-          to { transform: translateX(calc(-50% - 9px)); }
+          to { transform: translateX(calc(-50% - var(--sale-gap) / 2)); }
         }
         @media (prefers-reduced-motion: reduce) {
           .sale-marquee-track { animation: none; }
@@ -1767,9 +1800,9 @@ export default function ProductSection({
           .sale-feature-image { height: 500px; min-height: 500px; }
           .sale-feature-products { height: 500px; min-height: 0; overflow: visible; padding: 0; }
           .sale-marquee-card { flex-basis: 160px; width: 160px; }
-          .sale-marquee-track { gap: 13px; }
+          .sale-marquee-track { --sale-gap: 13px; }
+          .sale-marquee-viewport { margin: 0 -28px 0 0; padding-right: 28px; }
           .sale-marquee-info { padding: 10px 8px 12px; }
-          .sale-mini-wishlist { display: none; }
         }
         @media (max-width: 650px) {
           .product-section.is-sale-edit { padding: 18px 16px 24px; }
@@ -1781,7 +1814,10 @@ export default function ProductSection({
           .sale-feature-overlay { left: 20px; bottom: 24px; }
           .sale-feature-overlay h3 { font-size: 44px; }
           .sale-marquee-card { flex-basis: 155px; width: 155px; }
-          .sale-marquee-track { gap: 12px; }
+          .sale-marquee-track { --sale-gap: 12px; }
+          .sale-marquee-viewport { width: auto; margin: 0 -16px; padding: 14px 16px 12px; }
+          .sale-feature-overlay { right: 20px; }
+          .sale-feature-overlay p { font-size: 16px; margin: 14px 0 0; }
         }
 
         /* =====================================================
@@ -1991,7 +2027,7 @@ export default function ProductSection({
           }
         }
 
-        .sale-shop-now-centered {
+        .sale-feature-products :global(.sale-shop-now-centered) {
           display: flex;
           align-items: center;
           justify-content: center;
@@ -2017,27 +2053,40 @@ export default function ProductSection({
           cursor: pointer;
         }
 
-        .sale-shop-now-centered span {
+        .sale-feature-products :global(.sale-shop-now-centered span) {
           white-space: nowrap;
         }
 
-        .sale-shop-now-centered :global(svg) {
+        .sale-feature-products :global(.sale-shop-now-centered svg) {
           display: block;
           flex: 0 0 auto;
         }
 
-        .sale-shop-now-centered:hover {
+        .sale-feature-products :global(.sale-shop-now-centered:hover) {
           background: #68483d;
           color: #fffaf4;
         }
 
         @media (max-width: 700px) {
-          .sale-shop-now-centered {
+          .sale-feature-products :global(.sale-shop-now-centered) {
             width: 200px;
             height: 50px;
             min-height: 50px;
             margin-top: 24px;
             gap: 20px;
+          }
+        }
+
+
+        /* BEST SELLERS: centre the row when there are fewer products than columns. */
+        .product-section.is-featured.is-sparse .product-grid {
+          grid-template-columns: repeat(var(--product-count), minmax(0, 380px));
+          justify-content: center;
+        }
+
+        @media (max-width: 700px) {
+          .product-section.is-featured.is-sparse .product-grid {
+            grid-template-columns: repeat(var(--product-count), minmax(0, 240px));
           }
         }
 
