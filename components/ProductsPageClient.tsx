@@ -140,6 +140,40 @@ function ProductsPageContent({
 
   const productAreaRef = useRef<HTMLDivElement | null>(null);
 
+  const filterCloseRef = useRef<HTMLButtonElement | null>(null);
+
+  /*
+   * Filter drawer (below 1024px): Escape closes it, the page behind
+   * does not scroll, focus moves into the drawer, and it closes
+   * automatically if the viewport grows to desktop width.
+   */
+
+  useEffect(() => {
+    if (!mobileFiltersOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    filterCloseRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileFiltersOpen(false);
+    };
+
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const handleDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileFiltersOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    desktopQuery.addEventListener("change", handleDesktop);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      desktopQuery.removeEventListener("change", handleDesktop);
+    };
+  }, [mobileFiltersOpen]);
+
   /*
    * =====================================================
    * SYNC URL SEARCH
@@ -602,21 +636,13 @@ function ProductsPageContent({
                 EXPLORE
               </span>
 
-              <h2>
-                All Pieces
-              </h2>
-            </div>
-
-            <div className="heading-count">
-              <strong>
-                {String(
-                  filteredProducts.length
-                ).padStart(2, "0")}
-              </strong>
-
-              <span>
-                PIECES
-              </span>
+              <h1>
+                {productFilter === "new-arrivals"
+                  ? "New Arrivals"
+                  : productFilter === "best-sellers"
+                  ? "Best Sellers"
+                  : "All Pieces"}
+              </h1>
             </div>
 
           </div>
@@ -655,11 +681,9 @@ function ProductsPageContent({
           <button
             type="button"
             className="mobile-filter-button"
-            onClick={() =>
-              setMobileFiltersOpen(
-                !mobileFiltersOpen
-              )
-            }
+            aria-expanded={mobileFiltersOpen}
+            aria-controls="product-filters"
+            onClick={() => setMobileFiltersOpen(true)}
           >
             <Icon
               icon="solar:filter-linear"
@@ -667,7 +691,7 @@ function ProductsPageContent({
               height={17}
             />
 
-            Filters
+            Filter
 
             <span>
               {selectedCategory ||
@@ -689,7 +713,25 @@ function ProductsPageContent({
                 FILTER SIDEBAR
             ================================================= */}
 
-            <aside className="filters">
+            {mobileFiltersOpen && (
+              <div
+                className="filters-backdrop"
+                aria-hidden="true"
+                onClick={() => setMobileFiltersOpen(false)}
+              />
+            )}
+
+            <aside
+              id="product-filters"
+              className="filters"
+              {...(mobileFiltersOpen
+                ? {
+                    role: "dialog",
+                    "aria-modal": true,
+                    "aria-label": "Filter products",
+                  }
+                : {})}
+            >
 
               <div className="filter-header">
 
@@ -704,6 +746,16 @@ function ProductsPageContent({
                   }
                 >
                   Clear
+                </button>
+
+                <button
+                  type="button"
+                  ref={filterCloseRef}
+                  className="filter-close"
+                  aria-label="Close filters"
+                  onClick={() => setMobileFiltersOpen(false)}
+                >
+                  <Icon icon="solar:close-circle-linear" width={22} height={22} />
                 </button>
 
               </div>
@@ -862,6 +914,16 @@ function ProductsPageContent({
 
               </div>
 
+              <div className="filters-drawer-footer">
+                <button
+                  type="button"
+                  onClick={() => setMobileFiltersOpen(false)}
+                >
+                  Show {filteredProducts.length}{" "}
+                  {filteredProducts.length === 1 ? "piece" : "pieces"}
+                </button>
+              </div>
+
             </aside>
 
             {/* =================================================
@@ -869,25 +931,9 @@ function ProductsPageContent({
             ================================================= */}
 
             <div className="product-area" ref={productAreaRef}>
-              <div className="active-filter-heading" aria-live="polite">
-                <div>
-                  <span>NOW VIEWING</span>
-                  <h3>
-                    {productFilter === "new-arrivals"
-                      ? "New Arrivals"
-                      : productFilter === "best-sellers"
-                      ? "Best Sellers"
-                      : "All Products"}
-                  </h3>
-                </div>
-                <span className="active-filter-count">
-                  {filteredProducts.length} {filteredProducts.length === 1 ? "PIECE" : "PIECES"}
-                </span>
-              </div>
-
               <div className="product-toolbar">
 
-                <span>
+                <span aria-live="polite">
                   {filteredProducts.length}{" "}
                   {filteredProducts.length ===
                   1
@@ -965,6 +1011,7 @@ function ProductsPageContent({
                               productId={
                                 product._id
                               }
+                              placement="right"
                             />
 
                             {/* BADGES */}
@@ -1276,7 +1323,7 @@ const productsStyles = `
     letter-spacing: .2em;
   }
 
-  .products-heading h2 {
+  .products-heading h1 {
     margin: 12px 0 0;
     font-family: var(--font-bodoni);
     font-size: 55px;
@@ -1507,7 +1554,10 @@ const productsStyles = `
      MOBILE FILTER BUTTON
   ===================================================== */
 
-  .mobile-filter-button {
+  .mobile-filter-button,
+  .filter-close,
+  .filters-drawer-footer,
+  .filters-backdrop {
     display: none;
   }
 
@@ -2019,6 +2069,120 @@ const productsStyles = `
     }
   }
 
+
+  /* =====================================================
+     FILTER DRAWER (below 1024px)
+  ===================================================== */
+
+  @media (max-width: 1023px) {
+
+    .products-layout {
+      display: block;
+    }
+
+    .mobile-filter-button {
+      width: 100%;
+      min-height: 48px;
+      margin-bottom: 18px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #dededb;
+      background: #FAF8F5;
+      color: #111111;
+      font-family: var(--font-dm-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .mobile-filter-button span {
+      margin-left: auto;
+      color: #888888;
+      font-size: 11px;
+    }
+
+    .filters-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(17, 17, 17, .45);
+    }
+
+    .filters {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1101;
+      width: min(88vw, 380px);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: #FAF8F5;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, .18);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform .3s ease, visibility 0s linear .3s;
+    }
+
+    .products-layout.mobile-open .filters {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform .3s ease, visibility 0s;
+    }
+
+    .filter-header {
+      gap: 8px;
+    }
+
+    .filter-header > span {
+      margin-right: auto;
+    }
+
+    .filter-header button {
+      min-height: 44px;
+      padding: 0 8px;
+    }
+
+    .filter-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      color: #111111 !important;
+    }
+
+    .filters-drawer-footer {
+      display: block;
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      padding: 16px 0 20px;
+      background: #FAF8F5;
+    }
+
+    .filters-drawer-footer button {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      background: #111111;
+      color: #ffffff;
+      font-family: var(--font-dm-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  }
+
   @media (max-width: 700px) {
 
     .products-hero {
@@ -2074,55 +2238,8 @@ const productsStyles = `
       margin-bottom: 28px;
     }
 
-    .products-heading h2 {
+    .products-heading h1 {
       font-size: 43px;
-    }
-
-    .heading-count {
-      display: none;
-    }
-
-    .mobile-filter-button {
-      width: 100%;
-      min-height: 43px;
-      margin-bottom: 16px;
-      padding: 0 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid #dededb;
-      background: #FAF8F5;
-      color: #111111;
-      font-family: var(--font-dm-sans);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .mobile-filter-button span {
-      margin-left: auto;
-      margin-right: 10px;
-      color: #888888;
-      font-size: 11px;
-    }
-
-    .products-layout {
-      display: block;
-    }
-
-    .filters {
-      display: none;
-      position: static;
-      margin-bottom: 30px;
-      padding: 18px;
-      border: 1px solid #e3e3e0;
-      background: #fafaf8;
-    }
-
-    .products-layout.mobile-open .filters {
-      display: block;
     }
 
     .product-toolbar {
@@ -2207,7 +2324,7 @@ const productsStyles = `
       font-size: 65px;
     }
 
-    .products-heading h2 {
+    .products-heading h1 {
       font-size: 39px;
     }
 
