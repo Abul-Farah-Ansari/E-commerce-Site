@@ -18,13 +18,8 @@ export default function Footer() {
                 src={footerLogo}
                 alt="House of Orive"
                 className="footer-logo"
-                priority
                 sizes="180px"
               />
-            </Link>
-
-            <Link href="/" className="footer-brand-name">
-              HOUSE OF ORIVE
             </Link>
 
             <p className="footer-description">
@@ -94,7 +89,7 @@ export default function Footer() {
 
                 <span className="contact-text">
                   <small>Call Us</small>
-                  <strong>8448658341</strong>
+                  <strong>+91 84486 58341</strong>
                 </span>
               </a>
 
@@ -220,7 +215,7 @@ export default function Footer() {
           min-width: 0;
         }
 
-        .footer-logo-space {
+        .footer-brand :global(.footer-logo-space) {
           display: flex;
           align-items: center;
           justify-content: flex-start;
@@ -230,7 +225,7 @@ export default function Footer() {
           text-decoration: none;
         }
 
-        .footer-logo {
+        .footer-brand :global(.footer-logo) {
           display: block;
           width: auto;
           height: auto;
@@ -315,7 +310,7 @@ export default function Footer() {
           gap: 14px;
         }
 
-        .footer-links a {
+        .footer-links :global(a) {
           position: relative;
           width: fit-content;
           color: #999999;
@@ -325,7 +320,7 @@ export default function Footer() {
           transition: color .22s ease, transform .22s ease;
         }
 
-        .footer-links a:hover {
+        .footer-links :global(a:hover) {
           color: #ffffff;
           transform: translateX(4px);
         }
@@ -419,7 +414,7 @@ export default function Footer() {
           min-width: 0;
         }
 
-        .footer-bottom-links a {
+        .footer-bottom-links :global(a) {
           color: #999999;
           font-size: 11px;
           line-height: 1.7;
@@ -427,7 +422,7 @@ export default function Footer() {
           transition: color .2s ease;
         }
 
-        .footer-bottom-links a:hover {
+        .footer-bottom-links :global(a:hover) {
           color: #ffffff;
           text-decoration: underline;
           text-underline-offset: 4px;
@@ -484,12 +479,12 @@ export default function Footer() {
             gap: 38px 25px;
           }
           .footer-brand { grid-column: span 2; }
-          .footer-logo-space {
+          .footer-brand :global(.footer-logo-space) {
             width: 175px;
             height: 68px;
             margin-bottom: 14px;
           }
-          .footer-logo { max-width: 165px; max-height: 62px; }
+          .footer-brand :global(.footer-logo) { max-width: 165px; max-height: 62px; }
           .footer-description {
             max-width: 440px;
             margin-top: 13px;
@@ -501,7 +496,7 @@ export default function Footer() {
             font-size: 11px;
           }
           .footer-links { gap: 12px; }
-          .footer-links a { font-size: 12px; }
+          .footer-links :global(a) { font-size: 12px; }
           .contact-list { gap: 14px; }
           .contact-icon {
             flex-basis: 36px;
@@ -519,7 +514,7 @@ export default function Footer() {
             justify-content: flex-start;
             gap: 6px;
           }
-          .footer-bottom-links a,
+          .footer-bottom-links :global(a),
           .footer-bottom-separator { font-size: 11px; }
         }
 
@@ -530,7 +525,7 @@ export default function Footer() {
           .footer-description { font-size: 12px; line-height: 1.8; }
           .footer-heading { font-size: 11px; letter-spacing: .16em; }
           .footer-links { gap: 10px; }
-          .footer-links a { font-size: 11px; }
+          .footer-links :global(a) { font-size: 11px; }
           .contact-list { gap: 12px; }
           .contact-icon {
             flex-basis: 32px;
@@ -544,7 +539,7 @@ export default function Footer() {
           .footer-divider { margin: 35px 0 17px; }
           .copyright { font-size: 12px; }
           .footer-bottom-links { gap: 4px; }
-          .footer-bottom-links a,
+          .footer-bottom-links :global(a),
           .footer-bottom-separator { font-size: 11px; }
           .footer-credit { font-size: 11px; }
         }
@@ -560,12 +555,12 @@ export default function Footer() {
 
         @media (prefers-reduced-motion: reduce) {
           .footer-social a,
-          .footer-links a,
+          .footer-links :global(a),
           .contact-icon,
           .footer-credit-brand,
-          .footer-bottom-links a { transition: none; }
+          .footer-bottom-links :global(a) { transition: none; }
           .footer-social a:hover,
-          .footer-links a:hover { transform: none; }
+          .footer-links :global(a:hover) { transform: none; }
         }
       `}</style>
     </footer>
