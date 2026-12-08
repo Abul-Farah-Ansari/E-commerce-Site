@@ -658,7 +658,6 @@ export default function ProductDetailsClient({
                     aspectRatio: "4 / 5",
                     overflow: "hidden",
                     background: "#FAF8F5",
-                    border: "1px solid #eee9e1",
                     cursor: mainImage ? "crosshair" : "default",
                   }}
                 >
@@ -680,6 +679,7 @@ export default function ProductDetailsClient({
                       style={{
                         width: "100%",
                         height: "100%",
+                        minHeight: "320px",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -2412,22 +2412,44 @@ export default function ProductDetailsClient({
             gap: 10px !important;
           }
 
+          /* Thumbnails: clean horizontal strip, about 4.5 visible, snap. */
           .product-gallery-thumbnails {
             width: 100%;
             max-height: none;
             flex-direction: row;
+            gap: 8px;
             overflow-x: auto;
             overflow-y: hidden;
-            padding-bottom: 4px;
+            padding-bottom: 2px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          .product-gallery-thumbnails::-webkit-scrollbar {
+            display: none;
           }
 
           .product-gallery-thumbnails button {
-            width: 68px !important;
-            min-width: 68px;
+            flex: 0 0 calc((100% - 32px) / 4.5) !important;
+            width: auto !important;
+            min-width: 0;
+            padding: 0 !important;
+            scroll-snap-align: start;
           }
 
+          .product-gallery-thumbnails button img {
+            object-fit: cover !important;
+          }
+
+          /* Main image fills the width at its own aspect ratio (no bars). */
           .product-main-image {
-            aspect-ratio: 4 / 5 !important;
+            aspect-ratio: auto !important;
+            background: transparent !important;
+          }
+
+          .product-main-image img {
+            height: auto !important;
           }
 
           .product-details-grid {
