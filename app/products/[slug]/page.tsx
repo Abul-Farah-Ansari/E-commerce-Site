@@ -6,7 +6,9 @@ import Product from "@/models/Product";
 import ProductDetailsClient from "@/components/ProductDetailsClient";
 
 type Props = {
-  params: { slug: string } | Promise<{ slug: string }>;
+  params: Promise<{
+    slug: string;
+  }>;
 };
 
 type ProductDetailsData = {
