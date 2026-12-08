@@ -128,10 +128,29 @@ export default function Hero({
   =========================================================
   */
 
+  /*
+  Mobile sizing:
+  - Every slide has a dedicated mobile image: tall, cropped (cover) layout.
+  - Otherwise the desktop banner (1920x900, text baked in) is shown whole
+    at its own 32:15 ratio so no lettering gets cropped on phones.
+  */
+
+  const allSlidesHaveMobile =
+    slides.length > 0 &&
+    slides.every((slide) => Boolean(slide.mobileImageUrl));
+
+  const mobileSectionClass = allSlidesHaveMobile
+    ? "h-[60svh] min-h-[300px] max-h-[480px] bg-black"
+    : "aspect-[32/15] bg-[#FAF8F5]";
+
+  const mobileImageFitClass = allSlidesHaveMobile
+    ? "object-cover"
+    : "object-contain";
+
   return (
     <section
       aria-label="Featured fashion collection"
-      className="relative m-0 h-[60svh] min-h-[300px] max-h-[480px] w-full overflow-hidden bg-black p-0 md:h-[calc(100svh-76px)] md:min-h-[320px] md:max-h-none"
+      className={`relative m-0 w-full overflow-hidden p-0 ${mobileSectionClass} md:aspect-auto md:h-[calc(100svh-82px)] md:min-h-[320px] md:max-h-none md:bg-black`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -167,7 +186,7 @@ export default function Hero({
               index === 0 ? "eager" : "lazy"
             }
             draggable={false}
-            className="absolute inset-0 m-0 block h-full w-full object-cover object-center p-0"
+            className={`absolute inset-0 m-0 block h-full w-full ${mobileImageFitClass} object-center p-0 md:object-cover`}
             aria-hidden={index !== activeIndex}
           />
         </picture>
@@ -181,7 +200,7 @@ export default function Hero({
             type="button"
             onClick={goToPrevious}
             aria-label="Previous hero image"
-            className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:left-6 sm:h-12 sm:w-12"
+            className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 md:flex -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:left-6 sm:h-12 sm:w-12"
           >
             <span aria-hidden="true">‹</span>
           </button>
@@ -190,12 +209,12 @@ export default function Hero({
             type="button"
             onClick={goToNext}
             aria-label="Next hero image"
-            className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:right-6 sm:h-12 sm:w-12"
+            className="absolute right-3 top-1/2 z-20 hidden h-10 w-10 md:flex -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:right-6 sm:h-12 sm:w-12"
           >
             <span aria-hidden="true">›</span>
           </button>
 
-          <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+          <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 md:bottom-5 items-center gap-2">
             {slides.map((_, index) => (
               <button
                 key={index}
