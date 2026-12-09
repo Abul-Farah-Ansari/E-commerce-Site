@@ -101,7 +101,7 @@ export default function ProductDetailsClient({
 
   const [quantity, setQuantity] = useState(1);
 
-  const [selectedSize, setSelectedSize] = useState(initialProduct.sizes?.[0] || "");
+  const [selectedSize, setSelectedSize] = useState("");
   const [selectedColor, setSelectedColor] = useState(initialProduct.colors?.[0] || "");
 
 
@@ -207,8 +207,11 @@ export default function ProductDetailsClient({
     };
   }, []);
 
+  /* No size is preselected: an unchosen size must block the order. */
+  const sizeMissing = (initialProduct.sizes?.length ?? 0) > 0 && !selectedSize;
+
   const handleAddToCart = () => {
-    if (!cartProduct || isOutOfStock) {
+    if (!cartProduct || isOutOfStock || sizeMissing) {
       return;
     }
 
@@ -237,7 +240,7 @@ export default function ProductDetailsClient({
   */
 
   const handleBuyNow = () => {
-    if (!cartProduct || isOutOfStock) {
+    if (!cartProduct || isOutOfStock || sizeMissing) {
       return;
     }
 
@@ -769,18 +772,24 @@ export default function ProductDetailsClient({
                   type="button"
                   className="pdp-add"
                   onClick={handleAddToCart}
-                  disabled={isOutOfStock}
+                  disabled={isOutOfStock || sizeMissing}
                 >
-                  {isOutOfStock ? "Out of stock" : added ? "Added to cart" : "Add to cart"}
+                  {isOutOfStock
+                    ? "Out of stock"
+                    : sizeMissing
+                      ? "Select a size"
+                      : added
+                        ? "Added to cart"
+                        : "Add to cart"}
                 </button>
 
                 <button
                   type="button"
                   className="pdp-buy-now"
                   onClick={handleBuyNow}
-                  disabled={isOutOfStock}
+                  disabled={isOutOfStock || sizeMissing}
                 >
-                  Buy now
+                  {sizeMissing && !isOutOfStock ? "Select a size" : "Buy now"}
                 </button>
               </div>
 
@@ -831,7 +840,8 @@ export default function ProductDetailsClient({
         <StickyBar
           price={discountedPrice}
           sizeLabel={product.sizes?.length > 0 ? sizeLabel : ""}
-          disabled={isOutOfStock}
+          disabled={isOutOfStock || sizeMissing}
+          sizeMissing={sizeMissing}
           added={added}
           outOfStock={isOutOfStock}
           onAdd={handleAddToCart}
