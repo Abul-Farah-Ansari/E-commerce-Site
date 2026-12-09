@@ -646,8 +646,8 @@ export default function ProductSection({
                           </button>
                         </div>
                         <Link href={`/products/${product.slug}`} className="instagram-post-caption">
-                          <strong>{product.name}</strong>{" "}
-                          <span>Discover this look at House of Orive.</span>
+                          <strong>{product.name}</strong>
+                          
                         </Link>
                         <div className="instagram-post-price">
                           <strong>₹{Number(product.price).toLocaleString("en-IN")}</strong>
@@ -1245,24 +1245,66 @@ export default function ProductSection({
             padding-top: 25px;
           }
 
+          /* Keep TWO Instagram-style cards side by side on mobile. */
           .product-section.is-trending-products .product-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            gap: 10px;
+            align-items: start;
           }
-          .instagram-post-header { min-height: 49px; gap: 7px; padding: 7px 8px; }
-          .instagram-brand-avatar { flex-basis: 30px; width: 30px; height: 30px; font-size: 20px; }
-          .instagram-brand-details strong { font-size: 11px; }
-          .instagram-brand-details span { font-size: 11px; }
-          .instagram-post-footer { padding: 8px 9px 10px; }
-          .instagram-post-actions { gap: 0; margin-bottom: 2px; }
-          .instagram-post-footer :global(.instagram-post-caption) { font-size: 12px; }
+
+          .product-section.is-trending-products .instagram-product-card {
+            width: 100%;
+            min-width: 0;
+            border-radius: 11px;
+          }
+
+          /* Portrait Instagram feed image ratio, without making cards too tall. */
+          .product-section.is-trending-products .product-image-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+          }
+
+          .instagram-post-header {
+            min-height: 43px;
+            gap: 6px;
+            padding: 6px 7px;
+          }
+          .instagram-brand-avatar {
+            flex: 0 0 26px;
+            width: 26px;
+            height: 26px;
+          }
+          .instagram-brand-details { gap: 1px; }
+          .instagram-brand-details strong { font-size: 9px; line-height: 1.2; }
+          .instagram-brand-details span { font-size: 9px; line-height: 1.2; }
+          .instagram-post-header :global(svg) { width: 16px; height: 16px; flex: 0 0 auto; }
+
+          .instagram-post-footer { padding: 6px 8px 9px; }
+          .instagram-post-actions {
+            min-height: 34px;
+            gap: 0;
+            margin: -3px 0 3px -7px;
+          }
+          .instagram-post-actions :global(button) {
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+          }
+          .instagram-post-actions :global(svg) { width: 19px; height: 19px; }
+          .instagram-post-footer :global(.instagram-post-caption) {
+            font-size: 11px;
+            line-height: 1.3;
+          }
           .instagram-post-footer :global(.instagram-post-caption span) {
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
           }
-          .instagram-post-price { font-size: 11px; gap: 5px; }
+          .instagram-post-price { font-size: 10px; gap: 4px; margin-top: 6px; line-height: 1.35; }
+          .instagram-post-price strong,
+          .instagram-post-price del,
+          .instagram-post-price span { font-size: 10px; }
 
           .product-info {
             display: block;
