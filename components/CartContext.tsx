@@ -116,6 +116,9 @@ export interface CartItem {
 interface CartContextType {
   cartItems: CartItem[];
 
+  /* True once the session check has finished and no user is signed in. */
+  isLoggedOut: boolean;
+
   addToCart: (
     product: Product,
     quantity?: number,
@@ -1313,6 +1316,9 @@ export function CartProvider({
       () => ({
         cartItems,
 
+        isLoggedOut:
+          authResolved && !userId,
+
         addToCart,
 
         removeFromCart,
@@ -1329,6 +1335,8 @@ export function CartProvider({
         cartItems,
         cartCount,
         cartTotal,
+        authResolved,
+        userId,
       ]
     );
 
