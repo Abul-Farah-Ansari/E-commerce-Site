@@ -33,3 +33,8 @@ export function productImage(product: HomeProduct | undefined, index = 0): strin
   if (!product || product.images.length === 0) return "";
   return product.images[index] || product.images[0];
 }
+
+/** "Chandrika - Ivory with Indigo Print" becomes "Chandrika". */
+export function shortProductName(name: string): string {
+  return name.split(/\s+[-–|:]\s+|,\s+|\s+\(/)[0].trim() || name;
+}

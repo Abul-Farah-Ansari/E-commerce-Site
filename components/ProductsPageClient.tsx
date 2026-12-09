@@ -114,7 +114,33 @@ function ProductsPageContent({
   const filterFromUrl =
     searchParams.get("filter") || "all";
 
+  /* Colour stories link here with ?slugs=a,b&collection=Name */
+  const slugsFromUrl =
+    searchParams.get("slugs") || "";
+
+  const collectionFromUrl =
+    searchParams.get("collection") || "";
+
   const [products] = useState<Product[]>(initialProducts);
+
+  /* The URL query that the shopper dismissed with the chip, if any. */
+  const [dismissedCollection, setDismissedCollection] =
+    useState("");
+
+  const collection = useMemo(() => {
+    if (!slugsFromUrl || dismissedCollection === slugsFromUrl) {
+      return null;
+    }
+
+    const slugs = slugsFromUrl
+      .split(",")
+      .map((slug) => slug.trim().toLowerCase())
+      .filter(Boolean);
+
+    return slugs.length > 0
+      ? { name: collectionFromUrl || "Selected pieces", slugs }
+      : null;
+  }, [slugsFromUrl, collectionFromUrl, dismissedCollection]);
 
   const [categories] = useState<Category[]>(initialCategories);
 
@@ -183,6 +209,7 @@ function ProductsPageContent({
   useEffect(() => {
     setSearch(searchFromUrl);
   }, [searchFromUrl]);
+
 
   useEffect(() => {
     setSelectedCategory(categoryFromUrl);
@@ -344,6 +371,14 @@ function ProductsPageContent({
       });
     }
 
+    if (collection) {
+      result = result.filter((product) =>
+        collection.slugs.includes(
+          String(product.slug || "").toLowerCase()
+        )
+      );
+    }
+
     // Dedicated navbar filters. These are independent of sorting.
     if (productFilter === "new-arrivals") {
       result = result.filter((product) => Boolean(product.newArrival));
@@ -433,6 +468,7 @@ function ProductsPageContent({
     selectedCategory,
     sort,
     productFilter,
+    collection,
   ]);
 
   /*
@@ -441,7 +477,23 @@ function ProductsPageContent({
    * =====================================================
    */
 
+  const clearCollection = () => {
+    setDismissedCollection(slugsFromUrl);
+
+    const params = new URLSearchParams(window.location.search);
+    params.delete("slugs");
+    params.delete("collection");
+    const query = params.toString();
+
+    window.history.replaceState(
+      null,
+      "",
+      query ? `/products?${query}` : "/products"
+    );
+  };
+
   const clearFilters = () => {
+    setDismissedCollection(slugsFromUrl);
     setSearch("");
     setSelectedCategory("");
     setSort("featured");
@@ -637,12 +689,26 @@ function ProductsPageContent({
               </span>
 
               <h1>
-                {productFilter === "new-arrivals"
+                {collection
+                  ? collection.name
+                  : productFilter === "new-arrivals"
                   ? "New Arrivals"
                   : productFilter === "best-sellers"
                   ? "Best Sellers"
                   : "All Pieces"}
               </h1>
+
+              {collection ? (
+                <button
+                  type="button"
+                  className="products-collection-chip"
+                  onClick={clearCollection}
+                  aria-label={`Clear ${collection.name} and show all pieces`}
+                >
+                  {collection.name}
+                  <Icon icon="solar:close-circle-linear" width={16} height={16} aria-hidden="true" />
+                </button>
+              ) : null}
             </div>
 
           </div>
@@ -1305,6 +1371,25 @@ const productsStyles = `
     max-width: 1440px;
     margin: auto;
     padding: 100px 42px 120px;
+  }
+
+  .products-collection-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 16px;
+    border: 1px solid #d8cfc4;
+    border-radius: 999px;
+    background: #fff;
+    color: #1d1814;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .products-collection-chip:hover {
+    border-color: #1d1814;
   }
 
   .products-heading {

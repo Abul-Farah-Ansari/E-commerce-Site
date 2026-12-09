@@ -14,6 +14,7 @@ import BrandStory from "@/components/BrandStory";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import ShopByCategory from "@/components/home/ShopByCategory";
+import ShopByColour from "@/components/home/ShopByColour";
 import { getHomeSectionsData } from "@/lib/homeData";
 
 export const dynamic = "force-dynamic";
@@ -138,6 +139,8 @@ export default async function Home() {
 />
         <Benefits />
         <BrandStory />
+
+        <ShopByColour data={sectionsData} />
         <Testimonials />
         <ContactSection />
       </main>
