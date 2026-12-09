@@ -17,6 +17,11 @@ import Link from "next/link";
 
 import { useRouter } from "next/navigation";
 
+import ProductPageContentFields, {
+  contentFormToPayload,
+  emptyContentForm,
+} from "@/components/admin/ProductPageContentFields";
+
 type Category = {
 
   _id: string;
@@ -116,6 +121,8 @@ export default function NewProductPage() {
     sale: false,
 
   });
+
+  const [content, setContent] = useState(emptyContentForm);
 
   const [imageInput, setImageInput] = useState("");
 
@@ -840,6 +847,9 @@ const handleLocalImageUpload = async (
         trending: form.trending,
 
         sale: form.sale,
+
+        // Optional product page content
+        ...contentFormToPayload(content),
 
       };
 
@@ -2268,6 +2278,12 @@ https://images.unsplash.com/photo-3`}
             </div>
 
           </section>
+
+          <ProductPageContentFields
+            value={content}
+            onChange={setContent}
+            images={imageUrls}
+          />
 
         </div>
 

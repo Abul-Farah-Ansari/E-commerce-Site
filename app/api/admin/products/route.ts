@@ -5,6 +5,7 @@ import { connectDB } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/adminAuth";
 
 import Product from "@/models/Product";
+import { sanitizeProductContent } from "@/lib/productContent";
 import Category from "@/models/Category";
 
 /* =========================================
@@ -651,6 +652,12 @@ export async function POST(
 
         sale:
           Boolean(sale),
+
+        // Optional product page content
+        ...sanitizeProductContent(
+          body,
+          cleanImages.length
+        ).set,
       });
 
     /* =======================================
