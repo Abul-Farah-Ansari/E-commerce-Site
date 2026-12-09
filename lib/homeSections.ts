@@ -24,12 +24,15 @@ export const SHOP_BY_CATEGORY = {
       title: "Women",
       line: "Every piece in the collection",
       href: "/categories/women",
-      productSlug: "gulnaar",
+      productSlug: "ivory-mosaic",
+      imageIndex: 0,
     },
     {
       title: "New Arrivals",
       line: "Fresh from the studio",
       href: "/products?sort=newest&filter=new-arrivals",
+      productSlug: "surkh-rich-crimson-red-hue",
+      imageIndex: 0,
       fallbackFlag: "newArrival",
     },
     {
@@ -37,13 +40,15 @@ export const SHOP_BY_CATEGORY = {
       line: "The pieces customers love most",
       href: "/products?sort=featured&filter=best-sellers",
       productSlug: "sukoon",
+      imageIndex: 1,
       fallbackFlag: "featured",
     },
     {
       title: "Sale",
       line: "Considered styles at special prices",
       href: "/sale",
-      productSlug: "ivory-mosaic",
+      productSlug: "gulnaar",
+      imageIndex: 0,
       fallbackFlag: "sale",
     },
   ] satisfies CategoryCard[],
@@ -68,14 +73,14 @@ export const LOOK_CLOSER = {
       title: "Indigo placement print",
       caption:
         "A dense indigo yoke flows into printed sleeve panels, with scattered motifs across an ivory base.",
-      imageIndex: 1,
+      imageIndex: 2,
     },
     {
       slug: "sukoon",
       title: "Pearl-like line work",
       caption:
         "Delicate pearl-like lines trace soft loops across a forest-green kurta and its cuffs.",
-      imageIndex: 2,
+      imageIndex: 4,
     },
     {
       slug: "neelam",
@@ -89,7 +94,7 @@ export const LOOK_CLOSER = {
       title: "Ivory lace cuffs",
       caption:
         "Soft ivory lace finishes the sleeves of an olive kurta, worn with botanical-print bottoms.",
-      imageIndex: 1,
+      imageIndex: 0,
     },
   ] satisfies CloserDetail[],
 };
