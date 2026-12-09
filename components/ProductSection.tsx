@@ -1672,12 +1672,14 @@ export default function ProductSection({
           background: #c9b8a6;
           isolation: isolate;
         }
-        .sale-feature-image::after {
-          content: ""; position: absolute; inset: 0; z-index: 1;
-          background:
-            radial-gradient(120% 70% at 0% 100%, rgba(20,12,9,.72) 0%, rgba(20,12,9,0) 70%),
-            linear-gradient(180deg, rgba(20,12,9,0) 30%, rgba(20,12,9,.55) 58%, rgba(20,12,9,.9) 100%);
-        }
+      .sale-feature-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+}
         .sale-feature-image > img {
           position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
           object-position: center 30%; transition: transform 1s cubic-bezier(.2,.7,.2,1);
