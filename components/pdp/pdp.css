@@ -1110,3 +1110,89 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   STICKY BAR (phones)
+========================================================= */
+
+.pdp-sticky {
+  position: fixed;
+  z-index: 900;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px var(--pdp-pad) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--pdp-line);
+  background: rgba(250, 248, 245, 0.97);
+  box-shadow: 0 -6px 20px rgba(29, 24, 20, 0.06);
+}
+
+.pdp-sticky-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pdp-sticky-info strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.pdp-sticky-info span {
+  font-size: 11px;
+  color: var(--pdp-muted);
+  white-space: nowrap;
+}
+
+.pdp-sticky-add {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  background: var(--pdp-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pdp-sticky-add:disabled {
+  background: #b5aca2;
+  cursor: not-allowed;
+}
+
+.pdp-sticky-add:focus-visible {
+  outline: 2px solid var(--pdp-ink);
+  outline-offset: 2px;
+}
+
+/* On phones the bar carries Add to Cart; the panel keeps quantity + Buy Now. */
+@media (max-width: 767px) {
+  /* Keep the bar from covering the end of the footer. */
+  body:has(.pdp-sticky) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .pdp-buy .pdp-add {
+    display: none;
+  }
+
+  .pdp-buy-now {
+    grid-column: auto;
+  }
+
+  .pdp-buy:not(:has(.pdp-qty)) .pdp-buy-now {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .pdp-sticky {
+    display: none;
+  }
+}

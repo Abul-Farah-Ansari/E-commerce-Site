@@ -12,6 +12,7 @@ import WishlistButton from "@/components/WishlistButton";
 import Accordion, { type AccordionItem } from "@/components/pdp/Accordion";
 import Gallery from "@/components/pdp/Gallery";
 import PincodeCheck from "@/components/pdp/PincodeCheck";
+import StickyBar from "@/components/pdp/StickyBar";
 import {
   type RelatedCard,
   DetailsBand,
@@ -93,7 +94,7 @@ export default function ProductDetailsClient({
 
   const { addToCart } = useCart();
 
-  const [product, setProduct] = useState<Product | null>(initialProduct);
+  const [product] = useState<Product | null>(initialProduct);
 
   const [loading] = useState(false);
   const [error] = useState("");
@@ -825,6 +826,15 @@ export default function ProductDetailsClient({
         <RelatedProducts
           products={related}
           viewAllHref={categoryHref}
+        />
+
+        <StickyBar
+          price={discountedPrice}
+          sizeLabel={product.sizes?.length > 0 ? sizeLabel : ""}
+          disabled={isOutOfStock}
+          added={added}
+          outOfStock={isOutOfStock}
+          onAdd={handleAddToCart}
         />
       </main>
 
