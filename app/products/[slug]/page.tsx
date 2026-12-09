@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
-import ProductDetailsClient from "@/components/ProductDetailsClient";
+import ProductDetailsClient, {
+  type RelatedProduct,
+} from "@/components/ProductDetailsClient";
+import {
+  readProductContent,
+  type ProductPageContent,
+} from "@/lib/productContent";
 
 type Props = {
   params: Promise<{
@@ -11,7 +17,7 @@ type Props = {
   }>;
 };
 
-type ProductDetailsData = {
+type ProductDetailsData = ProductPageContent & {
   _id: string;
   name: string;
   slug: string;
@@ -112,7 +118,39 @@ export default async function ProductDetailsPage({
 
       featured: Boolean(product.featured),
       newArrival: Boolean(product.newArrival),
+
+      // Optional product page content
+      ...readProductContent(
+        product as unknown as Record<string, unknown>
+      ),
     };
+
+    // "You may also like": same category, newest first
+    const relatedDocs = category
+      ? await Product.find({
+          _id: { $ne: product._id },
+          category: String(category._id),
+          status: "active",
+        })
+          .select("name slug price compareAtPrice images")
+          .sort({ createdAt: -1 })
+          .limit(4)
+          .lean()
+      : [];
+
+    const related: RelatedProduct[] = relatedDocs.map((item) => ({
+      _id: String(item._id),
+      name: item.name || "",
+      slug: item.slug || "",
+      price: Number(item.price || 0),
+      compareAtPrice:
+        item.compareAtPrice != null
+          ? Number(item.compareAtPrice)
+          : null,
+      image: Array.isArray(item.images) && item.images[0]
+        ? String(item.images[0])
+        : "",
+    }));
 
     // Product structured data for search engines
     const productUrl = `${BASE_URL}/products/${encodeURIComponent(
@@ -188,7 +226,10 @@ export default async function ProductDetailsPage({
           }}
         />
 
-        <ProductDetailsClient initialProduct={productData} />
+        <ProductDetailsClient
+          initialProduct={productData}
+          related={related}
+        />
       </>
     );
   } catch (error) {

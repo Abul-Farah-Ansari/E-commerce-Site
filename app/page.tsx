@@ -13,6 +13,11 @@ import Testimonials from "@/components/Testimonials";
 import BrandStory from "@/components/BrandStory";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import ShopByCategory from "@/components/home/ShopByCategory";
+import ShopByColour from "@/components/home/ShopByColour";
+import LookCloser from "@/components/home/LookCloser";
+import ShopTheLook from "@/components/home/ShopTheLook";
+import { getHomeSectionsData } from "@/lib/homeData";
 
 export const dynamic = "force-dynamic";
 
@@ -95,7 +100,10 @@ async function getHeroSlides(): Promise<HeroSlide[]> {
 }
 
 export default async function Home() {
-  const heroSlides = await getHeroSlides();
+  const [heroSlides, sectionsData] = await Promise.all([
+    getHeroSlides(),
+    getHomeSectionsData(),
+  ]);
 
   return (
     <>
@@ -103,6 +111,8 @@ export default async function Home() {
 
       <main>
         <Hero initialSlides={heroSlides} />
+
+        <ShopByCategory data={sectionsData} />
 
         <HomeVideoSection />
 
@@ -131,6 +141,12 @@ export default async function Home() {
 />
         <Benefits />
         <BrandStory />
+
+        <ShopByColour data={sectionsData} />
+
+        <LookCloser data={sectionsData} />
+
+        <ShopTheLook data={sectionsData} />
         <Testimonials />
         <ContactSection />
       </main>

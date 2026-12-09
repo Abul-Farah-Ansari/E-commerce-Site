@@ -5,6 +5,7 @@ import { connectDB } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/adminAuth";
 
 import Product from "@/models/Product";
+import { sanitizeProductContent } from "@/lib/productContent";
 import Category from "@/models/Category";
 
 type RouteContext = {
@@ -499,6 +500,26 @@ sale:
     } else {
       updateData.compareAtPrice =
         Number(compareAtPrice);
+    }
+
+    /* =========================
+       PRODUCT PAGE CONTENT
+       Only fields sent in the body change; empty ones are removed.
+    ========================= */
+
+    const content = sanitizeProductContent(
+      body,
+      Array.isArray(updateData.images)
+        ? updateData.images.length
+        : 0
+    );
+
+    Object.assign(updateData, content.set);
+
+    if (content.unset.length > 0) {
+      updateData.$unset = Object.fromEntries(
+        content.unset.map((key) => [key, 1])
+      );
     }
 
     /* =========================

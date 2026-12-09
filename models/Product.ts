@@ -36,6 +36,17 @@ export interface IProduct extends Document {
   trending: boolean;
   sale: boolean;
 
+  // Optional product page content
+  setIncludes?: string[];
+  fabric?: string;
+  care?: string;
+  sizeFit?: string;
+  highlights?: { title: string; text: string }[];
+  stylingNote?: string;
+  occasions?: string[];
+  detailImageIndex?: number;
+  stylingImageIndex?: number;
+
   createdAt: Date;
   updatedAt: Date;
 }
@@ -155,6 +166,65 @@ const ProductSchema = new Schema<IProduct>(
     sale: {
       type: Boolean,
       default: false,
+    },
+
+    /*
+    ============================================================
+    PRODUCT PAGE CONTENT (all optional)
+    ============================================================
+    Each section on the product page only renders when its data
+    exists, so older products need no migration.
+    */
+
+    setIncludes: {
+      type: [String],
+      default: undefined,
+    },
+
+    fabric: {
+      type: String,
+      trim: true,
+    },
+
+    care: {
+      type: String,
+      trim: true,
+    },
+
+    sizeFit: {
+      type: String,
+      trim: true,
+    },
+
+    highlights: {
+      type: [
+        {
+          _id: false,
+          title: { type: String, trim: true },
+          text: { type: String, trim: true },
+        },
+      ],
+      default: undefined,
+    },
+
+    stylingNote: {
+      type: String,
+      trim: true,
+    },
+
+    occasions: {
+      type: [String],
+      default: undefined,
+    },
+
+    detailImageIndex: {
+      type: Number,
+      min: 0,
+    },
+
+    stylingImageIndex: {
+      type: Number,
+      min: 0,
     },
   },
   {

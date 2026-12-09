@@ -9,7 +9,13 @@ import {
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-type Product = {
+import ProductPageContentFields, {
+   contentFormFromProduct,
+   contentFormToPayload,
+   emptyContentForm,
+} from "@/components/admin/ProductPageContentFields";
+import type { ProductPageContent } from "@/lib/productContent";
+type Product = ProductPageContent & {
    _id: string;
    name: string;
    slug: string;
@@ -85,6 +91,7 @@ newArrival: false,
 trending: false,
 sale: false,
    });
+   const [content, setContent] = useState(emptyContentForm);
    const [newImageUrl, setNewImageUrl] = useState("");
    const [uploadingImages, setUploadingImages] = useState(false);
    const [draggedImageIndex, setDraggedImageIndex] =
@@ -182,6 +189,7 @@ newArrival: Boolean(product.newArrival),
 trending: Boolean(product.trending),
 sale: Boolean(product.sale),
             });
+            setContent(contentFormFromProduct(product));
          } catch (requestError) {
             console.error(
                "Load edit product data error:",
@@ -475,6 +483,8 @@ sale: Boolean(product.sale),
 newArrival: form.newArrival,
 trending: form.trending,
 sale: form.sale,
+            // Optional product page content
+            ...contentFormToPayload(content),
          };
          const response = await fetch(
             `/api/admin/products/${productId}`,
@@ -1260,6 +1270,11 @@ sale: form.sale,
                      )}
                   </div>
                </section>
+               <ProductPageContentFields
+                  value={content}
+                  onChange={setContent}
+                  images={form.images}
+               />
             </div>
             {/* SIDEBAR */}
             <aside className="form-sidebar">
