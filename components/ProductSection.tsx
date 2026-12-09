@@ -476,11 +476,7 @@ export default function ProductSection({
                     image.style.display = "none";
                   }}
                 />
-                <div className="sale-feature-overlay">
-                  <span className="sale-feature-kicker">THE HOUSE OF ORIVE EDIT</span>
-                  <h3>Exceptional pieces.<br />Special prices.</h3>
-                  <p>Discover considered styles from the collection, now at special prices.</p>
-                </div>
+                
               </div>
             </div>
 
