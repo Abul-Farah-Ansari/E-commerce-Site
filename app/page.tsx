@@ -16,6 +16,7 @@ import Footer from "@/components/Footer";
 import ShopByCategory from "@/components/home/ShopByCategory";
 import ShopByColour from "@/components/home/ShopByColour";
 import LookCloser from "@/components/home/LookCloser";
+import ShopTheLook from "@/components/home/ShopTheLook";
 import { getHomeSectionsData } from "@/lib/homeData";
 
 export const dynamic = "force-dynamic";
@@ -144,6 +145,8 @@ export default async function Home() {
         <ShopByColour data={sectionsData} />
 
         <LookCloser data={sectionsData} />
+
+        <ShopTheLook data={sectionsData} />
         <Testimonials />
         <ContactSection />
       </main>
