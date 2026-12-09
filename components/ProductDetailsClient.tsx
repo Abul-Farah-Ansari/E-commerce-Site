@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
@@ -8,7 +8,17 @@ import { Icon } from "@iconify/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useCart } from "@/components/CartContext";
+import WishlistButton from "@/components/WishlistButton";
+import Accordion, { type AccordionItem } from "@/components/pdp/Accordion";
+import Gallery from "@/components/pdp/Gallery";
+import PincodeCheck from "@/components/pdp/PincodeCheck";
+import "@/components/pdp/pdp.css";
 import sizeGuideImage from "@/assets/size-guide.png";
+import { toCartProduct } from "@/lib/cartProduct";
+import { getCloudinaryImageUrl } from "@/lib/cloudinary";
+import { formatPrice, getDiscountPercent } from "@/lib/pricing";
+import type { ProductPageContent } from "@/lib/productContent";
+import { useLoginGate } from "@/lib/useLoginGate";
 
 type Category = {
   _id: string;
@@ -16,7 +26,7 @@ type Category = {
   slug: string;
 };
 
-type Product = {
+type Product = ProductPageContent & {
   _id: string;
   name: string;
   slug: string;
@@ -36,27 +46,48 @@ type Product = {
 };
 
 
+export type RelatedProduct = {
+  _id: string;
+  name: string;
+  slug: string;
+  price: number;
+  compareAtPrice: number | null;
+  image: string;
+};
+
 type ProductDetailsClientProps = {
   initialProduct: Product;
+  related?: RelatedProduct[];
 };
 
-/**
- * Requests appropriately sized, automatically formatted Cloudinary images.
- * Non-Cloudinary URLs are returned unchanged.
- */
-const getCloudinaryImageUrl = (url: string, width: number): string => {
-  if (!url || !url.includes("res.cloudinary.com")) {
-    return url;
-  }
+const DELIVERY_COPY =
+  "Carefully packed and delivered to your doorstep. Exchanges are available on eligible items under our exchange policy. Returns are not available.";
 
-  return url.replace(
-    "/image/upload/",
-    `/image/upload/f_auto,q_auto,w_${width}/`
-  );
-};
+/* The pincode box is UI only until a delivery estimate service exists. */
+const PINCODE_CHECK_ENABLED =
+  process.env.NEXT_PUBLIC_PINCODE_CHECK === "true";
+
+function plainText(value: string): string {
+  return value.replace(/<[^>]*>/g, " ").replace(/[ \t]+/g, " ").trim();
+}
+
+/* First sentence of the description, used as the one-line summary. */
+function firstSentence(description: string): string {
+  const text = plainText(description).replace(/\s+/g, " ");
+  const match = text.match(/^.+?[.!?](?=\s|$)/);
+  return (match ? match[0] : text).slice(0, 160);
+}
+
+function toParagraphs(description: string): string[] {
+  return plainText(description)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
 
 export default function ProductDetailsClient({
   initialProduct,
+  related = [],
 }: ProductDetailsClientProps) {
   const router = useRouter();
 
@@ -72,9 +103,6 @@ export default function ProductDetailsClient({
   const [selectedSize, setSelectedSize] = useState(initialProduct.sizes?.[0] || "");
   const [selectedColor, setSelectedColor] = useState(initialProduct.colors?.[0] || "");
 
-  const [selectedImage, setSelectedImage] = useState(0);
-  const [zoomVisible, setZoomVisible] = useState(false);
-  const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
 
   const [added, setAdded] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
@@ -101,16 +129,6 @@ export default function ProductDetailsClient({
 
   /*
   |--------------------------------------------------------------------------
-  | RESET IMAGE WHEN PRODUCT CHANGES
-  |--------------------------------------------------------------------------
-  */
-
-  useEffect(() => {
-    setSelectedImage(0);
-  }, [product?._id]);
-
-  /*
-  |--------------------------------------------------------------------------
   | PRICE CALCULATIONS
   |--------------------------------------------------------------------------
   */
@@ -123,19 +141,10 @@ export default function ProductDetailsClient({
     product?.compareAtPrice || 0
   );
 
-  const discountPercentage = useMemo(() => {
-    if (
-      !oldPrice ||
-      oldPrice <= discountedPrice ||
-      discountedPrice <= 0
-    ) {
-      return 0;
-    }
-
-    return Math.round(
-      ((oldPrice - discountedPrice) / oldPrice) * 100
-    );
-  }, [oldPrice, discountedPrice]);
+  const discountPercentage = getDiscountPercent(
+    discountedPrice,
+    oldPrice
+  );
 
   /*
   |--------------------------------------------------------------------------
@@ -156,25 +165,7 @@ export default function ProductDetailsClient({
   |--------------------------------------------------------------------------
   */
 
-  const cartProduct = product
-    ? {
-        ...product,
-
-        id: product._id,
-
-        image:
-          product.images?.[0] || "",
-
-        oldPrice:
-          product.compareAtPrice || undefined,
-
-        discount:
-          discountPercentage || undefined,
-
-        category:
-          product.category?.name || "Uncategorized",
-      }
-    : null;
+  const cartProduct = product ? toCartProduct(product) : null;
 
   /*
   |--------------------------------------------------------------------------
@@ -182,8 +173,45 @@ export default function ProductDetailsClient({
   |--------------------------------------------------------------------------
   */
 
+  const ensureLoggedIn = useLoginGate();
+
+  /*
+  |--------------------------------------------------------------------------
+  | STICKY INFO PANEL
+  |--------------------------------------------------------------------------
+  | When the panel is taller than the window, stick it by its bottom edge
+  | so every part of it can still be reached while the gallery scrolls.
+  */
+
+  const infoRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const info = infoRef.current;
+    if (!info) return;
+
+    const update = () => {
+      const top = Math.min(100, window.innerHeight - info.offsetHeight - 24);
+      info.style.setProperty("--pdp-sticky-top", `${top}px`);
+    };
+
+    update();
+
+    const observer = new ResizeObserver(update);
+    observer.observe(info);
+    window.addEventListener("resize", update);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   const handleAddToCart = () => {
     if (!cartProduct || isOutOfStock) {
+      return;
+    }
+
+    if (!ensureLoggedIn()) {
       return;
     }
 
@@ -209,6 +237,10 @@ export default function ProductDetailsClient({
 
   const handleBuyNow = () => {
     if (!cartProduct || isOutOfStock) {
+      return;
+    }
+
+    if (!ensureLoggedIn()) {
       return;
     }
 
@@ -470,7 +502,7 @@ export default function ProductDetailsClient({
                 margin: "0 0 28px",
               }}
             >
-              The product you're looking for may have
+              The product you&apos;re looking for may have
               been removed or the product link is
               incorrect.
             </p>
@@ -505,10 +537,67 @@ export default function ProductDetailsClient({
     );
   }
 
-  const mainImage =
-    product.images?.[selectedImage] ||
-    product.images?.[0] ||
-    "";
+  const summary = firstSentence(product.description);
+  const paragraphs = toParagraphs(product.description);
+  const categoryName = product.category?.name || "";
+  const categoryHref = product.category?.slug
+    ? `/categories/${product.category.slug}`
+    : "/products";
+  const lowStock =
+    !isOutOfStock && product.stock <= product.lowStockThreshold;
+  const sizeLabel = selectedSize
+    ? `${selectedSize} selected`
+    : "Select a size";
+
+  const accordions: AccordionItem[] = [
+    {
+      id: "description",
+      title: "Description",
+      body: paragraphs.length > 0
+        ? paragraphs.map((text, index) => <p key={index}>{text}</p>)
+        : null,
+    },
+    {
+      id: "set",
+      title: "What's in the set",
+      body: product.setIncludes?.length ? (
+        <ul>
+          {product.setIncludes.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ) : null,
+    },
+    {
+      id: "fabric",
+      title: "Fabric & care",
+      body:
+        product.fabric || product.care ? (
+          <>
+            {product.fabric ? (
+              <p>
+                <strong>Fabric:</strong> {product.fabric}
+              </p>
+            ) : null}
+            {product.care ? (
+              <p>
+                <strong>Care:</strong> {product.care}
+              </p>
+            ) : null}
+          </>
+        ) : null,
+    },
+    {
+      id: "fit",
+      title: "Size & fit",
+      body: product.sizeFit ? <p>{product.sizeFit}</p> : null,
+    },
+    {
+      id: "delivery",
+      title: "Delivery & exchanges",
+      body: <p>{DELIVERY_COPY}</p>,
+    },
+  ];
 
   /*
   |--------------------------------------------------------------------------
@@ -520,1226 +609,201 @@ export default function ProductDetailsClient({
     <>
       <Navbar />
 
-      <main
-        style={{
-          background: "#FAF8F5",
-          minHeight: "100vh",
-        }}
-      >
-        {/* CONTINUE SHOPPING */}
+      <main className="pdp">
+        <div className="pdp-shell">
+          <nav className="pdp-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              {categoryName ? (
+                <li>
+                  <Link href={categoryHref}>{categoryName}</Link>
+                </li>
+              ) : null}
+              <li aria-current="page">{product.name}</li>
+            </ol>
+          </nav>
 
-        <div
-          style={{
-            width: "100%",
-            maxWidth: "1400px",
-            margin: "0 auto",
-            padding: "24px 24px 0",
-          }}
-        >
-          <Link
-            href="/products"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              color: "#555",
-              textDecoration: "none",
-              fontSize: "14px",
-              fontWeight: 500,
-            }}
-          >
-            <Icon
-              icon="solar:arrow-left-linear"
-              width="18"
+          <div className="pdp-top">
+            <Gallery
+              name={product.name}
+              images={product.images || []}
+              discount={discountPercentage}
             />
-
-            Continue Shopping
-          </Link>
-        </div>
-
-        {/* PRODUCT SECTION */}
-
-        <section
-          style={{
-            width: "100%",
-            maxWidth: "1400px",
-            margin: "0 auto",
-            padding: "35px 24px 90px",
-          }}
-        >
-          <div
-            className="product-details-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns:
-                "minmax(0, 1.05fr) minmax(400px, 0.95fr)",
-              gap: "70px",
-              alignItems: "start",
-            }}
-          >
-            {/* ================= PREMIUM PRODUCT GALLERY ================= */}
-            <div style={{ width: "100%", minWidth: 0 }}>
-              <div
-                className="product-gallery-layout"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    product.images && product.images.length > 1
-                      ? "88px minmax(0, 1fr)"
-                      : "minmax(0, 1fr)",
-                  gap: "16px",
-                  alignItems: "start",
-                }}
-              >
-                {/* Vertical thumbnails on the left */}
-                {product.images && product.images.length > 1 && (
-                  <div className="product-gallery-thumbnails">
-                    {product.images.map((image, index) => {
-                      const active = selectedImage === index;
-
-                      return (
-                        <button
-                          key={`${image}-${index}`}
-                          type="button"
-                          onClick={() => setSelectedImage(index)}
-                          aria-label={`View ${product.name} image ${index + 1}`}
-                          aria-pressed={active}
-                          style={{
-                            display: "block",
-                            width: "100%",
-                            aspectRatio: "3 / 4",
-                            padding: "4px",
-                            border: active
-                              ? "1px solid #171717"
-                              : "1px solid #e5e0d9",
-                            borderRadius: "5px",
-                            overflow: "hidden",
-                            background: "#FAF8F5",
-                            cursor: "pointer",
-                            transition: "border-color 180ms ease",
-                          }}
-                        >
-                          <img
-                            src={getCloudinaryImageUrl(image, 240)}
-                            alt={`${product.name} thumbnail ${index + 1}`}
-                            loading="lazy"
-                            style={{
-                              display: "block",
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "contain",
-                              objectPosition: "center",
-                            }}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Large, uncropped main image */}
-                <div
-                  className="product-main-image"
-                  onMouseEnter={() => setZoomVisible(true)}
-                  onMouseLeave={() => setZoomVisible(false)}
-                  onMouseMove={(event) => {
-                    const bounds = event.currentTarget.getBoundingClientRect();
-                    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
-                    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
-                    setZoomPosition({
-                      x: Math.max(0, Math.min(100, x)),
-                      y: Math.max(0, Math.min(100, y)),
-                    });
-                  }}
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    minWidth: 0,
-                    aspectRatio: "4 / 5",
-                    overflow: "hidden",
-                    background: "#FAF8F5",
-                    cursor: mainImage ? "crosshair" : "default",
-                  }}
-                >
-                  {mainImage ? (
-                    <img
-                      src={getCloudinaryImageUrl(mainImage, 1000)}
-                      alt={product.name}
-                      fetchPriority="high"
-                      style={{
-                        display: "block",
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "contain",
-                        objectPosition: "center",
-                      }}
-                    />
-                  ) : (
-                    <div
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        minHeight: "320px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "#999",
-                      }}
-                    >
-                      <Icon icon="solar:gallery-linear" width="50" />
-                    </div>
-                  )}
-
-                  {mainImage && zoomVisible && (
-                    <div
-                      className="product-image-zoom-preview"
-                      aria-label="3x magnified product image preview"
-                      style={{
-                        backgroundImage: `url("${getCloudinaryImageUrl(mainImage, 1800)}")`,
-                        backgroundSize: "300% 300%",
-                        backgroundPosition: `${zoomPosition.x}% ${zoomPosition.y}%`,
-                      }}
-                    >
-                      <span className="product-image-zoom-label">3× ZOOM</span>
-                    </div>
-                  )}
-
-                  {discountPercentage > 0 && (
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "16px",
-                        left: "16px",
-                        padding: "8px 11px",
-                        background: "#171717",
-                        color: "#fff",
-                        fontSize: "11px",
-                        fontWeight: 700,
-                        letterSpacing: "0.08em",
-                      }}
-                    >
-                      {discountPercentage}% OFF
-                    </div>
-                  )}
-
-                  {isOutOfStock && (
-                    <div
-                      style={{
-                        position: "absolute",
-                        inset: 0,
-                        background: "rgba(250,248,245,0.58)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <span
-                        style={{
-                          background: "#171717",
-                          color: "#fff",
-                          padding: "12px 18px",
-                          fontSize: "12px",
-                          fontWeight: 700,
-                          letterSpacing: "0.08em",
-                        }}
-                      >
-                        OUT OF STOCK
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-             
-{/* Service assurances */}
-<div
-  className="product-service-cards"
-  style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: "12px",
-    marginTop: "20px",
-  }}
->
-  {[
-    {
-      icon: "solar:shield-check-linear",
-      label: "Quality Assured",
-    },
-    {
-      icon: "solar:delivery-linear",
-      label: "Fast Delivery",
-    },
-    {
-      icon: "solar:refresh-linear",
-      label: "Easy Exchanges",
-    },
-  ].map((item) => (
-    <div
-      key={item.label}
-      style={{
-        minWidth: 0,
-        minHeight: "76px",
-        padding: "14px 8px",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "9px",
-        background: "#FFFFFF",
-        border: "1px solid #EAE5DD",
-        borderRadius: "8px",
-        textAlign: "center",
-      }}
-    >
-      <Icon
-        icon={item.icon}
-        width="22"
-        height="22"
-        style={{
-          display: "block",
-          color: "#29251F",
-          flexShrink: 0,
-        }}
-      />
-
-      <span
-        style={{
-          fontSize: "11px",
-          lineHeight: 1.3,
-          color: "#44403A",
-          fontWeight: 600,
-          whiteSpace: "normal",
-        }}
-      >
-        {item.label}
-      </span>
-    </div>
-  ))}
-</div></div>
 
             {/* ================= PRODUCT INFO ================= */}
 
-            <div
-              style={{
-                paddingTop: "8px",
-              }}
-            >
-              {/* CATEGORY */}
+            <div className="pdp-info" ref={infoRef}>
+              <WishlistButton productId={product._id} placement="right" className="pdp-wishlist" />
 
-              {product.category?.name && (
-                <Link
-                  href={`/categories/${product.category.slug}`}
-                  style={{
-                    display: "inline-block",
-                    fontSize: "12px",
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: "1.8px",
-                    color: "#777",
-                    marginBottom: "14px",
-                    textDecoration: "none",
-                  }}
-                >
-                  {product.category.name}
+              {categoryName ? (
+                <Link href={categoryHref} className="pdp-category">
+                  {categoryName}
                 </Link>
-              )}
+              ) : null}
 
-              {/* PRODUCT NAME */}
+              <h1 className="pdp-name">{product.name}</h1>
 
-              <h1
-                style={{
-                  fontSize:
-                    "clamp(30px, 4vw, 48px)",
-                  lineHeight: 1.08,
-                  fontWeight: 700,
-                  letterSpacing: "-1.5px",
-                  color: "#111",
-                  margin: "0 0 18px",
-                }}
-              >
-                {product.name}
-              </h1>
+              {summary ? <p className="pdp-summary">{summary}</p> : null}
 
-              {/* PRICE */}
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  flexWrap: "wrap",
-                  marginBottom: "24px",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "30px",
-                    fontWeight: 700,
-                    color: "#111",
-                  }}
-                >
-                  ₹
-                  {discountedPrice.toLocaleString(
-                    "en-IN"
-                  )}
-                </span>
-
-                {oldPrice > discountedPrice && (
+              <p className="pdp-price">
+                <span className="pdp-price-now">{formatPrice(discountedPrice)}</span>
+                {discountPercentage > 0 ? (
                   <>
-                    <span
-                      style={{
-                        fontSize: "17px",
-                        color: "#999",
-                        textDecoration:
-                          "line-through",
-                      }}
-                    >
-                      ₹
-                      {oldPrice.toLocaleString(
-                        "en-IN"
-                      )}
-                    </span>
-
-                    {discountPercentage > 0 && (
-                      <span
-                        style={{
-                          fontSize: "13px",
-                          fontWeight: 700,
-                          color: "#111",
-                          background: "#f0f0f0",
-                          padding: "6px 9px",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        Save{" "}
-                        {discountPercentage}%
-                      </span>
-                    )}
+                    <s>
+                      <span className="sr-only">Was </span>
+                      {formatPrice(oldPrice)}
+                    </s>
+                    <span className="pdp-save">Save {discountPercentage}%</span>
                   </>
-                )}
-              </div>
+                ) : null}
+              </p>
 
-              {/* STOCK */}
-
-              <div
-                style={{
-                  marginBottom: "22px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
+              <p
+                className={`pdp-stock${isOutOfStock ? " is-out" : lowStock ? " is-low" : ""}`}
               >
-                <span
-                  style={{
-                    width: "8px",
-                    height: "8px",
-                    borderRadius: "50%",
-                    background: isOutOfStock
-                      ? "#d11"
-                      : product.stock <=
-                          product.lowStockThreshold
-                        ? "#c58a00"
-                        : "#16833b",
-                  }}
-                />
+                <span aria-hidden="true" />
+                {isOutOfStock
+                  ? "Out of stock"
+                  : lowStock
+                    ? `Only ${product.stock} left`
+                    : "In stock"}
+              </p>
 
-                <span
-                  style={{
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    color: isOutOfStock
-                      ? "#b00000"
-                      : product.stock <=
-                          product.lowStockThreshold
-                        ? "#9a6b00"
-                        : "#333",
-                  }}
-                >
-                  {isOutOfStock
-                    ? "Out of Stock"
-                    : product.stock <=
-                        product.lowStockThreshold
-                      ? `Only ${product.stock} left in stock`
-                      : "In Stock"}
-                </span>
-              </div>
+              {/* COLOUR */}
 
-              {/* DESCRIPTION */}
+              {product.colors?.length > 0 ? (
+                <div className="pdp-option">
+                  <p className="pdp-option-label">
+                    Colour <span>{selectedColor || product.colors[0]}</span>
+                  </p>
 
-              <div
-                style={{
-                  borderTop:
-                    "1px solid #e8e8e8",
-                  paddingTop: "22px",
-                  marginBottom: "28px",
-                }}
-              >
-                <p
-                  style={{
-                    fontSize: "15px",
-                    lineHeight: 1.8,
-                    color: "#666",
-                    margin: 0,
-                  }}
-                >
-                  {product.description ||
-                    "Designed with a clean and modern aesthetic, this product combines everyday comfort, quality and timeless style."}
-                </p>
-              </div>
+                  {product.colors.length === 1 ? (
+                    <span className="pdp-swatch-image" aria-hidden="true">
+                      {product.images?.[0] ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={getCloudinaryImageUrl(product.images[0], 120)} alt="" />
+                      ) : null}
+                    </span>
+                  ) : (
+                    <div className="pdp-choices" role="group" aria-label="Colour">
+                      {product.colors.map((color) => (
+                        <button
+                          key={color}
+                          type="button"
+                          className="pdp-choice is-wide"
+                          aria-pressed={selectedColor === color}
+                          onClick={() => setSelectedColor(color)}
+                        >
+                          {color}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : null}
 
               {/* SIZE */}
 
-              {product.sizes &&
-                product.sizes.length > 0 && (
-                  <div
-                    style={{
-                      marginBottom: "26px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent:
-                          "space-between",
-                        alignItems: "center",
-                        marginBottom: "12px",
-                      }}
+              {product.sizes?.length > 0 ? (
+                <div className="pdp-option">
+                  <div className="pdp-option-row">
+                    <p className="pdp-option-label">
+                      Size <span>{sizeLabel}</span>
+                    </p>
+                    <button
+                      type="button"
+                      className="pdp-link-button"
+                      onClick={() => setSizeGuideOpen(true)}
+                      aria-haspopup="dialog"
+                      aria-expanded={sizeGuideOpen}
                     >
-                      <span
-                        style={{
-                          fontSize: "13px",
-                          fontWeight: 700,
-                          color: "#111",
-                          textTransform:
-                            "uppercase",
-                          letterSpacing: "0.8px",
-                        }}
-                      >
-                        Select Size
-                      </span>
+                      Size guide
+                    </button>
+                  </div>
 
+                  <div className="pdp-choices pdp-sizes" role="group" aria-label="Size">
+                    {product.sizes.map((size) => (
                       <button
+                        key={size}
                         type="button"
-                        onClick={() => setSizeGuideOpen(true)}
-                        aria-haspopup="dialog"
-                        aria-expanded={sizeGuideOpen}
-                        aria-label="Open size guide"
-                        style={{
-                          border: "none",
-                          padding: "4px 0",
-                          background: "none",
-                          color: "#777",
-                          fontSize: "12px",
-                          cursor: "pointer",
-                          textDecoration: "underline",
-                          textUnderlineOffset: "4px",
-                        }}
+                        className="pdp-choice"
+                        aria-pressed={selectedSize === size}
+                        onClick={() => setSelectedSize(size)}
                       >
-                        Size Guide
+                        {size}
                       </button>
-                    </div>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "9px",
-                      }}
-                    >
-                      {product.sizes.map(
-                        (size) => {
-                          const isSelected =
-                            selectedSize ===
-                            size;
-
-                          return (
-                            <button
-                              key={size}
-                              type="button"
-                              onClick={() =>
-                                setSelectedSize(
-                                  size
-                                )
-                              }
-                              style={{
-                                minWidth: "52px",
-                                height: "46px",
-                                padding:
-                                  "0 15px",
-                                border: isSelected
-                                  ? "1.5px solid #111"
-                                  : "1px solid #ddd",
-                                background:
-                                  isSelected
-                                    ? "#111"
-                                    : "#fff",
-                                color:
-                                  isSelected
-                                    ? "#fff"
-                                    : "#111",
-                                borderRadius:
-                                  "8px",
-                                cursor:
-                                  "pointer",
-                                fontSize: "13px",
-                                fontWeight: 600,
-                              }}
-                            >
-                              {size}
-                            </button>
-                          );
-                        }
-                      )}
-                    </div>
+                    ))}
                   </div>
-                )}
+                </div>
+              ) : null}
 
-              {/* COLOR */}
+              {/* QUANTITY + ACTIONS */}
 
-              {product.colors &&
-                product.colors.length > 0 && (
-                  <div
-                    style={{
-                      marginBottom: "28px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "13px",
-                        fontWeight: 700,
-                        color: "#111",
-                        textTransform:
-                          "uppercase",
-                        letterSpacing: "0.8px",
-                        marginBottom: "12px",
-                      }}
-                    >
-                      Color
-                    </div>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "9px",
-                      }}
-                    >
-                      {product.colors.map(
-                        (color) => {
-                          const isSelected =
-                            selectedColor ===
-                            color;
-
-                          return (
-                            <button
-                              key={color}
-                              type="button"
-                              onClick={() =>
-                                setSelectedColor(
-                                  color
-                                )
-                              }
-                              style={{
-                                padding:
-                                  "11px 17px",
-                                border:
-                                  isSelected
-                                    ? "1.5px solid #111"
-                                    : "1px solid #ddd",
-                                background:
-                                  isSelected
-                                    ? "#111"
-                                    : "#fff",
-                                color:
-                                  isSelected
-                                    ? "#fff"
-                                    : "#333",
-                                borderRadius:
-                                  "8px",
-                                cursor:
-                                  "pointer",
-                                fontSize: "13px",
-                                fontWeight: 600,
-                              }}
-                            >
-                              {color}
-                            </button>
-                          );
-                        }
-                      )}
-                    </div>
-                  </div>
-                )}
-
-              {/* QUANTITY */}
-
-              {!isOutOfStock && (
-                <div
-                  style={{
-                    marginBottom: "24px",
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: "13px",
-                      fontWeight: 700,
-                      color: "#111",
-                      textTransform:
-                        "uppercase",
-                      letterSpacing: "0.8px",
-                      marginBottom: "12px",
-                    }}
-                  >
-                    Quantity
-                  </div>
-
-                  <div
-                    style={{
-                      width: "132px",
-                      height: "48px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent:
-                        "space-between",
-                      border: "1px solid #ddd",
-                      borderRadius: "9px",
-                      overflow: "hidden",
-                    }}
-                  >
+              <div className="pdp-buy">
+                {!isOutOfStock ? (
+                  <div className="pdp-qty" role="group" aria-label="Quantity">
                     <button
                       type="button"
-                      onClick={
-                        decreaseQuantity
-                      }
+                      onClick={decreaseQuantity}
                       disabled={quantity <= 1}
-                      style={{
-                        width: "42px",
-                        height: "100%",
-                        border: "none",
-                        background: "#fff",
-                        cursor:
-                          quantity <= 1
-                            ? "not-allowed"
-                            : "pointer",
-                        color:
-                          quantity <= 1
-                            ? "#bbb"
-                            : "#111",
-                        display: "flex",
-                        alignItems:
-                          "center",
-                        justifyContent:
-                          "center",
-                      }}
+                      aria-label="Decrease quantity"
                     >
-                      <Icon
-                        icon="solar:minus-linear"
-                        width="17"
-                      />
+                      <Icon icon="solar:minus-linear" width={16} height={16} />
                     </button>
-
-                    <span
-                      style={{
-                        fontSize: "14px",
-                        fontWeight: 600,
-                        color: "#111",
-                      }}
-                    >
-                      {quantity}
-                    </span>
-
+                    <span aria-live="polite">{quantity}</span>
                     <button
                       type="button"
-                      onClick={
-                        increaseQuantity
-                      }
-                      disabled={
-                        quantity >= maxQuantity
-                      }
-                      style={{
-                        width: "42px",
-                        height: "100%",
-                        border: "none",
-                        background: "#fff",
-                        cursor:
-                          quantity >=
-                          maxQuantity
-                            ? "not-allowed"
-                            : "pointer",
-                        color:
-                          quantity >=
-                          maxQuantity
-                            ? "#bbb"
-                            : "#111",
-                        display: "flex",
-                        alignItems:
-                          "center",
-                        justifyContent:
-                          "center",
-                      }}
+                      onClick={increaseQuantity}
+                      disabled={quantity >= maxQuantity}
+                      aria-label="Increase quantity"
                     >
-                      <Icon
-                        icon="solar:add-linear"
-                        width="17"
-                      />
+                      <Icon icon="solar:add-linear" width={16} height={16} />
                     </button>
                   </div>
-                </div>
-              )}
+                ) : null}
 
-              {/* ACTION BUTTONS */}
-
-              <div
-                className="product-action-buttons"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    "1fr 1fr",
-                  gap: "12px",
-                  marginBottom: "25px",
-                }}
-              >
                 <button
                   type="button"
-                  onClick={
-                    handleAddToCart
-                  }
+                  className="pdp-add"
+                  onClick={handleAddToCart}
                   disabled={isOutOfStock}
-                  style={{
-                    minHeight: "54px",
-                    border:
-                      "1px solid #111",
-                    background:
-                      isOutOfStock
-                        ? "#f1f1f1"
-                        : added
-                          ? "#111"
-                          : "#fff",
-                    color:
-                      isOutOfStock
-                        ? "#999"
-                        : added
-                          ? "#fff"
-                          : "#111",
-                    borderRadius: "10px",
-                    cursor: isOutOfStock
-                      ? "not-allowed"
-                      : "pointer",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    display: "flex",
-                    alignItems:
-                      "center",
-                    justifyContent:
-                      "center",
-                    gap: "9px",
-                  }}
                 >
-                  <Icon
-                    icon={
-                      added
-                        ? "solar:check-circle-bold"
-                        : "solar:cart-large-2-linear"
-                    }
-                    width="20"
-                  />
-
-                  {isOutOfStock
-                    ? "Out of Stock"
-                    : added
-                      ? "Added to Cart"
-                      : "Add to Cart"}
+                  {isOutOfStock ? "Out of stock" : added ? "Added to cart" : "Add to cart"}
                 </button>
 
                 <button
                   type="button"
-                  onClick={
-                    handleBuyNow
-                  }
+                  className="pdp-buy-now"
+                  onClick={handleBuyNow}
                   disabled={isOutOfStock}
-                  style={{
-                    minHeight: "54px",
-                    border:
-                      "1px solid #111",
-                    background:
-                      isOutOfStock
-                        ? "#ddd"
-                        : "#111",
-                    color:
-                      isOutOfStock
-                        ? "#888"
-                        : "#fff",
-                    borderRadius: "10px",
-                    cursor: isOutOfStock
-                      ? "not-allowed"
-                      : "pointer",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    display: "flex",
-                    alignItems:
-                      "center",
-                    justifyContent:
-                      "center",
-                    gap: "9px",
-                  }}
                 >
-                  Buy Now
-
-                  {!isOutOfStock && (
-                    <Icon
-                      icon="solar:arrow-right-linear"
-                      width="19"
-                    />
-                  )}
+                  Buy now
                 </button>
               </div>
 
-              {/* BENEFITS */}
+              {PINCODE_CHECK_ENABLED ? <PincodeCheck /> : null}
 
-              <div
-                style={{
-                  borderTop:
-                    "1px solid #e8e8e8",
-                  borderBottom:
-                    "1px solid #e8e8e8",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems:
-                      "center",
-                    gap: "14px",
-                    padding: "17px 0",
-                    borderBottom:
-                      "1px solid #eee",
-                  }}
-                >
-                  <Icon
-                    icon="solar:delivery-linear"
-                    width="22"
-                    style={{
-                      flexShrink: 0,
-                    }}
-                  />
+              <ul className="pdp-trust">
+                <li>
+                  <Icon icon="solar:delivery-linear" width={20} height={20} aria-hidden="true" />
+                  Fast &amp; secure delivery
+                </li>
+                <li>
+                  <Icon icon="solar:shield-check-linear" width={20} height={20} aria-hidden="true" />
+                  Quality assured
+                </li>
+                <li>
+                  <Icon icon="solar:refresh-linear" width={20} height={20} aria-hidden="true" />
+                  Easy exchanges
+                </li>
+              </ul>
 
-                  <div>
-                    <div
-                      style={{
-                        fontSize: "13px",
-                        fontWeight: 700,
-                        color: "#111",
-                        marginBottom:
-                          "3px",
-                      }}
-                    >
-                      Fast & Secure
-                      Delivery
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: "12px",
-                        color: "#777",
-                      }}
-                    >
-                      Carefully packed
-                      and delivered to
-                      your doorstep.
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems:
-                      "center",
-                    gap: "14px",
-                    padding: "17px 0",
-                    borderBottom:
-                      "1px solid #eee",
-                  }}
-                >
-                  <Icon
-                    icon="solar:shield-check-linear"
-                    width="22"
-                    style={{
-                      flexShrink: 0,
-                    }}
-                  />
-
-                  <div>
-                    <div
-                      style={{
-                        fontSize: "13px",
-                        fontWeight: 700,
-                        color: "#111",
-                        marginBottom:
-                          "3px",
-                      }}
-                    >
-                      Quality Assured
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: "12px",
-                        color: "#777",
-                      }}
-                    >
-                      Products selected
-                      with quality and
-                      reliability in mind.
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems:
-                      "center",
-                    gap: "14px",
-                    padding: "17px 0",
-                  }}
-                >
-                 
-
-                  <div>
-                   <div
-  style={{
-    display: "flex",
-    alignItems: "center",
-    gap: "14px",
-    padding: "17px 0",
-  }}
->
-  <Icon
-    icon="solar:refresh-linear"
-    width="22"
-    style={{ flexShrink: 0 }}
-  />
-
-  <div>
-    <div
-      style={{
-        fontSize: "13px",
-        fontWeight: 700,
-        color: "#111",
-        marginBottom: "3px",
-      }}
-    >
-      Easy Exchanges
-    </div>
-
-    <div
-      style={{
-        fontSize: "12px",
-        color: "#777",
-      }}
-    >
-      Need a different size? Contact our team for exchange assistance.
-    </div>
-  </div>
-</div>
-
-                  
-                  </div>
-                </div>
-              </div>
+              <Accordion items={accordions} defaultOpen="description" />
             </div>
           </div>
-        </section>
-
-        {/* PRODUCT INFORMATION */}
-
-        <section
-          style={{
-            background: "#FAF8F5",
-            borderTop: "1px solid #e9e3db",
-            padding: "70px 24px",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: "1100px",
-              margin: "0 auto",
-            }}
-          >
-            <div
-              style={{
-                textAlign: "center",
-                marginBottom: "40px",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  textTransform:
-                    "uppercase",
-                  letterSpacing: "2px",
-                  color: "#777",
-                }}
-              >
-                Product Information
-              </span>
-
-              <h2
-                style={{
-                  margin: "10px 0 0",
-                  fontSize: "32px",
-                  fontWeight: 700,
-                  color: "#111",
-                  letterSpacing:
-                    "-0.7px",
-                }}
-              >
-                Designed for Everyday
-                Style
-              </h2>
-            </div>
-
-            <div
-              className="product-info-cards"
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(3, 1fr)",
-                gap: "18px",
-              }}
-            >
-              <div
-                style={{
-                  background: "#fff",
-                  borderRadius: "14px",
-                  padding: "26px",
-                  border: "1px solid #eee",
-                }}
-              >
-                <Icon
-                  icon="solar:stars-minimalistic-linear"
-                  width="28"
-                  style={{
-                    marginBottom: "15px",
-                  }}
-                />
-
-                <h3
-                  style={{
-                    fontSize: "15px",
-                    fontWeight: 700,
-                    margin: "0 0 8px",
-                    color: "#111",
-                  }}
-                >
-                  Premium Design
-                </h3>
-
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "13px",
-                    lineHeight: 1.7,
-                    color: "#777",
-                  }}
-                >
-                  A minimal and
-                  timeless design
-                  created to fit
-                  effortlessly into your
-                  everyday wardrobe.
-                </p>
-              </div>
-
-              <div
-                style={{
-                  background: "#fff",
-                  borderRadius: "14px",
-                  padding: "26px",
-                  border: "1px solid #eee",
-                }}
-              >
-                <Icon
-                  icon="solar:tag-price-linear"
-                  width="28"
-                  style={{
-                    marginBottom: "15px",
-                  }}
-                />
-
-                <h3
-                  style={{
-                    fontSize: "15px",
-                    fontWeight: 700,
-                    margin: "0 0 8px",
-                    color: "#111",
-                  }}
-                >
-                  Great Value
-                </h3>
-
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "13px",
-                    lineHeight: 1.7,
-                    color: "#777",
-                  }}
-                >
-                  Thoughtfully priced
-                  products without
-                  compromising on style
-                  and everyday usability.
-                </p>
-              </div>
-
-              <div
-                style={{
-                  background: "#fff",
-                  borderRadius: "14px",
-                  padding: "26px",
-                  border: "1px solid #eee",
-                }}
-              >
-                <Icon
-                  icon="solar:heart-linear"
-                  width="28"
-                  style={{
-                    marginBottom: "15px",
-                  }}
-                />
-
-                <h3
-                  style={{
-                    fontSize: "15px",
-                    fontWeight: 700,
-                    margin: "0 0 8px",
-                    color: "#111",
-                  }}
-                >
-                  Made to Last
-                </h3>
-
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "13px",
-                    lineHeight: 1.7,
-                    color: "#777",
-                  }}
-                >
-                  Carefully selected
-                  materials and designs
-                  made for repeated
-                  everyday use.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        </div>
       </main>
 
       {sizeGuideOpen && (
@@ -2337,139 +1401,6 @@ export default function ProductDetailsClient({
         }
 
 
-        .product-gallery-thumbnails {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          max-height: 650px;
-          overflow-y: auto;
-          scrollbar-width: thin;
-          scrollbar-color: #c9c1b7 transparent;
-        }
-
-        .product-gallery-thumbnails button {
-          flex: 0 0 auto;
-        }
-
-        .product-main-image img {
-          transition: opacity 180ms ease;
-        }
-
-        .product-image-zoom-preview {
-          position: absolute;
-          z-index: 5;
-          top: 14px;
-          right: 14px;
-          width: min(58%, 300px);
-          aspect-ratio: 4 / 5;
-          border: 1px solid rgba(23, 23, 23, 0.22);
-          background-color: #FAF8F5;
-          background-repeat: no-repeat;
-          box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
-          pointer-events: none;
-        }
-
-        .product-image-zoom-label {
-          position: absolute;
-          right: 8px;
-          bottom: 8px;
-          padding: 5px 7px;
-          color: #fff;
-          background: rgba(23, 23, 23, 0.82);
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-        }
-
-        @media (max-width: 900px) {
-          .product-gallery-layout {
-            grid-template-columns: 72px minmax(0, 1fr) !important;
-            gap: 12px !important;
-          }
-
-          .product-gallery-thumbnails {
-            max-height: 560px;
-          }
-
-          .product-details-grid {
-            grid-template-columns: 1fr !important;
-            gap: 40px !important;
-          }
-
-          .product-info-cards {
-            grid-template-columns: 1fr !important;
-          }
-        }
-
-        @media (max-width: 600px) {
-          .product-image-zoom-preview {
-            display: none;
-          }
-
-          .product-gallery-layout {
-            display: flex !important;
-            flex-direction: column-reverse !important;
-            gap: 10px !important;
-          }
-
-          /* Thumbnails: clean horizontal strip, about 4.5 visible, snap. */
-          .product-gallery-thumbnails {
-            width: 100%;
-            max-height: none;
-            flex-direction: row;
-            gap: 8px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding-bottom: 2px;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
-          }
-
-          .product-gallery-thumbnails::-webkit-scrollbar {
-            display: none;
-          }
-
-          .product-gallery-thumbnails button {
-            flex: 0 0 calc((100% - 32px) / 4.5) !important;
-            width: auto !important;
-            min-width: 0;
-            padding: 0 !important;
-            scroll-snap-align: start;
-          }
-
-          .product-gallery-thumbnails button img {
-            object-fit: cover !important;
-          }
-
-          /* Main image fills the width at its own aspect ratio (no bars). */
-          .product-main-image {
-            aspect-ratio: auto !important;
-            background: transparent !important;
-          }
-
-          .product-main-image img {
-            height: auto !important;
-          }
-
-          .product-details-grid {
-            gap: 30px !important;
-          }
-
-          .product-action-buttons {
-            grid-template-columns: 1fr !important;
-          }
-
-          .product-info-cards {
-            grid-template-columns: 1fr !important;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .product-details-grid {
-            gap: 25px !important;
-          }
-        }
       `}</style>
     </>
   );
