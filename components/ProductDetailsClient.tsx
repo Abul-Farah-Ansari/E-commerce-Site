@@ -12,6 +12,13 @@ import WishlistButton from "@/components/WishlistButton";
 import Accordion, { type AccordionItem } from "@/components/pdp/Accordion";
 import Gallery from "@/components/pdp/Gallery";
 import PincodeCheck from "@/components/pdp/PincodeCheck";
+import {
+  type RelatedCard,
+  DetailsBand,
+  HowToWear,
+  RelatedProducts,
+  Reviews,
+} from "@/components/pdp/ProductStory";
 import "@/components/pdp/pdp.css";
 import sizeGuideImage from "@/assets/size-guide.png";
 import { toCartProduct } from "@/lib/cartProduct";
@@ -46,14 +53,7 @@ type Product = ProductPageContent & {
 };
 
 
-export type RelatedProduct = {
-  _id: string;
-  name: string;
-  slug: string;
-  price: number;
-  compareAtPrice: number | null;
-  image: string;
-};
+export type RelatedProduct = RelatedCard;
 
 type ProductDetailsClientProps = {
   initialProduct: Product;
@@ -804,6 +804,28 @@ export default function ProductDetailsClient({
             </div>
           </div>
         </div>
+
+        <DetailsBand
+          name={product.name}
+          images={product.images || []}
+          highlights={product.highlights}
+          detailImageIndex={product.detailImageIndex}
+        />
+
+        <HowToWear
+          name={product.name}
+          images={product.images || []}
+          stylingNote={product.stylingNote}
+          occasions={product.occasions}
+          stylingImageIndex={product.stylingImageIndex}
+        />
+
+        <Reviews name={product.name} />
+
+        <RelatedProducts
+          products={related}
+          viewAllHref={categoryHref}
+        />
       </main>
 
       {sizeGuideOpen && (
