@@ -301,8 +301,9 @@ export default function HomeVideoSection() {
               font-size: clamp(28px, 8vw, 40px);
             }
 
-            .single-caption p {
-              font-size: 12px;
+            /* Keep the mobile video card clean: show only its heading. */
+            .single-caption .video-desc {
+              display: none;
             }
 
             .single-zoom {
@@ -543,6 +544,11 @@ export default function HomeVideoSection() {
               font-size: 26px;
             }
 
+            /* Product descriptions appear only inside the fullscreen viewer. */
+            .two-overlay .video-desc {
+              display: none;
+            }
+
             .zoom-button {
               top: 10px;
               right: 10px;
@@ -570,9 +576,13 @@ export default function HomeVideoSection() {
           </p>
         </div>
 
-        <div className="video-gallery">
-          {videos.map((video, index) => (
-            <article className="gallery-tile" key={video._id}>
+        <div className="video-marquee-viewport">
+          <div className="video-gallery">
+            {[...videos, ...videos].map((video, index) => (
+            <article
+              className={`gallery-tile ${index >= videos.length ? "gallery-tile-copy" : ""}`}
+              key={`${video._id}-${index}`}
+            >
               <video
                 src={video.videoUrl}
                 autoPlay
@@ -586,7 +596,7 @@ export default function HomeVideoSection() {
               <div className="tile-overlay">
                 <div className="tile-caption">
                   <span className="tile-number">
-                    {String(index + 1).padStart(2, "0")}
+                    {String((index % videos.length) + 1).padStart(2, "0")}
                   </span>
                   <h3>{video.title}</h3>
                   {video.description && (
@@ -617,7 +627,8 @@ export default function HomeVideoSection() {
                 <Icon icon="mdi:fullscreen" width={24} />
               </button>
             </article>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
@@ -871,6 +882,11 @@ export default function HomeVideoSection() {
             font-size: 21px;
           }
 
+          /* Mobile marquee cards show the title only. */
+          .tile-caption .video-desc {
+            display: none;
+          }
+
           .zoom-button {
             top: 10px;
             right: 10px;
@@ -880,11 +896,61 @@ export default function HomeVideoSection() {
           }
         }
 
+        /* Keep the duplicated loop cards hidden outside mobile. */
+        @media (min-width: 551px) {
+          .gallery-tile-copy {
+            display: none;
+          }
+        }
+
+        /* Mobile: continuously move the video cards from right to left. */
+        @media (max-width: 550px) {
+          .video-marquee-viewport {
+            width: 100%;
+            overflow: hidden;
+          }
+
+          .video-gallery {
+            display: flex;
+            width: max-content;
+            grid-template-columns: none;
+            justify-content: flex-start;
+            gap: 12px;
+            margin: 24px 0;
+            padding: 0 10px;
+            animation: orive-marquee-left 35s linear infinite;
+            will-change: transform;
+          }
+
+          .gallery-tile {
+            flex: 0 0 76vw;
+            width: 76vw;
+            max-width: 320px;
+          }
+
+          .video-marquee-viewport:hover .video-gallery {
+            animation-play-state: paused;
+          }
+        }
+
+        @keyframes orive-marquee-left {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .gallery-tile video,
           .tile-overlay,
           .zoom-button {
             transition: none;
+          }
+
+          .video-gallery {
+            animation: none !important;
           }
         }
       `}</style>

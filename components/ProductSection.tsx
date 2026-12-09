@@ -476,11 +476,7 @@ export default function ProductSection({
                     image.style.display = "none";
                   }}
                 />
-                <div className="sale-feature-overlay">
-                  <span className="sale-feature-kicker">THE HOUSE OF ORIVE EDIT</span>
-                  <h3>Exceptional pieces.<br />Special prices.</h3>
-                  <p>Discover considered styles from the collection, now at special prices.</p>
-                </div>
+               
               </div>
             </div>
 
@@ -564,7 +560,7 @@ export default function ProductSection({
               </button>
             )}
 
-            <div className={`product-carousel-viewport ${type === "new" ? "new-arrivals-viewport" : ""}`} ref={type === "new" ? carouselRef : undefined}>
+             <div className={`product-carousel-viewport ${type === "new" ? "new-arrivals-viewport" : ""}`} ref={type === "new" ? carouselRef : undefined}>
               <div className={`product-grid ${type === "new" ? "product-grid-track" : ""}`}>
                 {visibleProducts.map((product) => (
                   <article
@@ -650,8 +646,8 @@ export default function ProductSection({
                           </button>
                         </div>
                         <Link href={`/products/${product.slug}`} className="instagram-post-caption">
-                          <strong>{product.name}</strong>{" "}
-                          <span>Discover this look at House of Orive.</span>
+                          <strong>{product.name}</strong>
+                          
                         </Link>
                         <div className="instagram-post-price">
                           <strong>₹{Number(product.price).toLocaleString("en-IN")}</strong>
@@ -1249,24 +1245,66 @@ export default function ProductSection({
             padding-top: 25px;
           }
 
+          /* Keep TWO Instagram-style cards side by side on mobile. */
           .product-section.is-trending-products .product-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            gap: 10px;
+            align-items: start;
           }
-          .instagram-post-header { min-height: 49px; gap: 7px; padding: 7px 8px; }
-          .instagram-brand-avatar { flex-basis: 30px; width: 30px; height: 30px; font-size: 20px; }
-          .instagram-brand-details strong { font-size: 11px; }
-          .instagram-brand-details span { font-size: 11px; }
-          .instagram-post-footer { padding: 8px 9px 10px; }
-          .instagram-post-actions { gap: 0; margin-bottom: 2px; }
-          .instagram-post-footer :global(.instagram-post-caption) { font-size: 12px; }
+
+          .product-section.is-trending-products .instagram-product-card {
+            width: 100%;
+            min-width: 0;
+            border-radius: 11px;
+          }
+
+          /* Portrait Instagram feed image ratio, without making cards too tall. */
+          .product-section.is-trending-products .product-image-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+          }
+
+          .instagram-post-header {
+            min-height: 43px;
+            gap: 6px;
+            padding: 6px 7px;
+          }
+          .instagram-brand-avatar {
+            flex: 0 0 26px;
+            width: 26px;
+            height: 26px;
+          }
+          .instagram-brand-details { gap: 1px; }
+          .instagram-brand-details strong { font-size: 9px; line-height: 1.2; }
+          .instagram-brand-details span { font-size: 9px; line-height: 1.2; }
+          .instagram-post-header :global(svg) { width: 16px; height: 16px; flex: 0 0 auto; }
+
+          .instagram-post-footer { padding: 6px 8px 9px; }
+          .instagram-post-actions {
+            min-height: 34px;
+            gap: 0;
+            margin: -3px 0 3px -7px;
+          }
+          .instagram-post-actions :global(button) {
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+          }
+          .instagram-post-actions :global(svg) { width: 19px; height: 19px; }
+          .instagram-post-footer :global(.instagram-post-caption) {
+            font-size: 11px;
+            line-height: 1.3;
+          }
           .instagram-post-footer :global(.instagram-post-caption span) {
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
           }
-          .instagram-post-price { font-size: 11px; gap: 5px; }
+          .instagram-post-price { font-size: 10px; gap: 4px; margin-top: 6px; line-height: 1.35; }
+          .instagram-post-price strong,
+          .instagram-post-price del,
+          .instagram-post-price span { font-size: 10px; }
 
           .product-info {
             display: block;
@@ -1308,310 +1346,6 @@ export default function ProductSection({
 
 
         }
-
-        /* REFINED DARK COCOA NEW ARRIVALS — scoped to this section only */
-        .product-carousel-shell {
-          position: relative;
-          width: 100%;
-          container-type: inline-size;
-        }
-
-        .product-carousel-viewport {
-          width: 100%;
-          overflow-x: auto;
-          overflow-y: hidden;
-          scroll-behavior: smooth;
-          scrollbar-width: none;
-        }
-
-        .product-carousel-viewport::-webkit-scrollbar {
-          display: none;
-        }
-
-        .new-arrivals-side-arrow {
-          position: absolute;
-          z-index: 5;
-          /* Centre on the 4:5 product image (5 columns, 18px gaps), not the whole card. */
-          top: calc((100cqw - 72px) / 5 * 0.625);
-          transform: translateY(-50%);
-          width: 44px;
-          height: 44px;
-          display: grid;
-          place-items: center;
-          border: 1px solid rgba(226, 199, 168, .55);
-          border-radius: 50%;
-          background: rgba(39, 25, 19, .96);
-          color: #f4e8da;
-          cursor: pointer;
-          box-shadow: 0 5px 18px rgba(0, 0, 0, .22);
-          transition: background .25s ease, color .25s ease, opacity .25s ease, transform .25s ease;
-        }
-
-        .new-arrivals-side-arrow-left { left: -22px; }
-        .new-arrivals-side-arrow-right { right: -22px; }
-
-        .new-arrivals-side-arrow:hover:not(:disabled) {
-          background: #e4c5a0;
-          color: #2b1b14;
-          transform: translateY(-50%) scale(1.06);
-        }
-
-        @media (hover: none), (max-width: 767px) {
-          .new-arrivals-side-arrow { display: none; }
-          .new-arrivals-viewport { scroll-snap-type: x mandatory; }
-          .new-arrivals-viewport .product-card { scroll-snap-align: start; }
-        }
-
-        .new-arrivals-side-arrow:disabled {
-          opacity: .28;
-          cursor: not-allowed;
-        }
-
-        .product-section.is-new-arrivals {
-          width: 100%;
-          max-width: none;
-          margin: 0;
-          padding: 54px 52px 62px;
-          position: relative;
-          overflow: hidden;
-          color: #f5eee5;
-          background:
-            radial-gradient(ellipse at 14% 0%, rgba(151, 111, 77, .16), transparent 42%),
-            linear-gradient(135deg, #302019 0%, #281a15 54%, #211510 100%);
-        }
-
-        .product-section.is-new-arrivals::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          opacity: .08;
-          background-image:
-            repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0, rgba(255,255,255,.045) 1px, transparent 1px, transparent 5px);
-        }
-
-        .product-section.is-new-arrivals > * {
-          position: relative;
-          z-index: 1;
-        }
-
-        /* Hide the small subtitle above the title for a cleaner editorial header. */
-        .product-section.is-new-arrivals .section-eyebrow {
-          display: none;
-        }
-
-        .product-section.is-new-arrivals .product-carousel-viewport {
-          width: 100%;
-          max-width: 100%;
-          padding-top: 26px;
-          overflow-x: auto;
-          overflow-y: hidden;
-          box-sizing: border-box;
-        }
-
-        .product-section.is-new-arrivals .product-section-header {
-          align-items: flex-end;
-          padding-bottom: 20px;
-          border-bottom: 1px solid rgba(232, 211, 187, .24);
-        }
-
-        .product-section.is-new-arrivals .product-section-header h2 {
-          color: #f4eadc;
-          font-size: clamp(46px, 5.4vw, 76px);
-          line-height: .98;
-          letter-spacing: -.055em;
-          text-shadow: 0 2px 20px rgba(0,0,0,.12);
-        }
-
-        .product-section.is-new-arrivals .section-count strong {
-          color: #e0c19b;
-          font-size: 36px;
-        }
-
-        .product-section.is-new-arrivals .section-count span {
-          color: #c0a487;
-        }
-
-        .product-section.is-new-arrivals .product-grid-track {
-          /* Fixed implicit columns keep every product card the same width. */
-          display: grid;
-          grid-auto-flow: column;
-          grid-auto-columns: calc((100% - 72px) / 5);
-          grid-template-columns: none;
-          grid-template-rows: auto;
-          align-items: start;
-          gap: 18px;
-          width: 100%;
-          min-width: 100%;
-          padding-top: 0;
-          box-sizing: border-box;
-        }
-
-        /* Each card fills one of the five equal desktop grid columns. */
-        .product-section.is-new-arrivals .product-grid-track .product-card {
-          display: block;
-          width: 100% !important;
-          max-width: none !important;
-          min-width: 0 !important;
-          box-sizing: border-box;
-        }
-
-        .product-section.is-new-arrivals .product-grid-track .product-image-wrap {
-          width: 100%;
-          height: auto;
-          aspect-ratio: 4 / 5;
-          flex: none;
-        }
-
-        .product-section.is-new-arrivals .product-grid-track .product-image-stack,
-        .product-section.is-new-arrivals .product-grid-track .product-image-stack img {
-          width: 100%;
-          height: 100%;
-        }
-
-        /* Keep the product information area dark and make every text level readable. */
-        .product-section.is-new-arrivals .product-card {
-          min-width: 0;
-          padding: 0 0 4px;
-          background: transparent;
-          border: 0;
-          color: #f5eee5;
-          box-shadow: none;
-          transition: transform .35s ease;
-        }
-
-        .product-section.is-new-arrivals .product-card:hover {
-          transform: translateY(-4px);
-          box-shadow: none;
-        }
-
-        .product-section.is-new-arrivals .product-image-wrap {
-          aspect-ratio: 4 / 5;
-          background: #49362b;
-          border: 1px solid rgba(230, 211, 188, .16);
-        }
-
-        .product-section.is-new-arrivals .product-info {
-          display: flex;
-          flex-direction: column;
-          align-items: stretch;
-          gap: 9px;
-          padding: 13px 2px 0;
-        }
-
-        .product-section.is-new-arrivals .product-info h3 {
-          color: #fff8ef;
-          font-size: 14px;
-          font-weight: 600;
-          line-height: 1.45;
-          letter-spacing: .005em;
-        }
-
-        .product-section.is-new-arrivals .product-card:hover .product-info h3 {
-          color: #e4c5a0;
-        }
-
-        .product-section.is-new-arrivals .product-category {
-          margin-top: 5px;
-          color: #c5a584;
-          font-size: 11px;
-          letter-spacing: .2em;
-        }
-
-        .product-section.is-new-arrivals .product-price {
-          align-items: flex-start;
-          gap: 5px;
-          color: #fff5e9;
-          font-size: 14px;
-          font-weight: 600;
-          letter-spacing: .01em;
-        }
-
-        .product-section.is-new-arrivals .product-price del {
-          color: #c0aa96;
-          opacity: .9;
-        }
-
-        .product-section.is-new-arrivals .price-meta {
-          justify-content: flex-start;
-        }
-
-        .product-section.is-new-arrivals .discount-percent {
-          color: #e2a18a;
-        }
-
-        /* Remove the repeated NEW ARRIVAL tag from each image. */
-        .product-section.is-new-arrivals .new-arrival-label {
-          display: none;
-        }
-
-        .product-section.is-new-arrivals .product-arrow {
-          background: rgba(37, 24, 18, .9);
-          color: #fff5e9;
-          border: 1px solid rgba(255,255,255,.2);
-        }
-
-        .product-section.is-new-arrivals .product-skeleton {
-          background: linear-gradient(100deg, #3b2920 20%, #503a2d 40%, #3b2920 60%);
-          background-size: 220% 100%;
-        }
-
-        .product-section.is-new-arrivals .no-products,
-        .product-section.is-new-arrivals .product-error {
-          color: #ead9c6;
-          border-color: rgba(232, 211, 187, .22);
-        }
-
-        @media (max-width: 1100px) {
-          .product-section.is-new-arrivals {
-            padding: 48px 28px 54px;
-          }
-          .product-section.is-new-arrivals .product-grid-track {
-            grid-auto-columns: calc((100% - 32px) / 3);
-            gap: 16px;
-          }
-          .new-arrivals-side-arrow { top: calc((100cqw - 32px) / 3 * 0.625); }
-          .new-arrivals-side-arrow-left { left: -14px; }
-          .new-arrivals-side-arrow-right { right: -14px; }
-        }
-
-        @media (max-width: 700px) {
-          .product-section.is-new-arrivals {
-            padding: 42px 16px 48px;
-          }
-          .product-section.is-new-arrivals .product-section-header {
-            padding-bottom: 17px;
-          }
-          .product-section.is-new-arrivals .product-section-header h2 {
-            font-size: clamp(40px, 10vw, 54px);
-          }
-          .product-section.is-new-arrivals .product-grid-track {
-            grid-auto-columns: calc((100% - 11px) / 2);
-            gap: 11px;
-          }
-          .product-section.is-new-arrivals .product-carousel-viewport { padding-top: 20px; }
-          .new-arrivals-side-arrow {
-            width: 36px;
-            height: 36px;
-          }
-          .new-arrivals-side-arrow-left { left: -10px; }
-          .new-arrivals-side-arrow-right { right: -10px; }
-          .product-section.is-new-arrivals .product-info {
-            padding: 10px 1px 0;
-            gap: 7px;
-          }
-          .product-section.is-new-arrivals .product-info h3 {
-            font-size: 11px;
-          }
-          .product-section.is-new-arrivals .product-price {
-            font-size: 12px;
-          }
-          .product-section.is-new-arrivals .section-count {
-            display: none;
-          }
-        }
-
-
         /* SALE — editorial campaign image with a compact product selection */
         .product-section.is-sale-edit {
           max-width: none;
@@ -1677,11 +1411,13 @@ export default function ProductSection({
           isolation: isolate;
         }
         .sale-feature-image::after {
-          content: ""; position: absolute; inset: 0; z-index: 1;
-          background:
-            radial-gradient(120% 70% at 0% 100%, rgba(20,12,9,.72) 0%, rgba(20,12,9,0) 70%),
-            linear-gradient(180deg, rgba(20,12,9,0) 30%, rgba(20,12,9,.55) 58%, rgba(20,12,9,.9) 100%);
-        }
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+}
         .sale-feature-image > img {
           position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
           object-position: center 30%; transition: transform 1s cubic-bezier(.2,.7,.2,1);
