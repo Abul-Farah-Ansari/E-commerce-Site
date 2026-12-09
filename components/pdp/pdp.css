@@ -1196,3 +1196,31 @@
     display: none;
   }
 }
+
+/* Size row highlight when the phone sticky bar sends the shopper here. */
+.pdp-size-option {
+  border-radius: 8px;
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+}
+
+.pdp-size-option.is-pulsing {
+  animation: pdp-size-pulse 1.5s ease-out;
+}
+
+@keyframes pdp-size-pulse {
+  0%,
+  60% {
+    outline-color: #c4553b;
+  }
+  100% {
+    outline-color: rgba(196, 85, 59, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp-size-option.is-pulsing {
+    animation: none;
+    outline-color: #c4553b;
+  }
+}

@@ -210,6 +210,30 @@ export default function ProductDetailsClient({
   /* No size is preselected: an unchosen size must block the order. */
   const sizeMissing = (initialProduct.sizes?.length ?? 0) > 0 && !selectedSize;
 
+  /* Phone sticky bar with no size: take the shopper to the size picker. */
+  const sizeRowRef = useRef<HTMLDivElement | null>(null);
+  const pulseTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(pulseTimer.current), []);
+
+  const goToSizePicker = () => {
+    const row = sizeRowRef.current;
+    if (!row) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    row.querySelector<HTMLButtonElement>(".pdp-sizes button")?.focus({ preventScroll: true });
+
+    /* Restart the pulse even if it is already running. */
+    row.classList.remove("is-pulsing");
+    void row.offsetWidth;
+    row.classList.add("is-pulsing");
+    window.clearTimeout(pulseTimer.current);
+    pulseTimer.current = window.setTimeout(() => {
+      row.classList.remove("is-pulsing");
+    }, 1500);
+  };
+
   const handleAddToCart = () => {
     if (!cartProduct || isOutOfStock || sizeMissing) {
       return;
@@ -711,7 +735,7 @@ export default function ProductDetailsClient({
               {/* SIZE */}
 
               {product.sizes?.length > 0 ? (
-                <div className="pdp-option">
+                <div className="pdp-option pdp-size-option" ref={sizeRowRef}>
                   <div className="pdp-option-row">
                     <p className="pdp-option-label">
                       Size <span>{sizeLabel}</span>
@@ -840,11 +864,11 @@ export default function ProductDetailsClient({
         <StickyBar
           price={discountedPrice}
           sizeLabel={product.sizes?.length > 0 ? sizeLabel : ""}
-          disabled={isOutOfStock || sizeMissing}
+          disabled={isOutOfStock}
           sizeMissing={sizeMissing}
           added={added}
           outOfStock={isOutOfStock}
-          onAdd={handleAddToCart}
+          onAdd={sizeMissing ? goToSizePicker : handleAddToCart}
         />
       </main>
 
